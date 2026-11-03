@@ -1,4 +1,4 @@
-# Smart Supermarket Route Planner
+# Food Compass
 
 ## Overview
 
