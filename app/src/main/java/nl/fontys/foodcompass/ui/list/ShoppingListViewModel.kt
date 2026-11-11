@@ -1,0 +1,80 @@
+package nl.fontys.foodcompass.ui.list
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import nl.fontys.foodcompass.AppContainer
+import nl.fontys.foodcompass.data.model.Product
+import nl.fontys.foodcompass.data.model.ShoppingItem
+import nl.fontys.foodcompass.data.model.Store
+import nl.fontys.foodcompass.data.model.Zone
+import nl.fontys.foodcompass.domain.deals.Deal
+import nl.fontys.foodcompass.domain.deals.NearExpiryRecommender
+import nl.fontys.foodcompass.domain.navigation.ShoppingRoutePlanner
+
+data class ListRow(
+    val item: ShoppingItem,
+    val product: Product,
+    val zone: Zone?,
+    val shelfName: String?,
+    val deal: Deal?,
+)
+
+data class ShoppingListUiState(
+    val storeName: String = "",
+    val rows: List<ListRow> = emptyList(),
+    val suggestions: List<Product> = emptyList(),
+    val deals: List<Deal> = emptyList(),
+    val routeMetres: Float? = null,
+    val estimatedSeconds: Int? = null,
+    val totalPrice: Double = 0.0,
+)
+
+class ShoppingListViewModel(container: AppContainer, private val store: Store) : ViewModel() {
+
+    private val repository = container.shoppingListRepository
+    private val recommender = NearExpiryRecommender(store)
+    private val planner = ShoppingRoutePlanner(store, recommender)
+
+    val state: StateFlow<ShoppingListUiState> = repository.items
+        .map(::buildState)
+        .flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ShoppingListUiState(storeName = store.name))
+
+    private fun buildState(items: List<ShoppingItem>): ShoppingListUiState {
+        val rows = items.mapNotNull { item ->
+            val product = store.productsById[item.productId] ?: return@mapNotNull null
+            ListRow(item, product, store.zoneOf(product), store.shelfOf(product)?.name, recommender.dealFor(product.id))
+        }
+        val inList = items.map { it.productId }.toSet()
+        val suggestions = rows
+            .flatMap { it.product.pairsWith }
+            .distinct()
+            .filterNot { it in inList }
+            .mapNotNull(store.productsById::get)
+            .take(6)
+        val plan = if (rows.isEmpty()) null else planner.plan(store.entrancePointId, items)
+        val total = rows.sumOf { row -> (row.deal?.discountedPrice ?: row.product.price) * row.item.quantity }
+
+        return ShoppingListUiState(
+            storeName = store.name,
+            rows = rows,
+            suggestions = suggestions,
+            deals = recommender.allDeals().filterNot { it.product.id in inList },
+            routeMetres = plan?.totalMetres,
+            estimatedSeconds = plan?.estimatedSeconds,
+            totalPrice = total,
+        )
+    }
+
+    fun add(productId: Int) = repository.add(productId)
+    fun increase(row: ListRow) = repository.setQuantity(row.product.id, row.item.quantity + 1)
+    fun decrease(row: ListRow) = repository.setQuantity(row.product.id, row.item.quantity - 1)
+    fun remove(productId: Int) = repository.remove(productId)
+    fun clear() = repository.clear()
+}

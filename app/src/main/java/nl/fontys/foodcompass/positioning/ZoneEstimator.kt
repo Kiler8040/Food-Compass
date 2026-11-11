@@ -1,0 +1,173 @@
+package nl.fontys.foodcompass.positioning
+
+import nl.fontys.foodcompass.data.model.Beacon
+import nl.fontys.foodcompass.data.model.beaconKey
+
+/** One advertisement received from a beacon. */
+data class BeaconReading(
+    val uuid: String,
+    val major: Int,
+    val minor: Int,
+    val rssi: Int,
+    val timestampMillis: Long,
+)
+
+/** The five outcomes of the zone determination loop (BLE Zone Detection design, flowchart). */
+enum class PositioningStatus {
+    /** Strong, clear and stable signal: zone is known. */
+    CONFIRMED,
+    /** Beacons heard, but not clear enough – keep the last confirmed zone and offer a manual pick. */
+    UNCERTAIN,
+    /** No (strong enough) beacon heard. */
+    NO_SIGNAL,
+    /** The customer picked the zone by hand. */
+    MANUAL,
+    /** "Blocked" in the design: Bluetooth is off, unsupported or permissions are missing – manual pick only. */
+    UNAVAILABLE,
+}
+
+data class ZoneEstimate(
+    val status: PositioningStatus,
+    /** Zone to navigate from: confirmed/manual zone, or the last confirmed one while uncertain. */
+    val zoneId: String?,
+    val strongestRssi: Int? = null,
+    /** dB lead of the strongest zone over the next one. */
+    val marginDb: Int? = null,
+    val timestampMillis: Long = 0L,
+    val reason: String? = null,
+)
+
+/**
+ * Pure zone estimator (no Android code, fully unit-tested). Every [evaluate] call is one window:
+ *  1. take the median of the last [samplesPerBeacon] RSSI readings per beacon (one reading can
+ *     jump several dB when a person or shelf blocks the signal);
+ *  2. the strongest zone must be strong enough ([minRssi]),
+ *  3. lead the next zone by [minMarginDb],
+ *  4. and win [windowsToConfirm] windows in a row (hysteresis – no flipping at zone borders);
+ *     until then the previous zone is kept ("new zone waits one more window").
+ * A failed check gives NO_SIGNAL or UNCERTAIN instead of a guess, and the last confirmed zone is kept.
+ * Thresholds follow the design document (section 4.2): above −90 dBm and ≥ 6 dB ahead of the next.
+ * TODO(smart industry): tune these after the coverage tests with the real TEL0168 beacons.
+ */
+class ZoneEstimator(
+    beacons: List<Beacon>,
+    private val samplesPerBeacon: Int = 5,
+    private val minRssi: Int = -90,
+    private val minMarginDb: Int = 6,
+    private val windowsToConfirm: Int = 2,
+    private val maxReadingAgeMillis: Long = 8_000,
+) {
+    private val zoneByBeacon: Map<String, String> = beacons.associate { it.key to it.zoneId }
+    private val readings = HashMap<String, ArrayDeque<BeaconReading>>()
+
+    private var confirmedZone: String? = null
+    private var candidateZone: String? = null
+    private var candidateWins = 0
+
+    val lastConfirmedZone: String? get() = confirmedZone
+
+    /** Feed one reading. Readings from unknown beacons (other stores, other devices) are ignored. */
+    fun add(reading: BeaconReading) {
+        val key = beaconKey(reading.uuid, reading.major, reading.minor)
+        if (key !in zoneByBeacon) return
+        val buffer = readings.getOrPut(key) { ArrayDeque() }
+        buffer.addLast(reading)
+        while (buffer.size > samplesPerBeacon) buffer.removeFirst()
+    }
+
+    /** Close the current window and decide. */
+    fun evaluate(nowMillis: Long): ZoneEstimate {
+        // Drop old readings: a beacon we walked away from must not keep winning.
+        readings.values.forEach { buffer ->
+            while (buffer.isNotEmpty() && nowMillis - buffer.first().timestampMillis > maxReadingAgeMillis) buffer.removeFirst()
+        }
+
+        val zoneStrength: Map<String, Int> = readings
+            .filterValues { it.isNotEmpty() }
+            .map { (key, buffer) -> zoneByBeacon.getValue(key) to median(buffer.map { it.rssi }) }
+            .groupBy({ it.first }, { it.second })
+            .mapValues { (_, values) -> values.max() }
+
+        val ranked = zoneStrength.entries.sortedByDescending { it.value }
+        val strongest = ranked.firstOrNull()
+        val margin = strongest?.let { s -> ranked.getOrNull(1)?.let { s.value - it.value } ?: (s.value - NOISE_FLOOR) }
+
+        if (strongest == null || strongest.value < minRssi) {
+            resetCandidate()
+            return ZoneEstimate(
+                status = PositioningStatus.NO_SIGNAL,
+                zoneId = confirmedZone,
+                strongestRssi = strongest?.value,
+                timestampMillis = nowMillis,
+                reason = if (strongest == null) "No beacon heard" else "Signal too weak (${strongest.value} dBm)",
+            )
+        }
+
+        if (margin != null && margin < minMarginDb) {
+            resetCandidate()
+            return ZoneEstimate(
+                status = PositioningStatus.UNCERTAIN,
+                zoneId = confirmedZone,
+                strongestRssi = strongest.value,
+                marginDb = margin,
+                timestampMillis = nowMillis,
+                reason = "Two zones are almost equally strong",
+            )
+        }
+
+        if (strongest.key == confirmedZone) {
+            resetCandidate()
+        } else {
+            if (strongest.key == candidateZone) candidateWins++ else {
+                candidateZone = strongest.key; candidateWins = 1
+            }
+            if (candidateWins >= windowsToConfirm) {
+                confirmedZone = strongest.key
+                resetCandidate()
+            } else {
+                // "Keep the previous zone – new zone waits one more window"
+                return ZoneEstimate(
+                    status = if (confirmedZone != null) PositioningStatus.CONFIRMED else PositioningStatus.UNCERTAIN,
+                    zoneId = confirmedZone,
+                    strongestRssi = strongest.value,
+                    marginDb = margin,
+                    timestampMillis = nowMillis,
+                    reason = "Waiting for a stable signal",
+                )
+            }
+        }
+
+        return ZoneEstimate(
+            status = PositioningStatus.CONFIRMED,
+            zoneId = confirmedZone,
+            strongestRssi = strongest.value,
+            marginDb = margin,
+            timestampMillis = nowMillis,
+        )
+    }
+
+    /** A manual pick also becomes the reference for hysteresis. */
+    fun overrideZone(zoneId: String) {
+        confirmedZone = zoneId
+        resetCandidate()
+    }
+
+    fun reset() {
+        readings.clear(); confirmedZone = null; resetCandidate()
+    }
+
+    private fun resetCandidate() {
+        candidateZone = null; candidateWins = 0
+    }
+
+    private fun median(values: List<Int>): Int {
+        val sorted = values.sorted()
+        val mid = sorted.size / 2
+        return if (sorted.size % 2 == 1) sorted[mid] else (sorted[mid - 1] + sorted[mid]) / 2
+    }
+
+    private companion object {
+        /** Used as "second zone" when only one zone is heard. */
+        const val NOISE_FLOOR = -100
+    }
+}

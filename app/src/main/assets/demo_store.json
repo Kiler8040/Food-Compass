@@ -1,0 +1,1948 @@
+{
+ "store": {
+  "id": 1,
+  "name": "Food Compass Demo Store",
+  "address": "Simulated supermarket – classroom demo",
+  "imagePath": null,
+  "width": 32,
+  "height": 22,
+  "entrancePointId": 1,
+  "checkoutPointId": 2,
+  "beaconMajor": 1
+ },
+ "zones": [
+  {
+   "id": "Z1",
+   "name": "Fruit & Vegetables",
+   "color": "#43A047",
+   "x": 0,
+   "y": 0,
+   "width": 7,
+   "height": 18.5
+  },
+  {
+   "id": "Z2",
+   "name": "Bakery & Breakfast",
+   "color": "#FFB300",
+   "x": 7,
+   "y": 0,
+   "width": 6,
+   "height": 18.5
+  },
+  {
+   "id": "Z3",
+   "name": "Pantry & Drinks",
+   "color": "#8D6E63",
+   "x": 13,
+   "y": 0,
+   "width": 6,
+   "height": 18.5
+  },
+  {
+   "id": "Z4",
+   "name": "Dairy & Eggs",
+   "color": "#1E88E5",
+   "x": 19,
+   "y": 0,
+   "width": 6,
+   "height": 18.5
+  },
+  {
+   "id": "Z5",
+   "name": "Meat, Fish & Frozen",
+   "color": "#E53935",
+   "x": 25,
+   "y": 0,
+   "width": 7,
+   "height": 18.5
+  }
+ ],
+ "shelfUnits": [
+  {
+   "x": 0,
+   "y": 3.5,
+   "width": 2.5,
+   "height": 14
+  },
+  {
+   "x": 29.5,
+   "y": 3.5,
+   "width": 2.5,
+   "height": 14
+  },
+  {
+   "x": 5.5,
+   "y": 3.5,
+   "width": 3,
+   "height": 5
+  },
+  {
+   "x": 5.5,
+   "y": 11.5,
+   "width": 3,
+   "height": 6
+  },
+  {
+   "x": 11.5,
+   "y": 3.5,
+   "width": 3,
+   "height": 5
+  },
+  {
+   "x": 11.5,
+   "y": 11.5,
+   "width": 3,
+   "height": 6
+  },
+  {
+   "x": 17.5,
+   "y": 3.5,
+   "width": 3,
+   "height": 5
+  },
+  {
+   "x": 17.5,
+   "y": 11.5,
+   "width": 3,
+   "height": 6
+  },
+  {
+   "x": 23.5,
+   "y": 3.5,
+   "width": 3,
+   "height": 5
+  },
+  {
+   "x": 23.5,
+   "y": 11.5,
+   "width": 3,
+   "height": 6
+  },
+  {
+   "x": 22,
+   "y": 20.3,
+   "width": 8,
+   "height": 1.2
+  }
+ ],
+ "points": [
+  {
+   "id": 1,
+   "type": "ENTRANCE",
+   "name": "Entrance",
+   "x": 2,
+   "y": 21,
+   "zoneId": null
+  },
+  {
+   "id": 2,
+   "type": "CHECKOUT",
+   "name": "Checkout",
+   "x": 26,
+   "y": 21,
+   "zoneId": null
+  },
+  {
+   "id": 3,
+   "type": "JUNCTION",
+   "name": "Aisle A – back",
+   "x": 4,
+   "y": 2,
+   "zoneId": "Z1"
+  },
+  {
+   "id": 4,
+   "type": "BEACON",
+   "name": "Beacon A (aisle A, middle)",
+   "x": 4,
+   "y": 10,
+   "zoneId": "Z1"
+  },
+  {
+   "id": 5,
+   "type": "JUNCTION",
+   "name": "Aisle A – front",
+   "x": 4,
+   "y": 19,
+   "zoneId": "Z1"
+  },
+  {
+   "id": 6,
+   "type": "JUNCTION",
+   "name": "Aisle B – back",
+   "x": 10,
+   "y": 2,
+   "zoneId": "Z2"
+  },
+  {
+   "id": 7,
+   "type": "BEACON",
+   "name": "Beacon B (aisle B, middle)",
+   "x": 10,
+   "y": 10,
+   "zoneId": "Z2"
+  },
+  {
+   "id": 8,
+   "type": "JUNCTION",
+   "name": "Aisle B – front",
+   "x": 10,
+   "y": 19,
+   "zoneId": "Z2"
+  },
+  {
+   "id": 9,
+   "type": "JUNCTION",
+   "name": "Aisle C – back",
+   "x": 16,
+   "y": 2,
+   "zoneId": "Z3"
+  },
+  {
+   "id": 10,
+   "type": "BEACON",
+   "name": "Beacon C (aisle C, middle)",
+   "x": 16,
+   "y": 10,
+   "zoneId": "Z3"
+  },
+  {
+   "id": 11,
+   "type": "JUNCTION",
+   "name": "Aisle C – front",
+   "x": 16,
+   "y": 19,
+   "zoneId": "Z3"
+  },
+  {
+   "id": 12,
+   "type": "JUNCTION",
+   "name": "Aisle D – back",
+   "x": 22,
+   "y": 2,
+   "zoneId": "Z4"
+  },
+  {
+   "id": 13,
+   "type": "BEACON",
+   "name": "Beacon D (aisle D, middle)",
+   "x": 22,
+   "y": 10,
+   "zoneId": "Z4"
+  },
+  {
+   "id": 14,
+   "type": "JUNCTION",
+   "name": "Aisle D – front",
+   "x": 22,
+   "y": 19,
+   "zoneId": "Z4"
+  },
+  {
+   "id": 15,
+   "type": "JUNCTION",
+   "name": "Aisle E – back",
+   "x": 28,
+   "y": 2,
+   "zoneId": "Z5"
+  },
+  {
+   "id": 16,
+   "type": "BEACON",
+   "name": "Beacon E (aisle E, middle)",
+   "x": 28,
+   "y": 10,
+   "zoneId": "Z5"
+  },
+  {
+   "id": 17,
+   "type": "JUNCTION",
+   "name": "Aisle E – front",
+   "x": 28,
+   "y": 19,
+   "zoneId": "Z5"
+  },
+  {
+   "id": 18,
+   "type": "SHELF",
+   "name": "Shelf A1",
+   "x": 4,
+   "y": 5,
+   "zoneId": "Z1"
+  },
+  {
+   "id": 19,
+   "type": "SHELF",
+   "name": "Shelf A2",
+   "x": 4,
+   "y": 7.5,
+   "zoneId": "Z1"
+  },
+  {
+   "id": 20,
+   "type": "SHELF",
+   "name": "Shelf A3",
+   "x": 4,
+   "y": 13,
+   "zoneId": "Z1"
+  },
+  {
+   "id": 21,
+   "type": "SHELF",
+   "name": "Shelf A4",
+   "x": 4,
+   "y": 16,
+   "zoneId": "Z1"
+  },
+  {
+   "id": 22,
+   "type": "SHELF",
+   "name": "Shelf B1",
+   "x": 10,
+   "y": 5,
+   "zoneId": "Z2"
+  },
+  {
+   "id": 23,
+   "type": "SHELF",
+   "name": "Shelf B2",
+   "x": 10,
+   "y": 7.5,
+   "zoneId": "Z2"
+  },
+  {
+   "id": 24,
+   "type": "SHELF",
+   "name": "Shelf B3",
+   "x": 10,
+   "y": 13,
+   "zoneId": "Z2"
+  },
+  {
+   "id": 25,
+   "type": "SHELF",
+   "name": "Shelf B4",
+   "x": 10,
+   "y": 16,
+   "zoneId": "Z2"
+  },
+  {
+   "id": 26,
+   "type": "SHELF",
+   "name": "Shelf C1",
+   "x": 16,
+   "y": 5,
+   "zoneId": "Z3"
+  },
+  {
+   "id": 27,
+   "type": "SHELF",
+   "name": "Shelf C2",
+   "x": 16,
+   "y": 7.5,
+   "zoneId": "Z3"
+  },
+  {
+   "id": 28,
+   "type": "SHELF",
+   "name": "Shelf C3",
+   "x": 16,
+   "y": 13,
+   "zoneId": "Z3"
+  },
+  {
+   "id": 29,
+   "type": "SHELF",
+   "name": "Shelf C4",
+   "x": 16,
+   "y": 16,
+   "zoneId": "Z3"
+  },
+  {
+   "id": 30,
+   "type": "SHELF",
+   "name": "Shelf D1",
+   "x": 22,
+   "y": 5,
+   "zoneId": "Z4"
+  },
+  {
+   "id": 31,
+   "type": "SHELF",
+   "name": "Shelf D2",
+   "x": 22,
+   "y": 7.5,
+   "zoneId": "Z4"
+  },
+  {
+   "id": 32,
+   "type": "SHELF",
+   "name": "Shelf D3",
+   "x": 22,
+   "y": 13,
+   "zoneId": "Z4"
+  },
+  {
+   "id": 33,
+   "type": "SHELF",
+   "name": "Shelf D4",
+   "x": 22,
+   "y": 16,
+   "zoneId": "Z4"
+  },
+  {
+   "id": 34,
+   "type": "SHELF",
+   "name": "Shelf E1",
+   "x": 28,
+   "y": 5,
+   "zoneId": "Z5"
+  },
+  {
+   "id": 35,
+   "type": "SHELF",
+   "name": "Shelf E2",
+   "x": 28,
+   "y": 7.5,
+   "zoneId": "Z5"
+  },
+  {
+   "id": 36,
+   "type": "SHELF",
+   "name": "Shelf E3",
+   "x": 28,
+   "y": 13,
+   "zoneId": "Z5"
+  },
+  {
+   "id": 37,
+   "type": "SHELF",
+   "name": "Shelf E4",
+   "x": 28,
+   "y": 16,
+   "zoneId": "Z5"
+  }
+ ],
+ "connections": [
+  {
+   "id": 1,
+   "from": 3,
+   "to": 18,
+   "distance": 3.0
+  },
+  {
+   "id": 2,
+   "from": 18,
+   "to": 19,
+   "distance": 2.5
+  },
+  {
+   "id": 3,
+   "from": 19,
+   "to": 4,
+   "distance": 2.5
+  },
+  {
+   "id": 4,
+   "from": 4,
+   "to": 20,
+   "distance": 3.0
+  },
+  {
+   "id": 5,
+   "from": 20,
+   "to": 21,
+   "distance": 3.0
+  },
+  {
+   "id": 6,
+   "from": 21,
+   "to": 5,
+   "distance": 3.0
+  },
+  {
+   "id": 7,
+   "from": 6,
+   "to": 22,
+   "distance": 3.0
+  },
+  {
+   "id": 8,
+   "from": 22,
+   "to": 23,
+   "distance": 2.5
+  },
+  {
+   "id": 9,
+   "from": 23,
+   "to": 7,
+   "distance": 2.5
+  },
+  {
+   "id": 10,
+   "from": 7,
+   "to": 24,
+   "distance": 3.0
+  },
+  {
+   "id": 11,
+   "from": 24,
+   "to": 25,
+   "distance": 3.0
+  },
+  {
+   "id": 12,
+   "from": 25,
+   "to": 8,
+   "distance": 3.0
+  },
+  {
+   "id": 13,
+   "from": 9,
+   "to": 26,
+   "distance": 3.0
+  },
+  {
+   "id": 14,
+   "from": 26,
+   "to": 27,
+   "distance": 2.5
+  },
+  {
+   "id": 15,
+   "from": 27,
+   "to": 10,
+   "distance": 2.5
+  },
+  {
+   "id": 16,
+   "from": 10,
+   "to": 28,
+   "distance": 3.0
+  },
+  {
+   "id": 17,
+   "from": 28,
+   "to": 29,
+   "distance": 3.0
+  },
+  {
+   "id": 18,
+   "from": 29,
+   "to": 11,
+   "distance": 3.0
+  },
+  {
+   "id": 19,
+   "from": 12,
+   "to": 30,
+   "distance": 3.0
+  },
+  {
+   "id": 20,
+   "from": 30,
+   "to": 31,
+   "distance": 2.5
+  },
+  {
+   "id": 21,
+   "from": 31,
+   "to": 13,
+   "distance": 2.5
+  },
+  {
+   "id": 22,
+   "from": 13,
+   "to": 32,
+   "distance": 3.0
+  },
+  {
+   "id": 23,
+   "from": 32,
+   "to": 33,
+   "distance": 3.0
+  },
+  {
+   "id": 24,
+   "from": 33,
+   "to": 14,
+   "distance": 3.0
+  },
+  {
+   "id": 25,
+   "from": 15,
+   "to": 34,
+   "distance": 3.0
+  },
+  {
+   "id": 26,
+   "from": 34,
+   "to": 35,
+   "distance": 2.5
+  },
+  {
+   "id": 27,
+   "from": 35,
+   "to": 16,
+   "distance": 2.5
+  },
+  {
+   "id": 28,
+   "from": 16,
+   "to": 36,
+   "distance": 3.0
+  },
+  {
+   "id": 29,
+   "from": 36,
+   "to": 37,
+   "distance": 3.0
+  },
+  {
+   "id": 30,
+   "from": 37,
+   "to": 17,
+   "distance": 3.0
+  },
+  {
+   "id": 31,
+   "from": 3,
+   "to": 6,
+   "distance": 6.0
+  },
+  {
+   "id": 32,
+   "from": 6,
+   "to": 9,
+   "distance": 6.0
+  },
+  {
+   "id": 33,
+   "from": 9,
+   "to": 12,
+   "distance": 6.0
+  },
+  {
+   "id": 34,
+   "from": 12,
+   "to": 15,
+   "distance": 6.0
+  },
+  {
+   "id": 35,
+   "from": 4,
+   "to": 7,
+   "distance": 6.0
+  },
+  {
+   "id": 36,
+   "from": 7,
+   "to": 10,
+   "distance": 6.0
+  },
+  {
+   "id": 37,
+   "from": 10,
+   "to": 13,
+   "distance": 6.0
+  },
+  {
+   "id": 38,
+   "from": 13,
+   "to": 16,
+   "distance": 6.0
+  },
+  {
+   "id": 39,
+   "from": 5,
+   "to": 8,
+   "distance": 6.0
+  },
+  {
+   "id": 40,
+   "from": 8,
+   "to": 11,
+   "distance": 6.0
+  },
+  {
+   "id": 41,
+   "from": 11,
+   "to": 14,
+   "distance": 6.0
+  },
+  {
+   "id": 42,
+   "from": 14,
+   "to": 17,
+   "distance": 6.0
+  },
+  {
+   "id": 43,
+   "from": 1,
+   "to": 5,
+   "distance": 2.83
+  },
+  {
+   "id": 44,
+   "from": 14,
+   "to": 2,
+   "distance": 4.47
+  },
+  {
+   "id": 45,
+   "from": 17,
+   "to": 2,
+   "distance": 2.83
+  }
+ ],
+ "products": [
+  {
+   "id": 101,
+   "name": "Apples",
+   "category": "Fruit",
+   "price": 2.49,
+   "unit": "1 kg",
+   "shelfPointId": 18,
+   "keywords": [
+    "apple",
+    "apples"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 102,
+   "name": "Bananas",
+   "category": "Fruit",
+   "price": 1.79,
+   "unit": "5 pcs",
+   "shelfPointId": 18,
+   "keywords": [
+    "banana",
+    "bananas"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 103,
+   "name": "Lemons",
+   "category": "Fruit",
+   "price": 1.29,
+   "unit": "3 pcs",
+   "shelfPointId": 18,
+   "keywords": [
+    "lemon",
+    "lemons",
+    "lemon juice"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 104,
+   "name": "Tomatoes",
+   "category": "Vegetables",
+   "price": 1.99,
+   "unit": "500 g",
+   "shelfPointId": 19,
+   "keywords": [
+    "tomato",
+    "tomatoes",
+    "cherry tomatoes"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 105,
+   "name": "Cucumber",
+   "category": "Vegetables",
+   "price": 0.89,
+   "unit": "1 pc",
+   "shelfPointId": 19,
+   "keywords": [
+    "cucumber"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 106,
+   "name": "Bell pepper",
+   "category": "Vegetables",
+   "price": 1.49,
+   "unit": "1 pc",
+   "shelfPointId": 19,
+   "keywords": [
+    "bell pepper",
+    "red pepper",
+    "paprika"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 107,
+   "name": "Onions",
+   "category": "Vegetables",
+   "price": 1.19,
+   "unit": "1 kg",
+   "shelfPointId": 20,
+   "keywords": [
+    "onion",
+    "onions",
+    "red onion"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 108,
+   "name": "Garlic",
+   "category": "Vegetables",
+   "price": 0.99,
+   "unit": "3 bulbs",
+   "shelfPointId": 20,
+   "keywords": [
+    "garlic",
+    "garlic clove"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 109,
+   "name": "Potatoes",
+   "category": "Vegetables",
+   "price": 2.29,
+   "unit": "2 kg",
+   "shelfPointId": 20,
+   "keywords": [
+    "potato",
+    "potatoes"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 110,
+   "name": "Carrots",
+   "category": "Vegetables",
+   "price": 0.99,
+   "unit": "1 kg",
+   "shelfPointId": 21,
+   "keywords": [
+    "carrot",
+    "carrots"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 111,
+   "name": "Lettuce",
+   "category": "Vegetables",
+   "price": 1.09,
+   "unit": "1 head",
+   "shelfPointId": 21,
+   "keywords": [
+    "lettuce",
+    "salad"
+   ],
+   "pairsWith": [],
+   "substitutes": [
+    112
+   ]
+  },
+  {
+   "id": 112,
+   "name": "Spinach",
+   "category": "Vegetables",
+   "price": 1.69,
+   "unit": "300 g",
+   "shelfPointId": 21,
+   "keywords": [
+    "spinach",
+    "baby spinach"
+   ],
+   "pairsWith": [],
+   "substitutes": [
+    111
+   ]
+  },
+  {
+   "id": 201,
+   "name": "Whole wheat bread",
+   "category": "Bakery",
+   "price": 2.19,
+   "unit": "800 g",
+   "shelfPointId": 22,
+   "keywords": [
+    "bread",
+    "whole wheat bread",
+    "loaf"
+   ],
+   "pairsWith": [],
+   "substitutes": [
+    202
+   ]
+  },
+  {
+   "id": 202,
+   "name": "Croissants",
+   "category": "Bakery",
+   "price": 2.49,
+   "unit": "4 pcs",
+   "shelfPointId": 22,
+   "keywords": [
+    "croissant",
+    "croissants"
+   ],
+   "pairsWith": [],
+   "substitutes": [
+    201
+   ]
+  },
+  {
+   "id": 203,
+   "name": "Pancake mix",
+   "category": "Breakfast",
+   "price": 1.89,
+   "unit": "400 g",
+   "shelfPointId": 23,
+   "keywords": [
+    "pancake mix",
+    "pancake"
+   ],
+   "pairsWith": [
+    204,
+    401,
+    403
+   ],
+   "substitutes": []
+  },
+  {
+   "id": 204,
+   "name": "Maple syrup",
+   "category": "Breakfast",
+   "price": 4.99,
+   "unit": "250 ml",
+   "shelfPointId": 23,
+   "keywords": [
+    "maple syrup",
+    "syrup"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 205,
+   "name": "Rolled oats",
+   "category": "Breakfast",
+   "price": 1.39,
+   "unit": "500 g",
+   "shelfPointId": 24,
+   "keywords": [
+    "oats",
+    "rolled oats",
+    "oatmeal"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 206,
+   "name": "Cornflakes",
+   "category": "Breakfast",
+   "price": 2.59,
+   "unit": "500 g",
+   "shelfPointId": 24,
+   "keywords": [
+    "cornflakes",
+    "cereal"
+   ],
+   "pairsWith": [
+    401
+   ],
+   "substitutes": []
+  },
+  {
+   "id": 207,
+   "name": "Honey",
+   "category": "Breakfast",
+   "price": 3.49,
+   "unit": "350 g",
+   "shelfPointId": 24,
+   "keywords": [
+    "honey"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 208,
+   "name": "Ground coffee",
+   "category": "Hot drinks",
+   "price": 5.99,
+   "unit": "500 g",
+   "shelfPointId": 25,
+   "keywords": [
+    "coffee",
+    "ground coffee"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 209,
+   "name": "Black tea",
+   "category": "Hot drinks",
+   "price": 2.29,
+   "unit": "20 bags",
+   "shelfPointId": 25,
+   "keywords": [
+    "tea",
+    "black tea"
+   ],
+   "pairsWith": [
+    207
+   ],
+   "substitutes": []
+  },
+  {
+   "id": 210,
+   "name": "Peanut butter",
+   "category": "Breakfast",
+   "price": 2.99,
+   "unit": "350 g",
+   "shelfPointId": 25,
+   "keywords": [
+    "peanut butter"
+   ],
+   "pairsWith": [
+    201
+   ],
+   "substitutes": []
+  },
+  {
+   "id": 301,
+   "name": "Spaghetti",
+   "category": "Pasta & Rice",
+   "price": 1.19,
+   "unit": "500 g",
+   "shelfPointId": 26,
+   "keywords": [
+    "spaghetti",
+    "pasta"
+   ],
+   "pairsWith": [
+    303,
+    405
+   ],
+   "substitutes": [
+    302
+   ]
+  },
+  {
+   "id": 302,
+   "name": "Penne",
+   "category": "Pasta & Rice",
+   "price": 1.19,
+   "unit": "500 g",
+   "shelfPointId": 26,
+   "keywords": [
+    "penne",
+    "pasta"
+   ],
+   "pairsWith": [
+    303
+   ],
+   "substitutes": [
+    301
+   ]
+  },
+  {
+   "id": 311,
+   "name": "Basmati rice",
+   "category": "Pasta & Rice",
+   "price": 2.49,
+   "unit": "1 kg",
+   "shelfPointId": 26,
+   "keywords": [
+    "rice",
+    "basmati rice"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 303,
+   "name": "Tomato passata",
+   "category": "Sauces & Oil",
+   "price": 1.49,
+   "unit": "500 g",
+   "shelfPointId": 27,
+   "keywords": [
+    "passata",
+    "tomato sauce",
+    "tomato puree",
+    "canned tomatoes",
+    "chopped tomatoes"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 304,
+   "name": "Olive oil",
+   "category": "Sauces & Oil",
+   "price": 6.99,
+   "unit": "750 ml",
+   "shelfPointId": 27,
+   "keywords": [
+    "olive oil",
+    "oil",
+    "extra virgin olive oil"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 305,
+   "name": "Sunflower oil",
+   "category": "Sauces & Oil",
+   "price": 2.99,
+   "unit": "1 l",
+   "shelfPointId": 27,
+   "keywords": [
+    "sunflower oil",
+    "vegetable oil",
+    "oil"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 306,
+   "name": "Salt",
+   "category": "Baking & Spices",
+   "price": 0.59,
+   "unit": "1 kg",
+   "shelfPointId": 28,
+   "keywords": [
+    "salt",
+    "sea salt"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 307,
+   "name": "Black pepper",
+   "category": "Baking & Spices",
+   "price": 1.99,
+   "unit": "50 g",
+   "shelfPointId": 28,
+   "keywords": [
+    "black pepper",
+    "pepper",
+    "ground pepper"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 308,
+   "name": "Sugar",
+   "category": "Baking & Spices",
+   "price": 1.29,
+   "unit": "1 kg",
+   "shelfPointId": 28,
+   "keywords": [
+    "sugar",
+    "caster sugar"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 309,
+   "name": "Flour",
+   "category": "Baking & Spices",
+   "price": 0.99,
+   "unit": "1 kg",
+   "shelfPointId": 28,
+   "keywords": [
+    "flour",
+    "all purpose flour",
+    "plain flour"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 310,
+   "name": "Mineral water",
+   "category": "Drinks",
+   "price": 0.69,
+   "unit": "1.5 l",
+   "shelfPointId": 29,
+   "keywords": [
+    "water",
+    "mineral water"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 312,
+   "name": "Orange juice",
+   "category": "Drinks",
+   "price": 2.39,
+   "unit": "1 l",
+   "shelfPointId": 29,
+   "keywords": [
+    "orange juice",
+    "juice"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 313,
+   "name": "Cola",
+   "category": "Drinks",
+   "price": 1.79,
+   "unit": "1.5 l",
+   "shelfPointId": 29,
+   "keywords": [
+    "cola",
+    "soda"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 401,
+   "name": "Milk",
+   "category": "Dairy",
+   "price": 1.15,
+   "unit": "1 l",
+   "shelfPointId": 30,
+   "keywords": [
+    "milk",
+    "whole milk",
+    "semi skimmed milk"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 402,
+   "name": "Butter",
+   "category": "Dairy",
+   "price": 2.69,
+   "unit": "250 g",
+   "shelfPointId": 30,
+   "keywords": [
+    "butter",
+    "unsalted butter"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 403,
+   "name": "Eggs",
+   "category": "Eggs",
+   "price": 2.99,
+   "unit": "10 pcs",
+   "shelfPointId": 31,
+   "keywords": [
+    "egg",
+    "eggs",
+    "egg yolk",
+    "egg yolks"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 404,
+   "name": "Cooking cream",
+   "category": "Dairy",
+   "price": 1.39,
+   "unit": "200 ml",
+   "shelfPointId": 31,
+   "keywords": [
+    "cream",
+    "cooking cream",
+    "heavy cream"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 405,
+   "name": "Parmesan",
+   "category": "Cheese",
+   "price": 3.99,
+   "unit": "150 g",
+   "shelfPointId": 32,
+   "keywords": [
+    "parmesan",
+    "parmigiano",
+    "pecorino"
+   ],
+   "pairsWith": [],
+   "substitutes": [
+    407
+   ]
+  },
+  {
+   "id": 406,
+   "name": "Mozzarella",
+   "category": "Cheese",
+   "price": 1.29,
+   "unit": "125 g",
+   "shelfPointId": 32,
+   "keywords": [
+    "mozzarella"
+   ],
+   "pairsWith": [
+    104
+   ],
+   "substitutes": [
+    407
+   ]
+  },
+  {
+   "id": 407,
+   "name": "Gouda cheese",
+   "category": "Cheese",
+   "price": 4.49,
+   "unit": "400 g",
+   "shelfPointId": 32,
+   "keywords": [
+    "gouda",
+    "cheese",
+    "grated cheese"
+   ],
+   "pairsWith": [],
+   "substitutes": [
+    405,
+    406
+   ]
+  },
+  {
+   "id": 408,
+   "name": "Greek yogurt",
+   "category": "Dairy",
+   "price": 1.99,
+   "unit": "500 g",
+   "shelfPointId": 33,
+   "keywords": [
+    "yogurt",
+    "greek yogurt",
+    "yoghurt"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 501,
+   "name": "Chicken breast",
+   "category": "Meat",
+   "price": 5.99,
+   "unit": "500 g",
+   "shelfPointId": 34,
+   "keywords": [
+    "chicken",
+    "chicken breast",
+    "chicken fillet"
+   ],
+   "pairsWith": [],
+   "substitutes": [
+    502
+   ]
+  },
+  {
+   "id": 502,
+   "name": "Minced beef",
+   "category": "Meat",
+   "price": 4.99,
+   "unit": "500 g",
+   "shelfPointId": 34,
+   "keywords": [
+    "minced beef",
+    "ground beef",
+    "mince",
+    "beef"
+   ],
+   "pairsWith": [],
+   "substitutes": [
+    501
+   ]
+  },
+  {
+   "id": 503,
+   "name": "Bacon",
+   "category": "Meat",
+   "price": 2.79,
+   "unit": "150 g",
+   "shelfPointId": 35,
+   "keywords": [
+    "bacon",
+    "pancetta",
+    "guanciale"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 504,
+   "name": "Salmon fillet",
+   "category": "Fish",
+   "price": 7.49,
+   "unit": "250 g",
+   "shelfPointId": 35,
+   "keywords": [
+    "salmon",
+    "salmon fillet"
+   ],
+   "pairsWith": [
+    103
+   ],
+   "substitutes": []
+  },
+  {
+   "id": 505,
+   "name": "Frozen pizza",
+   "category": "Frozen",
+   "price": 3.29,
+   "unit": "1 pc",
+   "shelfPointId": 36,
+   "keywords": [
+    "pizza",
+    "frozen pizza"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 506,
+   "name": "Frozen peas",
+   "category": "Frozen",
+   "price": 1.59,
+   "unit": "750 g",
+   "shelfPointId": 36,
+   "keywords": [
+    "peas",
+    "frozen peas"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 507,
+   "name": "Vanilla ice cream",
+   "category": "Frozen",
+   "price": 3.99,
+   "unit": "1 l",
+   "shelfPointId": 37,
+   "keywords": [
+    "ice cream",
+    "vanilla ice cream"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  },
+  {
+   "id": 508,
+   "name": "Frozen berries",
+   "category": "Frozen",
+   "price": 3.49,
+   "unit": "500 g",
+   "shelfPointId": 37,
+   "keywords": [
+    "berries",
+    "frozen berries",
+    "blueberries"
+   ],
+   "pairsWith": [],
+   "substitutes": []
+  }
+ ],
+ "batches": [
+  {
+   "id": "B101-1",
+   "productId": 101,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B102-1",
+   "productId": 102,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B102-2",
+   "productId": 102,
+   "expiresInDays": 1,
+   "quantity": 6,
+   "discountPercent": 35
+  },
+  {
+   "id": "B103-1",
+   "productId": 103,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B104-1",
+   "productId": 104,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B105-1",
+   "productId": 105,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B106-1",
+   "productId": 106,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B107-1",
+   "productId": 107,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B108-1",
+   "productId": 108,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B109-1",
+   "productId": 109,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B110-1",
+   "productId": 110,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B111-1",
+   "productId": 111,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B112-1",
+   "productId": 112,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B112-2",
+   "productId": 112,
+   "expiresInDays": 1,
+   "quantity": 6,
+   "discountPercent": 40
+  },
+  {
+   "id": "B201-1",
+   "productId": 201,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B201-2",
+   "productId": 201,
+   "expiresInDays": 0,
+   "quantity": 6,
+   "discountPercent": 50
+  },
+  {
+   "id": "B202-1",
+   "productId": 202,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B202-2",
+   "productId": 202,
+   "expiresInDays": 0,
+   "quantity": 6,
+   "discountPercent": 50
+  },
+  {
+   "id": "B203-1",
+   "productId": 203,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B204-1",
+   "productId": 204,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B205-1",
+   "productId": 205,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B206-1",
+   "productId": 206,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B207-1",
+   "productId": 207,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B208-1",
+   "productId": 208,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B209-1",
+   "productId": 209,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B210-1",
+   "productId": 210,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B301-1",
+   "productId": 301,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B302-1",
+   "productId": 302,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B311-1",
+   "productId": 311,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B303-1",
+   "productId": 303,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B304-1",
+   "productId": 304,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B305-1",
+   "productId": 305,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B306-1",
+   "productId": 306,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B307-1",
+   "productId": 307,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B308-1",
+   "productId": 308,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B309-1",
+   "productId": 309,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B310-1",
+   "productId": 310,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B312-1",
+   "productId": 312,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B313-1",
+   "productId": 313,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B401-1",
+   "productId": 401,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B401-2",
+   "productId": 401,
+   "expiresInDays": 2,
+   "quantity": 6,
+   "discountPercent": 30
+  },
+  {
+   "id": "B402-1",
+   "productId": 402,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B403-1",
+   "productId": 403,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B404-1",
+   "productId": 404,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B405-1",
+   "productId": 405,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B406-1",
+   "productId": 406,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B406-2",
+   "productId": 406,
+   "expiresInDays": 3,
+   "quantity": 6,
+   "discountPercent": 25
+  },
+  {
+   "id": "B407-1",
+   "productId": 407,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B408-1",
+   "productId": 408,
+   "expiresInDays": 30,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B408-2",
+   "productId": 408,
+   "expiresInDays": 1,
+   "quantity": 6,
+   "discountPercent": 40
+  },
+  {
+   "id": "B501-1",
+   "productId": 501,
+   "expiresInDays": 14,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B501-2",
+   "productId": 501,
+   "expiresInDays": 1,
+   "quantity": 6,
+   "discountPercent": 35
+  },
+  {
+   "id": "B502-1",
+   "productId": 502,
+   "expiresInDays": 14,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B502-2",
+   "productId": 502,
+   "expiresInDays": 1,
+   "quantity": 6,
+   "discountPercent": 30
+  },
+  {
+   "id": "B503-1",
+   "productId": 503,
+   "expiresInDays": 14,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B504-1",
+   "productId": 504,
+   "expiresInDays": 14,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B504-2",
+   "productId": 504,
+   "expiresInDays": 2,
+   "quantity": 6,
+   "discountPercent": 30
+  },
+  {
+   "id": "B505-1",
+   "productId": 505,
+   "expiresInDays": 14,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B506-1",
+   "productId": 506,
+   "expiresInDays": 14,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B507-1",
+   "productId": 507,
+   "expiresInDays": 14,
+   "quantity": 25,
+   "discountPercent": 0
+  },
+  {
+   "id": "B508-1",
+   "productId": 508,
+   "expiresInDays": 14,
+   "quantity": 25,
+   "discountPercent": 0
+  }
+ ],
+ "beacons": [
+  {
+   "id": 1,
+   "uuid": "F00DC0DE-5A11-4E7B-9C3A-6F6F64436F6D",
+   "major": 1,
+   "minor": 1,
+   "zoneId": "Z1",
+   "pointId": 4
+  },
+  {
+   "id": 2,
+   "uuid": "F00DC0DE-5A11-4E7B-9C3A-6F6F64436F6D",
+   "major": 1,
+   "minor": 2,
+   "zoneId": "Z2",
+   "pointId": 7
+  },
+  {
+   "id": 3,
+   "uuid": "F00DC0DE-5A11-4E7B-9C3A-6F6F64436F6D",
+   "major": 1,
+   "minor": 3,
+   "zoneId": "Z3",
+   "pointId": 10
+  },
+  {
+   "id": 4,
+   "uuid": "F00DC0DE-5A11-4E7B-9C3A-6F6F64436F6D",
+   "major": 1,
+   "minor": 4,
+   "zoneId": "Z4",
+   "pointId": 13
+  },
+  {
+   "id": 5,
+   "uuid": "F00DC0DE-5A11-4E7B-9C3A-6F6F64436F6D",
+   "major": 1,
+   "minor": 5,
+   "zoneId": "Z5",
+   "pointId": 16
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+package nl.fontys.foodcompass.ui.recipe
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import nl.fontys.foodcompass.AppContainer
+import nl.fontys.foodcompass.data.model.Product
+import nl.fontys.foodcompass.data.model.Store
+import nl.fontys.foodcompass.domain.recipe.Ingredient
+import nl.fontys.foodcompass.domain.recipe.IngredientExtractor
+import nl.fontys.foodcompass.domain.recipe.MatchResult
+import nl.fontys.foodcompass.domain.recipe.ProductMatcher
+import nl.fontys.foodcompass.domain.recipe.RuleBasedIngredientExtractor
+
+/** One ingredient row the customer reviews before adding it to the list. */
+data class IngredientRow(
+    val ingredient: Ingredient,
+    val candidates: List<Product>,
+    val selected: Product?,
+    val included: Boolean,
+    val kind: Kind,
+) {
+    enum class Kind { MATCHED, NEEDS_CHOICE, NOT_FOUND }
+}
+
+data class RecipeUiState(
+    val recipeName: String = "",
+    val text: String = "",
+    val isExtracting: Boolean = false,
+    val rows: List<IngredientRow>? = null,
+    val addedCount: Int? = null,
+) {
+    val selectedCount: Int get() = rows.orEmpty().count { it.included && it.selected != null }
+}
+
+class RecipeViewModel(
+    container: AppContainer,
+    store: Store,
+) : ViewModel() {
+    private val repository = container.shoppingListRepository
+    private val matcher = ProductMatcher(store.products)
+
+    /** Swap this for the AI team's model – nothing else in the app has to change. */
+    private val extractor: IngredientExtractor =
+        RuleBasedIngredientExtractor(store.products.flatMap { it.keywords + it.name })
+
+    private val _state = MutableStateFlow(RecipeUiState())
+    val state: StateFlow<RecipeUiState> = _state.asStateFlow()
+
+    fun setText(text: String) = _state.update { it.copy(text = text, rows = null, addedCount = null) }
+    fun setName(name: String) = _state.update { it.copy(recipeName = name) }
+
+    fun useExample(example: RecipeExample) =
+        _state.update { RecipeUiState(recipeName = example.name, text = example.text) }
+
+    fun extract() {
+        val text = _state.value.text
+        if (text.isBlank()) return
+        _state.update { it.copy(isExtracting = true, rows = null, addedCount = null) }
+        viewModelScope.launch {
+            val rows = withContext(Dispatchers.Default) {
+                matcher.matchAll(extractor.extract(text))
+                    .map(::toRow)
+                    // "salad" and "lettuce" in one text must not add lettuce twice
+                    .distinctBy { row -> row.selected?.id?.toString() ?: "?" + row.ingredient.name }
+            }
+            _state.update { it.copy(isExtracting = false, rows = rows) }
+        }
+    }
+
+    fun toggle(index: Int) = updateRow(index) { it.copy(included = !it.included) }
+
+    fun choose(index: Int, product: Product) =
+        updateRow(index) { it.copy(selected = product, included = true) }
+
+    fun addSelectedToList() {
+        val state = _state.value
+        val chosen = state.rows.orEmpty().filter { it.included && it.selected != null }
+        val recipe = state.recipeName.ifBlank { "recipe" }
+        chosen.forEach { row ->
+            val note = listOfNotNull(row.ingredient.quantityLabel, "for $recipe").joinToString(" ")
+            repository.add(row.selected!!.id, quantity = 1, note = note)
+        }
+        _state.update { it.copy(addedCount = chosen.size) }
+    }
+
+    private fun updateRow(index: Int, block: (IngredientRow) -> IngredientRow) = _state.update { s ->
+        s.copy(rows = s.rows?.mapIndexed { i, row -> if (i == index) block(row) else row })
+    }
+
+    private fun toRow(result: MatchResult): IngredientRow = when (result) {
+        is MatchResult.Matched -> IngredientRow(
+            result.ingredient, listOf(result.product), result.product, included = true, kind = IngredientRow.Kind.MATCHED,
+        )
+        // Ambiguous ingredients require the customer's confirmation (Analysis document).
+        is MatchResult.Ambiguous -> IngredientRow(
+            result.ingredient, result.candidates, selected = null, included = false, kind = IngredientRow.Kind.NEEDS_CHOICE,
+        )
+        is MatchResult.Unmatched -> IngredientRow(
+            result.ingredient, emptyList(), selected = null, included = false, kind = IngredientRow.Kind.NOT_FOUND,
+        )
+    }
+}
+
+data class RecipeExample(val name: String, val text: String)
+
+val RecipeExamples = listOf(
+    RecipeExample(
+        "Spaghetti carbonara",
+        """
+        Ingredients
+        400 g spaghetti
+        150 g pancetta
+        4 egg yolks
+        100 g parmesan, grated
+        2 cloves garlic
+        Salt and black pepper to taste
+
+        Method
+        Cook the pasta. Fry the pancetta, mix with yolks and cheese.
+        """.trimIndent(),
+    ),
+    RecipeExample(
+        "Pancakes",
+        """
+        - 250 g flour
+        - 2 eggs
+        - 500 ml milk
+        - a pinch of salt
+        - butter for frying
+        - maple syrup and fresh bananas to serve
+        """.trimIndent(),
+    ),
+    RecipeExample(
+        "Quick salad (free text)",
+        "Make a fresh salad with lettuce, cherry tomatoes, cucumber and mozzarella. " +
+            "Finish with olive oil, lemon juice and some basil.",
+    ),
+)

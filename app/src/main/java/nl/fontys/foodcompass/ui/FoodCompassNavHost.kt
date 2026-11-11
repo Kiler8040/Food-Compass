@@ -1,0 +1,141 @@
+package nl.fontys.foodcompass.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import kotlinx.coroutines.launch
+import nl.fontys.foodcompass.AppContainer
+import nl.fontys.foodcompass.FoodCompassApplication
+import nl.fontys.foodcompass.data.model.Store
+import nl.fontys.foodcompass.data.repository.StoreState
+import nl.fontys.foodcompass.ui.list.ShoppingListScreen
+import nl.fontys.foodcompass.ui.list.ShoppingListViewModel
+import nl.fontys.foodcompass.ui.navigation.NavigationScreen
+import nl.fontys.foodcompass.ui.navigation.NavigationViewModel
+import nl.fontys.foodcompass.ui.recipe.RecipeScreen
+import nl.fontys.foodcompass.ui.recipe.RecipeViewModel
+import nl.fontys.foodcompass.ui.search.SearchScreen
+import nl.fontys.foodcompass.ui.search.SearchViewModel
+import nl.fontys.foodcompass.ui.store.StoreSelectionScreen
+import nl.fontys.foodcompass.ui.store.StoreSelectionViewModel
+
+object Routes {
+    const val LIST = "list"
+    const val SEARCH = "search"
+    const val RECIPE = "recipe"
+    const val STORE = "store"
+    const val NAVIGATE = "navigate"
+}
+
+@Composable
+fun appContainer(): AppContainer =
+    (LocalContext.current.applicationContext as FoodCompassApplication).container
+
+/*
+ * Navigation flow from the design document:
+ * Home (list) → recipe (AI extraction) / add products → review list → confirm supermarket →
+ * start route → navigate & collect (Picked / Skip) → all items handled → shopping completed.
+ */
+
+/** Creates a ViewModel that gets the app's shared objects (no DI framework needed). */
+@Composable
+inline fun <reified VM : ViewModel> appViewModel(crossinline create: (AppContainer) -> VM): VM {
+    val container = appContainer()
+    return viewModel(factory = viewModelFactory { initializer { create(container) } })
+}
+
+@Composable
+fun FoodCompassNavHost() {
+    StoreGate { store ->
+        val nav = rememberNavController()
+        NavHost(navController = nav, startDestination = Routes.LIST) {
+            composable(Routes.LIST) {
+                val vm = appViewModel { ShoppingListViewModel(it, store) }
+                ShoppingListScreen(
+                    viewModel = vm,
+                    onSearch = { nav.navigate(Routes.SEARCH) },
+                    onRecipe = { nav.navigate(Routes.RECIPE) },
+                    onStartRoute = { nav.navigate(Routes.STORE) },
+                )
+            }
+            composable(Routes.SEARCH) {
+                val vm = appViewModel { SearchViewModel(it, store) }
+                SearchScreen(viewModel = vm, onBack = { nav.popBackStack() })
+            }
+            composable(Routes.RECIPE) {
+                val vm = appViewModel { RecipeViewModel(it, store) }
+                RecipeScreen(viewModel = vm, onBack = { nav.popBackStack() })
+            }
+            composable(Routes.STORE) {
+                val vm = appViewModel { StoreSelectionViewModel(it, store) }
+                StoreSelectionScreen(
+                    viewModel = vm,
+                    onBack = { nav.popBackStack() },
+                    onConfirm = { nav.navigate(Routes.NAVIGATE) { popUpTo(Routes.LIST) } },
+                )
+            }
+            composable(Routes.NAVIGATE) {
+                val vm = appViewModel { NavigationViewModel(it, store) }
+                NavigationScreen(viewModel = vm, onBack = { nav.popBackStack() })
+            }
+        }
+    }
+}
+
+/** Loads the store data once; shows a spinner or an error with retry until it is ready. */
+@Composable
+private fun StoreGate(content: @Composable (Store) -> Unit) {
+    val repository = appContainer().storeRepository
+    val state by repository.state.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) { repository.load() }
+
+    when (val s = state) {
+        is StoreState.Ready -> content(s.store)
+        StoreState.Loading -> Surface(Modifier.fillMaxSize()) {
+            Column(
+                Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) { CircularProgressIndicator() }
+        }
+        is StoreState.Failed -> Surface(Modifier.fillMaxSize()) {
+            Column(
+                Modifier.fillMaxSize().padding(32.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text("Could not load the store", style = MaterialTheme.typography.titleLarge)
+                Spacer(Modifier.height(8.dp))
+                Text(s.message, textAlign = TextAlign.Center)
+                Spacer(Modifier.height(16.dp))
+                Button(onClick = { scope.launch { repository.load(force = true) } }) { Text("Try again") }
+            }
+        }
+    }
+}

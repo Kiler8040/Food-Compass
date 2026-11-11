@@ -1,0 +1,19 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+/app/release
+*.apk
+*.aab
+*.keystore
+*.jks
+__pycache__/
+# iCloud sync conflict copies (e.g. "Foo 2.kt")
+* [0-9].*
