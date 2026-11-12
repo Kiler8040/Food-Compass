@@ -1,0 +1,32 @@
+[
+    {
+        "quantity": "1 1/2",
+        "unit": "cups",
+        "ingredient": "water"
+    },
+    {
+        "quantity": "1",
+        "unit": "package",
+        "ingredient": "active dry yeast"
+    },
+    {
+        "quantity": "3 3/4",
+        "unit": "cups",
+        "ingredient": "flour"
+    },
+    {
+        "quantity": "2",
+        "unit": "tablespoons",
+        "ingredient": "olive oil"
+    },
+    {
+        "quantity": "2",
+        "unit": "teaspoons",
+        "ingredient": "salt"
+    },
+    {
+        "quantity": "1",
+        "unit": "teaspoon",
+        "ingredient": "sugar"
+    }
+]
