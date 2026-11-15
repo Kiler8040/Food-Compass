@@ -53,9 +53,35 @@ class RecipeToIngrediants:
         self.nlp = spacy.load(model_path)
         doc = self.nlp(self.recipe)
         self.ingredient_list = self.extract_ingredient_list(doc)
-        Path("ingredients.json").write_text(
+        
+        output_path = Path(__file__).resolve().parent.parent / "ingredients.json"
+        output_path.write_text(
             json.dumps(self.ingredient_list, indent=4, ensure_ascii=False),
             encoding="utf-8"
         )
-    
+        
+        """
+
+        ### For visualization in a browser ###
+        colors = {
+            "QUANTITY": "#00FFFF",
+            "UNIT": "#FFFF00",
+            "INGREDIENT": "#00FF00"
+        }
+
+        options = {"colors": colors}
+
+        html = spacy.displacy.render(
+            doc,
+            style="ent",
+            options=options,
+            jupyter=False,
+            page=True
+        )
+
+        output = Path("recipe_visualization.html")
+        output.write_text(html, encoding="utf-8")
+
+        webbrowser.open(output.resolve().as_uri())
+    """
 

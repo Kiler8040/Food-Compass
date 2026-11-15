@@ -1,0 +1,161 @@
+[
+    {
+        "id": null,
+        "ingredient_name": "meat",
+        "matches": [
+            {
+                "id": 7,
+                "ingredient_name": "beef burgers",
+                "score": 0.6355
+            },
+            {
+                "id": 2,
+                "ingredient_name": "minced beef",
+                "score": 0.6091
+            },
+            {
+                "id": 1,
+                "ingredient_name": "chicken breast",
+                "score": 0.5423
+            }
+        ],
+        "quantity": "300",
+        "unit": "gr"
+    },
+    {
+        "id": 5,
+        "ingredient_name": "tomato",
+        "matches": null,
+        "quantity": "500",
+        "unit": "gr"
+    },
+    {
+        "id": null,
+        "ingredient_name": "garlic",
+        "matches": [
+            {
+                "id": 10,
+                "ingredient_name": "olive oil",
+                "score": 0.5614
+            },
+            {
+                "id": 4,
+                "ingredient_name": "onion",
+                "score": 0.5501
+            },
+            {
+                "id": 9,
+                "ingredient_name": "flour",
+                "score": 0.4006
+            }
+        ],
+        "quantity": "5",
+        "unit": "cloves"
+    },
+    {
+        "id": 4,
+        "ingredient_name": "onion",
+        "matches": null,
+        "quantity": "1",
+        "unit": null
+    },
+    {
+        "id": null,
+        "ingredient_name": "oregano",
+        "matches": [
+            {
+                "id": 10,
+                "ingredient_name": "olive oil",
+                "score": 0.4776
+            },
+            {
+                "id": 6,
+                "ingredient_name": "plant-based mince",
+                "score": 0.3332
+            },
+            {
+                "id": 9,
+                "ingredient_name": "flour",
+                "score": 0.3264
+            }
+        ],
+        "quantity": "1",
+        "unit": "tsp"
+    },
+    {
+        "id": 10,
+        "ingredient_name": "olive oil",
+        "matches": null,
+        "quantity": "3",
+        "unit": "tbsp"
+    },
+    {
+        "id": null,
+        "ingredient_name": "basil",
+        "matches": [
+            {
+                "id": 10,
+                "ingredient_name": "olive oil",
+                "score": 0.423
+            },
+            {
+                "id": 5,
+                "ingredient_name": "tomato",
+                "score": 0.4035
+            },
+            {
+                "id": 4,
+                "ingredient_name": "onion",
+                "score": 0.3933
+            }
+        ],
+        "quantity": null,
+        "unit": null
+    },
+    {
+        "id": null,
+        "ingredient_name": "salt",
+        "matches": [
+            {
+                "id": 9,
+                "ingredient_name": "flour",
+                "score": 0.4193
+            },
+            {
+                "id": 4,
+                "ingredient_name": "onion",
+                "score": 0.3959
+            },
+            {
+                "id": 5,
+                "ingredient_name": "tomato",
+                "score": 0.3662
+            }
+        ],
+        "quantity": null,
+        "unit": "pinch of"
+    },
+    {
+        "id": null,
+        "ingredient_name": "pepper",
+        "matches": [
+            {
+                "id": 5,
+                "ingredient_name": "tomato",
+                "score": 0.4856
+            },
+            {
+                "id": 4,
+                "ingredient_name": "onion",
+                "score": 0.4784
+            },
+            {
+                "id": 9,
+                "ingredient_name": "flour",
+                "score": 0.4465
+            }
+        ],
+        "quantity": null,
+        "unit": null
+    }
+]
