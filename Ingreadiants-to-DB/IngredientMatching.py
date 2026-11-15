@@ -121,7 +121,7 @@ class IngredientMatching:
 
         return results
 
-    def __init__(self, ingredient_list, DB_file_name=None):
+    def __init__(self, ingredient_list, DB_file_name=None, save_output=True):
 
         project_path = Path(__file__).resolve().parent.parent
 
@@ -147,11 +147,12 @@ class IngredientMatching:
 
         self.matched_ingredients = self.match_ingredient_list()
 
-        output_path.write_text(
-            json.dumps(
-                self.matched_ingredients,
-                indent=4,
-                ensure_ascii=False
-            ),
-            encoding="utf-8"
-        )
+        if save_output:
+            output_path.write_text(
+                json.dumps(
+                    self.matched_ingredients,
+                    indent=4,
+                    ensure_ascii=False
+                ),
+                encoding="utf-8"
+            )
