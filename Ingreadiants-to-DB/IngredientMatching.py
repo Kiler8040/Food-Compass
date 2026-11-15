@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 from sentence_transformers import SentenceTransformer
 
+from app.db import get_products
+
 
 class IngredientMatching:
 
@@ -13,7 +15,8 @@ class IngredientMatching:
             return
 
         self.model = SentenceTransformer(
-            "sentence-transformers/all-MiniLM-L6-v2"
+            "sentence-transformers/all-MiniLM-L6-v2",
+            device="cpu"
         )
 
         names = [
@@ -118,8 +121,7 @@ class IngredientMatching:
 
         return results
 
-    def __init__(self, ingredient_list, DB_file_name="Dummy-DB.json"):
-        self.input_file_name = DB_file_name
+    def __init__(self, ingredient_list, DB_file_name=None):
 
         project_path = Path(__file__).resolve().parent.parent
 
@@ -138,11 +140,7 @@ class IngredientMatching:
             self.ingredient_list = ingredient_list
             output_path = project_path / "matched_products.json"
 
-        products_path = Path(__file__).resolve().parent / self.input_file_name
-
-        self.products = json.loads(
-            products_path.read_text(encoding="utf-8")
-        )
+        self.products = get_products()
 
         self.model = None
         self.product_embeddings = None
