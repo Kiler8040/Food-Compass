@@ -32,13 +32,31 @@ data class Zone(
     val y: Float,
     val width: Float,
     val height: Float,
+    /** Where the zone name is drawn on the map (metres); null = centred along the top of the zone. */
+    val labelX: Float? = null,
+    val labelY: Float? = null,
 ) {
     fun contains(px: Float, py: Float): Boolean =
         px >= x && px <= x + width && py >= y && py <= y + height
 }
 
-/** Display-only rectangle (shelving unit, checkout counter). Never used for routing. */
-data class Rect(val x: Float, val y: Float, val width: Float, val height: Float)
+/** Side of a shelf section that customers take products from. */
+enum class Side { N, E, S, W }
+
+/** Display-only rectangle (shelf section, checkout counter). Never used for routing. */
+data class Rect(
+    val x: Float,
+    val y: Float,
+    val width: Float,
+    val height: Float,
+    /** Section code printed on the map, e.g. "S11". */
+    val label: String? = null,
+    /** Drawn as a thick edge, like on the printed store map. */
+    val front: Side? = null,
+)
+
+/** Display-only wall segment (outer walls with entrance/exit gaps, partitions). */
+data class Wall(val x1: Float, val y1: Float, val x2: Float, val y2: Float)
 
 data class Product(
     val id: Int,
@@ -91,6 +109,7 @@ data class Store(
     val beaconMajor: Int,
     val zones: List<Zone>,
     val shelfUnits: List<Rect>,
+    val walls: List<Wall> = emptyList(),
     val points: List<MapPoint>,
     val connections: List<Connection>,
     val products: List<Product>,

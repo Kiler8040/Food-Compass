@@ -71,6 +71,7 @@ fun ShoppingListScreen(
     onSearch: () -> Unit,
     onRecipe: () -> Unit,
     onStartRoute: () -> Unit,
+    onBeaconCheck: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var menuOpen by remember { mutableStateOf(false) }
@@ -97,6 +98,10 @@ fun ShoppingListScreen(
                             text = { Text("Clear list") },
                             enabled = state.rows.isNotEmpty(),
                             onClick = { menuOpen = false; confirmClear = true },
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Beacon check") },
+                            onClick = { menuOpen = false; onBeaconCheck() },
                         )
                     }
                 },

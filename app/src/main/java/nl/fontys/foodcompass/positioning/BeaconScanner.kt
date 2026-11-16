@@ -39,7 +39,8 @@ interface BeaconScanner {
  */
 class BleBeaconScanner(
     private val context: Context,
-    private val uuid: String,
+    /** Only report iBeacons with this UUID; null reports every iBeacon (used by the beacon check screen). */
+    private val uuid: String?,
 ) : BeaconScanner {
 
     private val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter
@@ -63,7 +64,9 @@ class BleBeaconScanner(
             override fun onScanResult(callbackType: Int, result: ScanResult) {
                 val data = result.scanRecord?.getManufacturerSpecificData(IBeaconParser.APPLE_COMPANY_ID)
                 val beacon = IBeaconParser.parse(data) ?: return
-                trySend(BeaconReading(beacon.uuid, beacon.major, beacon.minor, result.rssi, System.currentTimeMillis()))
+                trySend(
+                    BeaconReading(beacon.uuid, beacon.major, beacon.minor, result.rssi, System.currentTimeMillis(), beacon.txPower),
+                )
             }
 
             override fun onBatchScanResults(results: MutableList<ScanResult>) = results.forEach { onScanResult(0, it) }
@@ -73,7 +76,7 @@ class BleBeaconScanner(
                 close(IllegalStateException("BLE scan failed ($errorCode)"))
             }
         }
-        val (data, mask) = IBeaconParser.filterData(uuid)
+        val (data, mask) = if (uuid != null) IBeaconParser.filterData(uuid) else IBeaconParser.anyIBeaconFilterData()
         val filter = ScanFilter.Builder()
             .setManufacturerData(IBeaconParser.APPLE_COMPANY_ID, data, mask)
             .build()

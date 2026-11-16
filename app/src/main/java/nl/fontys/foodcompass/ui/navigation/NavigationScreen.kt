@@ -398,7 +398,10 @@ private fun ProductToCollect(
             val shelf = stop.point.name.removePrefix("Shelf ").trim()
             DetailLine("Quantity", "${stopItem.item.quantity} × ${stopItem.product.unit}")
             DetailLine("Found in", stop.zone?.name ?: "-")
-            DetailLine("Aisle", shelf.takeWhile { it.isLetter() }.ifEmpty { "-" })
+            // "S23" → row 2; older codes such as "B3" → aisle B
+            val row = Regex("^S(\\d)\\d").find(shelf)?.groupValues?.get(1)
+            if (row != null) DetailLine("Row", row)
+            else DetailLine("Aisle", shelf.takeWhile { it.isLetter() }.ifEmpty { "-" })
             DetailLine("Shelf", shelf)
             stopItem.item.note?.let { DetailLine("Note", it) }
             stopItem.deal?.let { deal ->

@@ -32,4 +32,8 @@ object IBeaconParser {
         val mask = ByteArray(2) { 0xFF.toByte() } + ByteArray(16) { 0xFF.toByte() } + ByteArray(5)
         return data to mask
     }
+
+    /** Prefix that matches any iBeacon, whatever its UUID (for finding misconfigured beacons). */
+    fun anyIBeaconFilterData(): Pair<ByteArray, ByteArray> =
+        byteArrayOf(0x02, 0x15) to byteArrayOf(0xFF.toByte(), 0xFF.toByte())
 }

@@ -8,7 +8,9 @@ import nl.fontys.foodcompass.data.model.PointType
 import nl.fontys.foodcompass.data.model.Product
 import nl.fontys.foodcompass.data.model.ProductBatch
 import nl.fontys.foodcompass.data.model.Rect
+import nl.fontys.foodcompass.data.model.Side
 import nl.fontys.foodcompass.data.model.Store
+import nl.fontys.foodcompass.data.model.Wall
 import nl.fontys.foodcompass.data.model.Zone
 import java.time.LocalDate
 
@@ -21,6 +23,7 @@ import java.time.LocalDate
 data class StoreFileDto(
     val store: StoreInfoDto,
     val zones: List<ZoneDto>,
+    val walls: List<WallDto> = emptyList(),
     val shelfUnits: List<RectDto> = emptyList(),
     val points: List<PointDto>,
     val connections: List<ConnectionDto>,
@@ -51,10 +54,23 @@ data class ZoneDto(
     val y: Float,
     val width: Float,
     val height: Float,
+    val labelX: Float? = null,
+    val labelY: Float? = null,
 )
 
 @Serializable
-data class RectDto(val x: Float, val y: Float, val width: Float, val height: Float)
+data class RectDto(
+    val x: Float,
+    val y: Float,
+    val width: Float,
+    val height: Float,
+    val label: String? = null,
+    /** "N", "E", "S" or "W": the side customers pick from. */
+    val front: String? = null,
+)
+
+@Serializable
+data class WallDto(val x1: Float, val y1: Float, val x2: Float, val y2: Float)
 
 @Serializable
 data class PointDto(
@@ -116,8 +132,9 @@ fun StoreFileDto.toDomain(today: LocalDate = LocalDate.now()): Store = Store(
     entrancePointId = store.entrancePointId,
     checkoutPointId = store.checkoutPointId,
     beaconMajor = store.beaconMajor,
-    zones = zones.map { Zone(it.id, it.name, parseColor(it.color), it.x, it.y, it.width, it.height) },
-    shelfUnits = shelfUnits.map { Rect(it.x, it.y, it.width, it.height) },
+    zones = zones.map { Zone(it.id, it.name, parseColor(it.color), it.x, it.y, it.width, it.height, it.labelX, it.labelY) },
+    shelfUnits = shelfUnits.map { Rect(it.x, it.y, it.width, it.height, it.label, it.front?.let(Side::valueOf)) },
+    walls = walls.map { Wall(it.x1, it.y1, it.x2, it.y2) },
     points = points.map { MapPoint(it.id, PointType.valueOf(it.type), it.name, it.x, it.y, it.zoneId) },
     connections = connections.map { Connection(it.id, it.from, it.to, it.distance) },
     products = products.map {

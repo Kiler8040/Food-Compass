@@ -17,3 +17,7 @@
 __pycache__/
 # iCloud sync conflict copies (e.g. "Foo 2.kt")
 * [0-9].*
+
+# Backend (Python)
+backend/.venv/
+.pytest_cache/

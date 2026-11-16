@@ -2,10 +2,10 @@
  "store": {
   "id": 1,
   "name": "Food Compass Demo Store",
-  "address": "Simulated supermarket – classroom demo",
+  "address": "Simulated supermarket – classroom demo (9 × 12 m)",
   "imagePath": null,
-  "width": 32,
-  "height": 22,
+  "width": 9.0,
+  "height": 12.0,
   "entrancePointId": 1,
   "checkoutPointId": 2,
   "beaconMajor": 1
@@ -16,113 +16,229 @@
    "name": "Fruit & Vegetables",
    "color": "#43A047",
    "x": 0,
-   "y": 0,
-   "width": 7,
-   "height": 18.5
+   "y": 8.8,
+   "width": 9.0,
+   "height": 3.2,
+   "labelX": 0.75,
+   "labelY": 9.1
   },
   {
    "id": "Z2",
    "name": "Bakery & Breakfast",
    "color": "#FFB300",
-   "x": 7,
-   "y": 0,
-   "width": 6,
-   "height": 18.5
+   "x": 0,
+   "y": 6.7,
+   "width": 9.0,
+   "height": 2.1,
+   "labelX": 0.75,
+   "labelY": 7.0
   },
   {
    "id": "Z3",
    "name": "Pantry & Drinks",
    "color": "#8D6E63",
-   "x": 13,
-   "y": 0,
-   "width": 6,
-   "height": 18.5
+   "x": 0,
+   "y": 4.6,
+   "width": 9.0,
+   "height": 2.1,
+   "labelX": 0.75,
+   "labelY": 4.9
   },
   {
    "id": "Z4",
-   "name": "Dairy & Eggs",
+   "name": "Dairy, Meat & Frozen",
    "color": "#1E88E5",
-   "x": 19,
-   "y": 0,
-   "width": 6,
-   "height": 18.5
+   "x": 0,
+   "y": 2.5,
+   "width": 9.0,
+   "height": 2.1,
+   "labelX": 0.75,
+   "labelY": 2.8
   },
   {
    "id": "Z5",
-   "name": "Meat, Fish & Frozen",
-   "color": "#E53935",
-   "x": 25,
+   "name": "Checkout & Exit",
+   "color": "#546E7A",
+   "x": 0,
    "y": 0,
-   "width": 7,
-   "height": 18.5
+   "width": 9.0,
+   "height": 2.5,
+   "labelX": 2.4,
+   "labelY": 1.25
+  }
+ ],
+ "walls": [
+  {
+   "x1": 0,
+   "y1": 0,
+   "x2": 6.0,
+   "y2": 0
+  },
+  {
+   "x1": 7.5,
+   "y1": 0,
+   "x2": 9.0,
+   "y2": 0
+  },
+  {
+   "x1": 0,
+   "y1": 12.0,
+   "x2": 6.0,
+   "y2": 12.0
+  },
+  {
+   "x1": 7.5,
+   "y1": 12.0,
+   "x2": 9.0,
+   "y2": 12.0
+  },
+  {
+   "x1": 0,
+   "y1": 0,
+   "x2": 0,
+   "y2": 12.0
+  },
+  {
+   "x1": 9.0,
+   "y1": 0,
+   "x2": 9.0,
+   "y2": 12.0
+  },
+  {
+   "x1": 1.2,
+   "y1": 2.5,
+   "x2": 7.8,
+   "y2": 2.5
   }
  ],
  "shelfUnits": [
   {
-   "x": 0,
-   "y": 3.5,
-   "width": 2.5,
-   "height": 14
+   "x": 1.5,
+   "y": 8.8,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S14",
+   "front": "S"
   },
   {
-   "x": 29.5,
-   "y": 3.5,
-   "width": 2.5,
-   "height": 14
+   "x": 3.0,
+   "y": 8.8,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S13",
+   "front": "S"
   },
   {
-   "x": 5.5,
-   "y": 3.5,
-   "width": 3,
-   "height": 5
+   "x": 4.5,
+   "y": 8.8,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S12",
+   "front": "S"
   },
   {
-   "x": 5.5,
-   "y": 11.5,
-   "width": 3,
-   "height": 6
+   "x": 6.0,
+   "y": 8.8,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S11",
+   "front": "S"
   },
   {
-   "x": 11.5,
-   "y": 3.5,
-   "width": 3,
-   "height": 5
+   "x": 1.5,
+   "y": 6.7,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S21",
+   "front": "S"
   },
   {
-   "x": 11.5,
-   "y": 11.5,
-   "width": 3,
-   "height": 6
+   "x": 3.0,
+   "y": 6.7,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S22",
+   "front": "S"
   },
   {
-   "x": 17.5,
-   "y": 3.5,
-   "width": 3,
-   "height": 5
+   "x": 4.5,
+   "y": 6.7,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S23",
+   "front": "S"
   },
   {
-   "x": 17.5,
-   "y": 11.5,
-   "width": 3,
-   "height": 6
+   "x": 6.0,
+   "y": 6.7,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S24",
+   "front": "S"
   },
   {
-   "x": 23.5,
-   "y": 3.5,
-   "width": 3,
-   "height": 5
+   "x": 1.5,
+   "y": 4.6,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S34",
+   "front": "S"
   },
   {
-   "x": 23.5,
-   "y": 11.5,
-   "width": 3,
-   "height": 6
+   "x": 3.0,
+   "y": 4.6,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S33",
+   "front": "S"
   },
   {
-   "x": 22,
-   "y": 20.3,
-   "width": 8,
-   "height": 1.2
+   "x": 4.5,
+   "y": 4.6,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S32",
+   "front": "S"
+  },
+  {
+   "x": 6.0,
+   "y": 4.6,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S31",
+   "front": "S"
+  },
+  {
+   "x": 1.5,
+   "y": 2.5,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S41",
+   "front": "S"
+  },
+  {
+   "x": 3.0,
+   "y": 2.5,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S42",
+   "front": "S"
+  },
+  {
+   "x": 4.5,
+   "y": 2.5,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S43",
+   "front": "S"
+  },
+  {
+   "x": 6.0,
+   "y": 2.5,
+   "width": 1.5,
+   "height": 0.6,
+   "label": "S44",
+   "front": "S"
   }
  ],
  "points": [
@@ -130,296 +246,272 @@
    "id": 1,
    "type": "ENTRANCE",
    "name": "Entrance",
-   "x": 2,
-   "y": 21,
-   "zoneId": null
+   "x": 6.75,
+   "y": 11.6,
+   "zoneId": "Z1"
   },
   {
    "id": 2,
    "type": "CHECKOUT",
-   "name": "Checkout",
-   "x": 26,
-   "y": 21,
-   "zoneId": null
+   "name": "Checkout & exit",
+   "x": 6.75,
+   "y": 0.6,
+   "zoneId": "Z5"
   },
   {
    "id": 3,
    "type": "JUNCTION",
-   "name": "Aisle A – back",
-   "x": 4,
-   "y": 2,
+   "name": "Left walkway – aisle 1",
+   "x": 0.75,
+   "y": 10.15,
    "zoneId": "Z1"
   },
   {
    "id": 4,
-   "type": "BEACON",
-   "name": "Beacon A (aisle A, middle)",
-   "x": 4,
-   "y": 10,
+   "type": "SHELF",
+   "name": "Shelf S14",
+   "x": 2.25,
+   "y": 10.15,
    "zoneId": "Z1"
   },
   {
    "id": 5,
-   "type": "JUNCTION",
-   "name": "Aisle A – front",
-   "x": 4,
-   "y": 19,
+   "type": "SHELF",
+   "name": "Shelf S13",
+   "x": 3.75,
+   "y": 10.15,
    "zoneId": "Z1"
   },
   {
    "id": 6,
-   "type": "JUNCTION",
-   "name": "Aisle B – back",
-   "x": 10,
-   "y": 2,
-   "zoneId": "Z2"
+   "type": "BEACON",
+   "name": "Beacon B1 (aisle 1)",
+   "x": 4.5,
+   "y": 10.15,
+   "zoneId": "Z1"
   },
   {
    "id": 7,
-   "type": "BEACON",
-   "name": "Beacon B (aisle B, middle)",
-   "x": 10,
-   "y": 10,
-   "zoneId": "Z2"
+   "type": "SHELF",
+   "name": "Shelf S12",
+   "x": 5.25,
+   "y": 10.15,
+   "zoneId": "Z1"
   },
   {
    "id": 8,
-   "type": "JUNCTION",
-   "name": "Aisle B – front",
-   "x": 10,
-   "y": 19,
-   "zoneId": "Z2"
+   "type": "SHELF",
+   "name": "Shelf S11",
+   "x": 6.75,
+   "y": 10.15,
+   "zoneId": "Z1"
   },
   {
    "id": 9,
    "type": "JUNCTION",
-   "name": "Aisle C – back",
-   "x": 16,
-   "y": 2,
-   "zoneId": "Z3"
+   "name": "Right walkway – aisle 1",
+   "x": 8.25,
+   "y": 10.15,
+   "zoneId": "Z1"
   },
   {
    "id": 10,
-   "type": "BEACON",
-   "name": "Beacon C (aisle C, middle)",
-   "x": 16,
-   "y": 10,
-   "zoneId": "Z3"
+   "type": "JUNCTION",
+   "name": "Left walkway – aisle 2",
+   "x": 0.75,
+   "y": 8.05,
+   "zoneId": "Z2"
   },
   {
    "id": 11,
-   "type": "JUNCTION",
-   "name": "Aisle C – front",
-   "x": 16,
-   "y": 19,
-   "zoneId": "Z3"
+   "type": "SHELF",
+   "name": "Shelf S21",
+   "x": 2.25,
+   "y": 8.05,
+   "zoneId": "Z2"
   },
   {
    "id": 12,
-   "type": "JUNCTION",
-   "name": "Aisle D – back",
-   "x": 22,
-   "y": 2,
-   "zoneId": "Z4"
+   "type": "SHELF",
+   "name": "Shelf S22",
+   "x": 3.75,
+   "y": 8.05,
+   "zoneId": "Z2"
   },
   {
    "id": 13,
    "type": "BEACON",
-   "name": "Beacon D (aisle D, middle)",
-   "x": 22,
-   "y": 10,
-   "zoneId": "Z4"
+   "name": "Beacon B2 (aisle 2)",
+   "x": 4.5,
+   "y": 8.05,
+   "zoneId": "Z2"
   },
   {
    "id": 14,
-   "type": "JUNCTION",
-   "name": "Aisle D – front",
-   "x": 22,
-   "y": 19,
-   "zoneId": "Z4"
+   "type": "SHELF",
+   "name": "Shelf S23",
+   "x": 5.25,
+   "y": 8.05,
+   "zoneId": "Z2"
   },
   {
    "id": 15,
-   "type": "JUNCTION",
-   "name": "Aisle E – back",
-   "x": 28,
-   "y": 2,
-   "zoneId": "Z5"
+   "type": "SHELF",
+   "name": "Shelf S24",
+   "x": 6.75,
+   "y": 8.05,
+   "zoneId": "Z2"
   },
   {
    "id": 16,
-   "type": "BEACON",
-   "name": "Beacon E (aisle E, middle)",
-   "x": 28,
-   "y": 10,
-   "zoneId": "Z5"
+   "type": "JUNCTION",
+   "name": "Right walkway – aisle 2",
+   "x": 8.25,
+   "y": 8.05,
+   "zoneId": "Z2"
   },
   {
    "id": 17,
    "type": "JUNCTION",
-   "name": "Aisle E – front",
-   "x": 28,
-   "y": 19,
-   "zoneId": "Z5"
+   "name": "Left walkway – aisle 3",
+   "x": 0.75,
+   "y": 5.95,
+   "zoneId": "Z3"
   },
   {
    "id": 18,
    "type": "SHELF",
-   "name": "Shelf A1",
-   "x": 4,
-   "y": 5,
-   "zoneId": "Z1"
+   "name": "Shelf S34",
+   "x": 2.25,
+   "y": 5.95,
+   "zoneId": "Z3"
   },
   {
    "id": 19,
    "type": "SHELF",
-   "name": "Shelf A2",
-   "x": 4,
-   "y": 7.5,
-   "zoneId": "Z1"
+   "name": "Shelf S33",
+   "x": 3.75,
+   "y": 5.95,
+   "zoneId": "Z3"
   },
   {
    "id": 20,
-   "type": "SHELF",
-   "name": "Shelf A3",
-   "x": 4,
-   "y": 13,
-   "zoneId": "Z1"
+   "type": "BEACON",
+   "name": "Beacon B3 (aisle 3)",
+   "x": 4.5,
+   "y": 5.95,
+   "zoneId": "Z3"
   },
   {
    "id": 21,
    "type": "SHELF",
-   "name": "Shelf A4",
-   "x": 4,
-   "y": 16,
-   "zoneId": "Z1"
+   "name": "Shelf S32",
+   "x": 5.25,
+   "y": 5.95,
+   "zoneId": "Z3"
   },
   {
    "id": 22,
    "type": "SHELF",
-   "name": "Shelf B1",
-   "x": 10,
-   "y": 5,
-   "zoneId": "Z2"
+   "name": "Shelf S31",
+   "x": 6.75,
+   "y": 5.95,
+   "zoneId": "Z3"
   },
   {
    "id": 23,
-   "type": "SHELF",
-   "name": "Shelf B2",
-   "x": 10,
-   "y": 7.5,
-   "zoneId": "Z2"
+   "type": "JUNCTION",
+   "name": "Right walkway – aisle 3",
+   "x": 8.25,
+   "y": 5.95,
+   "zoneId": "Z3"
   },
   {
    "id": 24,
-   "type": "SHELF",
-   "name": "Shelf B3",
-   "x": 10,
-   "y": 13,
-   "zoneId": "Z2"
+   "type": "JUNCTION",
+   "name": "Left walkway – aisle 4",
+   "x": 0.75,
+   "y": 3.85,
+   "zoneId": "Z4"
   },
   {
    "id": 25,
    "type": "SHELF",
-   "name": "Shelf B4",
-   "x": 10,
-   "y": 16,
-   "zoneId": "Z2"
+   "name": "Shelf S41",
+   "x": 2.25,
+   "y": 3.85,
+   "zoneId": "Z4"
   },
   {
    "id": 26,
    "type": "SHELF",
-   "name": "Shelf C1",
-   "x": 16,
-   "y": 5,
-   "zoneId": "Z3"
+   "name": "Shelf S42",
+   "x": 3.75,
+   "y": 3.85,
+   "zoneId": "Z4"
   },
   {
    "id": 27,
-   "type": "SHELF",
-   "name": "Shelf C2",
-   "x": 16,
-   "y": 7.5,
-   "zoneId": "Z3"
+   "type": "BEACON",
+   "name": "Beacon B4 (aisle 4)",
+   "x": 4.5,
+   "y": 3.85,
+   "zoneId": "Z4"
   },
   {
    "id": 28,
    "type": "SHELF",
-   "name": "Shelf C3",
-   "x": 16,
-   "y": 13,
-   "zoneId": "Z3"
+   "name": "Shelf S43",
+   "x": 5.25,
+   "y": 3.85,
+   "zoneId": "Z4"
   },
   {
    "id": 29,
    "type": "SHELF",
-   "name": "Shelf C4",
-   "x": 16,
-   "y": 16,
-   "zoneId": "Z3"
+   "name": "Shelf S44",
+   "x": 6.75,
+   "y": 3.85,
+   "zoneId": "Z4"
   },
   {
    "id": 30,
-   "type": "SHELF",
-   "name": "Shelf D1",
-   "x": 22,
-   "y": 5,
+   "type": "JUNCTION",
+   "name": "Right walkway – aisle 4",
+   "x": 8.25,
+   "y": 3.85,
    "zoneId": "Z4"
   },
   {
    "id": 31,
-   "type": "SHELF",
-   "name": "Shelf D2",
-   "x": 22,
-   "y": 7.5,
-   "zoneId": "Z4"
+   "type": "JUNCTION",
+   "name": "Left walkway – back",
+   "x": 0.75,
+   "y": 1.25,
+   "zoneId": "Z5"
   },
   {
    "id": 32,
-   "type": "SHELF",
-   "name": "Shelf D3",
-   "x": 22,
-   "y": 13,
-   "zoneId": "Z4"
+   "type": "BEACON",
+   "name": "Beacon B5 (back, near exit)",
+   "x": 4.5,
+   "y": 1.25,
+   "zoneId": "Z5"
   },
   {
    "id": 33,
-   "type": "SHELF",
-   "name": "Shelf D4",
-   "x": 22,
-   "y": 16,
-   "zoneId": "Z4"
+   "type": "JUNCTION",
+   "name": "Exit walkway",
+   "x": 6.75,
+   "y": 1.25,
+   "zoneId": "Z5"
   },
   {
    "id": 34,
-   "type": "SHELF",
-   "name": "Shelf E1",
-   "x": 28,
-   "y": 5,
-   "zoneId": "Z5"
-  },
-  {
-   "id": 35,
-   "type": "SHELF",
-   "name": "Shelf E2",
-   "x": 28,
-   "y": 7.5,
-   "zoneId": "Z5"
-  },
-  {
-   "id": 36,
-   "type": "SHELF",
-   "name": "Shelf E3",
-   "x": 28,
-   "y": 13,
-   "zoneId": "Z5"
-  },
-  {
-   "id": 37,
-   "type": "SHELF",
-   "name": "Shelf E4",
-   "x": 28,
-   "y": 16,
+   "type": "JUNCTION",
+   "name": "Right walkway – back",
+   "x": 8.25,
+   "y": 1.25,
    "zoneId": "Z5"
   }
  ],
@@ -427,272 +519,224 @@
   {
    "id": 1,
    "from": 3,
-   "to": 18,
-   "distance": 3.0
+   "to": 4,
+   "distance": 1.5
   },
   {
    "id": 2,
-   "from": 18,
-   "to": 19,
-   "distance": 2.5
+   "from": 4,
+   "to": 5,
+   "distance": 1.5
   },
   {
    "id": 3,
-   "from": 19,
-   "to": 4,
-   "distance": 2.5
+   "from": 5,
+   "to": 6,
+   "distance": 0.75
   },
   {
    "id": 4,
-   "from": 4,
-   "to": 20,
-   "distance": 3.0
+   "from": 6,
+   "to": 7,
+   "distance": 0.75
   },
   {
    "id": 5,
-   "from": 20,
-   "to": 21,
-   "distance": 3.0
+   "from": 7,
+   "to": 8,
+   "distance": 1.5
   },
   {
    "id": 6,
-   "from": 21,
-   "to": 5,
-   "distance": 3.0
+   "from": 8,
+   "to": 9,
+   "distance": 1.5
   },
   {
    "id": 7,
-   "from": 6,
-   "to": 22,
-   "distance": 3.0
+   "from": 10,
+   "to": 11,
+   "distance": 1.5
   },
   {
    "id": 8,
-   "from": 22,
-   "to": 23,
-   "distance": 2.5
+   "from": 11,
+   "to": 12,
+   "distance": 1.5
   },
   {
    "id": 9,
-   "from": 23,
-   "to": 7,
-   "distance": 2.5
+   "from": 12,
+   "to": 13,
+   "distance": 0.75
   },
   {
    "id": 10,
-   "from": 7,
-   "to": 24,
-   "distance": 3.0
+   "from": 13,
+   "to": 14,
+   "distance": 0.75
   },
   {
    "id": 11,
-   "from": 24,
-   "to": 25,
-   "distance": 3.0
+   "from": 14,
+   "to": 15,
+   "distance": 1.5
   },
   {
    "id": 12,
-   "from": 25,
-   "to": 8,
-   "distance": 3.0
+   "from": 15,
+   "to": 16,
+   "distance": 1.5
   },
   {
    "id": 13,
-   "from": 9,
-   "to": 26,
-   "distance": 3.0
+   "from": 17,
+   "to": 18,
+   "distance": 1.5
   },
   {
    "id": 14,
-   "from": 26,
-   "to": 27,
-   "distance": 2.5
+   "from": 18,
+   "to": 19,
+   "distance": 1.5
   },
   {
    "id": 15,
-   "from": 27,
-   "to": 10,
-   "distance": 2.5
+   "from": 19,
+   "to": 20,
+   "distance": 0.75
   },
   {
    "id": 16,
-   "from": 10,
-   "to": 28,
-   "distance": 3.0
+   "from": 20,
+   "to": 21,
+   "distance": 0.75
   },
   {
    "id": 17,
-   "from": 28,
-   "to": 29,
-   "distance": 3.0
+   "from": 21,
+   "to": 22,
+   "distance": 1.5
   },
   {
    "id": 18,
-   "from": 29,
-   "to": 11,
-   "distance": 3.0
+   "from": 22,
+   "to": 23,
+   "distance": 1.5
   },
   {
    "id": 19,
-   "from": 12,
-   "to": 30,
-   "distance": 3.0
+   "from": 24,
+   "to": 25,
+   "distance": 1.5
   },
   {
    "id": 20,
-   "from": 30,
-   "to": 31,
-   "distance": 2.5
+   "from": 25,
+   "to": 26,
+   "distance": 1.5
   },
   {
    "id": 21,
-   "from": 31,
-   "to": 13,
-   "distance": 2.5
+   "from": 26,
+   "to": 27,
+   "distance": 0.75
   },
   {
    "id": 22,
-   "from": 13,
-   "to": 32,
-   "distance": 3.0
+   "from": 27,
+   "to": 28,
+   "distance": 0.75
   },
   {
    "id": 23,
-   "from": 32,
-   "to": 33,
-   "distance": 3.0
+   "from": 28,
+   "to": 29,
+   "distance": 1.5
   },
   {
    "id": 24,
-   "from": 33,
-   "to": 14,
-   "distance": 3.0
+   "from": 29,
+   "to": 30,
+   "distance": 1.5
   },
   {
    "id": 25,
-   "from": 15,
-   "to": 34,
-   "distance": 3.0
+   "from": 31,
+   "to": 32,
+   "distance": 3.75
   },
   {
    "id": 26,
-   "from": 34,
-   "to": 35,
-   "distance": 2.5
+   "from": 32,
+   "to": 33,
+   "distance": 2.25
   },
   {
    "id": 27,
-   "from": 35,
-   "to": 16,
-   "distance": 2.5
+   "from": 33,
+   "to": 34,
+   "distance": 1.5
   },
   {
    "id": 28,
-   "from": 16,
-   "to": 36,
-   "distance": 3.0
+   "from": 3,
+   "to": 10,
+   "distance": 2.1
   },
   {
    "id": 29,
-   "from": 36,
-   "to": 37,
-   "distance": 3.0
+   "from": 10,
+   "to": 17,
+   "distance": 2.1
   },
   {
    "id": 30,
-   "from": 37,
-   "to": 17,
-   "distance": 3.0
+   "from": 17,
+   "to": 24,
+   "distance": 2.1
   },
   {
    "id": 31,
-   "from": 3,
-   "to": 6,
-   "distance": 6.0
+   "from": 24,
+   "to": 31,
+   "distance": 2.6
   },
   {
    "id": 32,
-   "from": 6,
-   "to": 9,
-   "distance": 6.0
+   "from": 9,
+   "to": 16,
+   "distance": 2.1
   },
   {
    "id": 33,
-   "from": 9,
-   "to": 12,
-   "distance": 6.0
+   "from": 16,
+   "to": 23,
+   "distance": 2.1
   },
   {
    "id": 34,
-   "from": 12,
-   "to": 15,
-   "distance": 6.0
+   "from": 23,
+   "to": 30,
+   "distance": 2.1
   },
   {
    "id": 35,
-   "from": 4,
-   "to": 7,
-   "distance": 6.0
+   "from": 30,
+   "to": 34,
+   "distance": 2.6
   },
   {
    "id": 36,
-   "from": 7,
-   "to": 10,
-   "distance": 6.0
+   "from": 1,
+   "to": 8,
+   "distance": 1.45
   },
   {
    "id": 37,
-   "from": 10,
-   "to": 13,
-   "distance": 6.0
-  },
-  {
-   "id": 38,
-   "from": 13,
-   "to": 16,
-   "distance": 6.0
-  },
-  {
-   "id": 39,
-   "from": 5,
-   "to": 8,
-   "distance": 6.0
-  },
-  {
-   "id": 40,
-   "from": 8,
-   "to": 11,
-   "distance": 6.0
-  },
-  {
-   "id": 41,
-   "from": 11,
-   "to": 14,
-   "distance": 6.0
-  },
-  {
-   "id": 42,
-   "from": 14,
-   "to": 17,
-   "distance": 6.0
-  },
-  {
-   "id": 43,
-   "from": 1,
-   "to": 5,
-   "distance": 2.83
-  },
-  {
-   "id": 44,
-   "from": 14,
+   "from": 33,
    "to": 2,
-   "distance": 4.47
-  },
-  {
-   "id": 45,
-   "from": 17,
-   "to": 2,
-   "distance": 2.83
+   "distance": 0.65
   }
  ],
  "products": [
@@ -702,7 +746,7 @@
    "category": "Fruit",
    "price": 2.49,
    "unit": "1 kg",
-   "shelfPointId": 18,
+   "shelfPointId": 8,
    "keywords": [
     "apple",
     "apples"
@@ -716,7 +760,7 @@
    "category": "Fruit",
    "price": 1.79,
    "unit": "5 pcs",
-   "shelfPointId": 18,
+   "shelfPointId": 8,
    "keywords": [
     "banana",
     "bananas"
@@ -730,7 +774,7 @@
    "category": "Fruit",
    "price": 1.29,
    "unit": "3 pcs",
-   "shelfPointId": 18,
+   "shelfPointId": 8,
    "keywords": [
     "lemon",
     "lemons",
@@ -745,7 +789,7 @@
    "category": "Vegetables",
    "price": 1.99,
    "unit": "500 g",
-   "shelfPointId": 19,
+   "shelfPointId": 7,
    "keywords": [
     "tomato",
     "tomatoes",
@@ -760,7 +804,7 @@
    "category": "Vegetables",
    "price": 0.89,
    "unit": "1 pc",
-   "shelfPointId": 19,
+   "shelfPointId": 7,
    "keywords": [
     "cucumber"
    ],
@@ -773,7 +817,7 @@
    "category": "Vegetables",
    "price": 1.49,
    "unit": "1 pc",
-   "shelfPointId": 19,
+   "shelfPointId": 7,
    "keywords": [
     "bell pepper",
     "red pepper",
@@ -788,7 +832,7 @@
    "category": "Vegetables",
    "price": 1.19,
    "unit": "1 kg",
-   "shelfPointId": 20,
+   "shelfPointId": 5,
    "keywords": [
     "onion",
     "onions",
@@ -803,7 +847,7 @@
    "category": "Vegetables",
    "price": 0.99,
    "unit": "3 bulbs",
-   "shelfPointId": 20,
+   "shelfPointId": 5,
    "keywords": [
     "garlic",
     "garlic clove"
@@ -817,7 +861,7 @@
    "category": "Vegetables",
    "price": 2.29,
    "unit": "2 kg",
-   "shelfPointId": 20,
+   "shelfPointId": 5,
    "keywords": [
     "potato",
     "potatoes"
@@ -831,7 +875,7 @@
    "category": "Vegetables",
    "price": 0.99,
    "unit": "1 kg",
-   "shelfPointId": 21,
+   "shelfPointId": 4,
    "keywords": [
     "carrot",
     "carrots"
@@ -845,7 +889,7 @@
    "category": "Vegetables",
    "price": 1.09,
    "unit": "1 head",
-   "shelfPointId": 21,
+   "shelfPointId": 4,
    "keywords": [
     "lettuce",
     "salad"
@@ -861,7 +905,7 @@
    "category": "Vegetables",
    "price": 1.69,
    "unit": "300 g",
-   "shelfPointId": 21,
+   "shelfPointId": 4,
    "keywords": [
     "spinach",
     "baby spinach"
@@ -877,7 +921,7 @@
    "category": "Bakery",
    "price": 2.19,
    "unit": "800 g",
-   "shelfPointId": 22,
+   "shelfPointId": 11,
    "keywords": [
     "bread",
     "whole wheat bread",
@@ -894,7 +938,7 @@
    "category": "Bakery",
    "price": 2.49,
    "unit": "4 pcs",
-   "shelfPointId": 22,
+   "shelfPointId": 11,
    "keywords": [
     "croissant",
     "croissants"
@@ -910,7 +954,7 @@
    "category": "Breakfast",
    "price": 1.89,
    "unit": "400 g",
-   "shelfPointId": 23,
+   "shelfPointId": 12,
    "keywords": [
     "pancake mix",
     "pancake"
@@ -928,7 +972,7 @@
    "category": "Breakfast",
    "price": 4.99,
    "unit": "250 ml",
-   "shelfPointId": 23,
+   "shelfPointId": 12,
    "keywords": [
     "maple syrup",
     "syrup"
@@ -942,7 +986,7 @@
    "category": "Breakfast",
    "price": 1.39,
    "unit": "500 g",
-   "shelfPointId": 24,
+   "shelfPointId": 14,
    "keywords": [
     "oats",
     "rolled oats",
@@ -957,7 +1001,7 @@
    "category": "Breakfast",
    "price": 2.59,
    "unit": "500 g",
-   "shelfPointId": 24,
+   "shelfPointId": 14,
    "keywords": [
     "cornflakes",
     "cereal"
@@ -973,7 +1017,7 @@
    "category": "Breakfast",
    "price": 3.49,
    "unit": "350 g",
-   "shelfPointId": 24,
+   "shelfPointId": 14,
    "keywords": [
     "honey"
    ],
@@ -986,7 +1030,7 @@
    "category": "Hot drinks",
    "price": 5.99,
    "unit": "500 g",
-   "shelfPointId": 25,
+   "shelfPointId": 15,
    "keywords": [
     "coffee",
     "ground coffee"
@@ -1000,7 +1044,7 @@
    "category": "Hot drinks",
    "price": 2.29,
    "unit": "20 bags",
-   "shelfPointId": 25,
+   "shelfPointId": 15,
    "keywords": [
     "tea",
     "black tea"
@@ -1016,7 +1060,7 @@
    "category": "Breakfast",
    "price": 2.99,
    "unit": "350 g",
-   "shelfPointId": 25,
+   "shelfPointId": 15,
    "keywords": [
     "peanut butter"
    ],
@@ -1031,7 +1075,7 @@
    "category": "Pasta & Rice",
    "price": 1.19,
    "unit": "500 g",
-   "shelfPointId": 26,
+   "shelfPointId": 22,
    "keywords": [
     "spaghetti",
     "pasta"
@@ -1050,7 +1094,7 @@
    "category": "Pasta & Rice",
    "price": 1.19,
    "unit": "500 g",
-   "shelfPointId": 26,
+   "shelfPointId": 22,
    "keywords": [
     "penne",
     "pasta"
@@ -1068,7 +1112,7 @@
    "category": "Pasta & Rice",
    "price": 2.49,
    "unit": "1 kg",
-   "shelfPointId": 26,
+   "shelfPointId": 22,
    "keywords": [
     "rice",
     "basmati rice"
@@ -1082,7 +1126,7 @@
    "category": "Sauces & Oil",
    "price": 1.49,
    "unit": "500 g",
-   "shelfPointId": 27,
+   "shelfPointId": 21,
    "keywords": [
     "passata",
     "tomato sauce",
@@ -1099,7 +1143,7 @@
    "category": "Sauces & Oil",
    "price": 6.99,
    "unit": "750 ml",
-   "shelfPointId": 27,
+   "shelfPointId": 21,
    "keywords": [
     "olive oil",
     "oil",
@@ -1114,7 +1158,7 @@
    "category": "Sauces & Oil",
    "price": 2.99,
    "unit": "1 l",
-   "shelfPointId": 27,
+   "shelfPointId": 21,
    "keywords": [
     "sunflower oil",
     "vegetable oil",
@@ -1129,7 +1173,7 @@
    "category": "Baking & Spices",
    "price": 0.59,
    "unit": "1 kg",
-   "shelfPointId": 28,
+   "shelfPointId": 19,
    "keywords": [
     "salt",
     "sea salt"
@@ -1143,7 +1187,7 @@
    "category": "Baking & Spices",
    "price": 1.99,
    "unit": "50 g",
-   "shelfPointId": 28,
+   "shelfPointId": 19,
    "keywords": [
     "black pepper",
     "pepper",
@@ -1158,7 +1202,7 @@
    "category": "Baking & Spices",
    "price": 1.29,
    "unit": "1 kg",
-   "shelfPointId": 28,
+   "shelfPointId": 19,
    "keywords": [
     "sugar",
     "caster sugar"
@@ -1172,7 +1216,7 @@
    "category": "Baking & Spices",
    "price": 0.99,
    "unit": "1 kg",
-   "shelfPointId": 28,
+   "shelfPointId": 19,
    "keywords": [
     "flour",
     "all purpose flour",
@@ -1187,7 +1231,7 @@
    "category": "Drinks",
    "price": 0.69,
    "unit": "1.5 l",
-   "shelfPointId": 29,
+   "shelfPointId": 18,
    "keywords": [
     "water",
     "mineral water"
@@ -1201,7 +1245,7 @@
    "category": "Drinks",
    "price": 2.39,
    "unit": "1 l",
-   "shelfPointId": 29,
+   "shelfPointId": 18,
    "keywords": [
     "orange juice",
     "juice"
@@ -1215,7 +1259,7 @@
    "category": "Drinks",
    "price": 1.79,
    "unit": "1.5 l",
-   "shelfPointId": 29,
+   "shelfPointId": 18,
    "keywords": [
     "cola",
     "soda"
@@ -1229,7 +1273,7 @@
    "category": "Dairy",
    "price": 1.15,
    "unit": "1 l",
-   "shelfPointId": 30,
+   "shelfPointId": 25,
    "keywords": [
     "milk",
     "whole milk",
@@ -1244,7 +1288,7 @@
    "category": "Dairy",
    "price": 2.69,
    "unit": "250 g",
-   "shelfPointId": 30,
+   "shelfPointId": 25,
    "keywords": [
     "butter",
     "unsalted butter"
@@ -1258,7 +1302,7 @@
    "category": "Eggs",
    "price": 2.99,
    "unit": "10 pcs",
-   "shelfPointId": 31,
+   "shelfPointId": 25,
    "keywords": [
     "egg",
     "eggs",
@@ -1274,7 +1318,7 @@
    "category": "Dairy",
    "price": 1.39,
    "unit": "200 ml",
-   "shelfPointId": 31,
+   "shelfPointId": 25,
    "keywords": [
     "cream",
     "cooking cream",
@@ -1289,7 +1333,7 @@
    "category": "Cheese",
    "price": 3.99,
    "unit": "150 g",
-   "shelfPointId": 32,
+   "shelfPointId": 26,
    "keywords": [
     "parmesan",
     "parmigiano",
@@ -1306,7 +1350,7 @@
    "category": "Cheese",
    "price": 1.29,
    "unit": "125 g",
-   "shelfPointId": 32,
+   "shelfPointId": 26,
    "keywords": [
     "mozzarella"
    ],
@@ -1323,7 +1367,7 @@
    "category": "Cheese",
    "price": 4.49,
    "unit": "400 g",
-   "shelfPointId": 32,
+   "shelfPointId": 26,
    "keywords": [
     "gouda",
     "cheese",
@@ -1341,7 +1385,7 @@
    "category": "Dairy",
    "price": 1.99,
    "unit": "500 g",
-   "shelfPointId": 33,
+   "shelfPointId": 26,
    "keywords": [
     "yogurt",
     "greek yogurt",
@@ -1356,7 +1400,7 @@
    "category": "Meat",
    "price": 5.99,
    "unit": "500 g",
-   "shelfPointId": 34,
+   "shelfPointId": 28,
    "keywords": [
     "chicken",
     "chicken breast",
@@ -1373,7 +1417,7 @@
    "category": "Meat",
    "price": 4.99,
    "unit": "500 g",
-   "shelfPointId": 34,
+   "shelfPointId": 28,
    "keywords": [
     "minced beef",
     "ground beef",
@@ -1391,7 +1435,7 @@
    "category": "Meat",
    "price": 2.79,
    "unit": "150 g",
-   "shelfPointId": 35,
+   "shelfPointId": 28,
    "keywords": [
     "bacon",
     "pancetta",
@@ -1406,7 +1450,7 @@
    "category": "Fish",
    "price": 7.49,
    "unit": "250 g",
-   "shelfPointId": 35,
+   "shelfPointId": 28,
    "keywords": [
     "salmon",
     "salmon fillet"
@@ -1422,7 +1466,7 @@
    "category": "Frozen",
    "price": 3.29,
    "unit": "1 pc",
-   "shelfPointId": 36,
+   "shelfPointId": 29,
    "keywords": [
     "pizza",
     "frozen pizza"
@@ -1436,7 +1480,7 @@
    "category": "Frozen",
    "price": 1.59,
    "unit": "750 g",
-   "shelfPointId": 36,
+   "shelfPointId": 29,
    "keywords": [
     "peas",
     "frozen peas"
@@ -1450,7 +1494,7 @@
    "category": "Frozen",
    "price": 3.99,
    "unit": "1 l",
-   "shelfPointId": 37,
+   "shelfPointId": 29,
    "keywords": [
     "ice cream",
     "vanilla ice cream"
@@ -1464,7 +1508,7 @@
    "category": "Frozen",
    "price": 3.49,
    "unit": "500 g",
-   "shelfPointId": 37,
+   "shelfPointId": 29,
    "keywords": [
     "berries",
     "frozen berries",
@@ -1910,7 +1954,7 @@
    "major": 1,
    "minor": 1,
    "zoneId": "Z1",
-   "pointId": 4
+   "pointId": 6
   },
   {
    "id": 2,
@@ -1918,7 +1962,7 @@
    "major": 1,
    "minor": 2,
    "zoneId": "Z2",
-   "pointId": 7
+   "pointId": 13
   },
   {
    "id": 3,
@@ -1926,7 +1970,7 @@
    "major": 1,
    "minor": 3,
    "zoneId": "Z3",
-   "pointId": 10
+   "pointId": 20
   },
   {
    "id": 4,
@@ -1934,7 +1978,7 @@
    "major": 1,
    "minor": 4,
    "zoneId": "Z4",
-   "pointId": 13
+   "pointId": 27
   },
   {
    "id": 5,
@@ -1942,7 +1986,7 @@
    "major": 1,
    "minor": 5,
    "zoneId": "Z5",
-   "pointId": 16
+   "pointId": 32
   }
  ]
 }

@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import android.graphics.BitmapFactory
 import nl.fontys.foodcompass.data.model.PointType
+import nl.fontys.foodcompass.data.model.Side
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -39,6 +40,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import nl.fontys.foodcompass.data.model.MapPoint
 import nl.fontys.foodcompass.data.model.Store
@@ -94,6 +96,8 @@ fun StoreMap(
             },
     ) {
         val scale = size.width / store.width
+        // Markers keep a readable size on small stores, where one metre is many pixels.
+        val mk = minOf(scale, 11.dp.toPx())
         fun p(x: Float, y: Float) = Offset(x * scale, y * scale)
         fun p(point: MapPoint) = p(point.x, point.y)
 
@@ -121,39 +125,84 @@ fun StoreMap(
             }
         }
 
-        // Shelving units (display only)
+        // Shelf sections (display only): zone colour, section code, thick edge on the side you pick from
         store.shelfUnits.forEach { r ->
+            val zoneColor = store.zoneAt(r.x + r.width / 2, r.y + r.height / 2)?.let { Color(it.color) }
+            val topLeft = p(r.x, r.y)
+            val w = r.width * scale
+            val h = r.height * scale
             drawRoundRect(
-                color = colors.outline.copy(alpha = 0.55f),
-                topLeft = p(r.x, r.y),
-                size = Size(r.width * scale, r.height * scale),
+                color = zoneColor?.copy(alpha = 0.75f) ?: colors.outline.copy(alpha = 0.55f),
+                topLeft = topLeft,
+                size = Size(w, h),
                 cornerRadius = CornerRadius(4f, 4f),
             )
+            if (r.label != null || r.front != null) {
+                // thin separators between neighbouring sections
+                drawRect(Color.White.copy(alpha = 0.6f), topLeft, Size(w, h), style = Stroke(width = 1.dp.toPx()))
+            }
+            r.front?.let { side ->
+                val edge = 3.dp.toPx()
+                val (start, end) = when (side) {
+                    Side.N -> topLeft to Offset(topLeft.x + w, topLeft.y)
+                    Side.S -> Offset(topLeft.x, topLeft.y + h) to Offset(topLeft.x + w, topLeft.y + h)
+                    Side.W -> topLeft to Offset(topLeft.x, topLeft.y + h)
+                    Side.E -> Offset(topLeft.x + w, topLeft.y) to Offset(topLeft.x + w, topLeft.y + h)
+                }
+                drawLine(
+                    (zoneColor ?: colors.outline).copy(alpha = 1f).darken(),
+                    start, end, strokeWidth = edge, cap = StrokeCap.Butt,
+                )
+            }
+            r.label?.let {
+                drawLabel(
+                    textMeasurer, it, Offset(topLeft.x + w / 2, topLeft.y + h / 2), Color.White,
+                    fontSize = (h * 0.45f / density).coerceIn(7f, 11f), bold = true, maxWidthPx = w,
+                )
+            }
         }
 
-        // Zone names along the back wall
-        store.zones.forEach { zone ->
-            drawLabel(
-                textMeasurer, zone.name.substringBefore(" &").substringBefore(","),
-                center = p(zone.x + zone.width / 2, 0.9f),
-                color = Color(zone.color).copy(alpha = 1f),
-                fontSize = (scale * 0.75f).coerceIn(8f, 13f),
-                maxWidthPx = zone.width * scale,
+        // Walls (outer walls with the entrance / exit openings, partitions)
+        store.walls.forEach { wall ->
+            drawLine(
+                colors.onSurfaceVariant, p(wall.x1, wall.y1), p(wall.x2, wall.y2),
+                strokeWidth = 3.dp.toPx(), cap = StrokeCap.Square,
             )
         }
 
-        // Entrance / checkout
+        // Zone names: at the position from the store data, or along the top of the zone
+        store.zones.forEach { zone ->
+            val lx = zone.labelX
+            val ly = zone.labelY
+            val center = if (lx != null && ly != null) p(lx, ly) else p(zone.x + zone.width / 2, zone.y + 0.9f)
+            val room = if (lx != null) 2 * minOf(lx - zone.x, zone.x + zone.width - lx) else zone.width
+            drawLabel(
+                textMeasurer, zone.name.substringBefore(" &").substringBefore(","),
+                center = center,
+                color = Color(zone.color).copy(alpha = 1f),
+                fontSize = (scale * 0.75f).coerceIn(8f, 12f),
+                bold = true,
+                maxWidthPx = room * scale,
+            )
+        }
+
+        // Entrance / checkout: label beside the point, on the side with more room
+        fun besidePoint(point: MapPoint): Offset {
+            val dx = if (point.x + 1.5f <= store.width - 0.3f) 1.5f else -1.5f
+            return p(point.x + dx, point.y)
+        }
         store.pointsById[store.entrancePointId]?.let {
-            drawLabel(textMeasurer, "IN ↑", p(it.x + 2.2f, it.y), colors.primary, fontSize = 11f, bold = true)
+            drawLabel(textMeasurer, "IN ↑", besidePoint(it), colors.primary, fontSize = 11f, bold = true)
         }
         store.pointsById[store.checkoutPointId]?.let {
-            drawLabel(textMeasurer, "CHECKOUT", p(it.x - 3.4f, it.y + 0.3f), colors.onSurfaceVariant, fontSize = 9f, bold = true)
+            drawLabel(textMeasurer, "EXIT", besidePoint(it), colors.onSurfaceVariant, fontSize = 9f, bold = true)
         }
 
         // Beacons (fixed radio points)
         store.points.filter { it.type == PointType.BEACON }.forEach { beacon ->
-            drawCircle(colors.outline, radius = scale * 0.32f, center = p(beacon), style = Stroke(width = 2f))
-            drawCircle(colors.outline, radius = scale * 0.12f, center = p(beacon))
+            drawCircle(PositionBlue.copy(alpha = 0.18f), radius = mk * 0.6f, center = p(beacon))
+            drawCircle(colors.outline, radius = mk * 0.32f, center = p(beacon), style = Stroke(width = 2f))
+            drawCircle(colors.outline, radius = mk * 0.12f, center = p(beacon))
         }
 
         // Route: next leg bold, later legs lighter
@@ -167,7 +216,7 @@ fun StoreMap(
                 path = path,
                 color = if (index == 0) colors.primary else colors.primary.copy(alpha = 0.35f),
                 style = Stroke(
-                    width = if (index == 0) scale * 0.45f else scale * 0.28f,
+                    width = if (index == 0) mk * 0.45f else mk * 0.28f,
                     cap = StrokeCap.Round,
                     join = StrokeJoin.Round,
                     pathEffect = if (index == 0) null else PathEffect.dashPathEffect(floatArrayOf(14f, 10f)),
@@ -178,9 +227,9 @@ fun StoreMap(
         // Deals on the route
         deals.forEach { deal ->
             store.pointsById[deal.product.shelfPointId]?.let { shelf ->
-                val c = p(shelf.x + 0.9f, shelf.y - 0.9f)
-                drawCircle(DealOrange, radius = scale * 0.45f, center = c)
-                drawLabel(textMeasurer, "%", c, Color.White, fontSize = (scale * 0.55f).coerceIn(7f, 12f), bold = true)
+                val c = p(shelf.x, shelf.y) + Offset(mk * 0.9f, -mk * 0.9f)
+                drawCircle(DealOrange, radius = mk * 0.45f, center = c)
+                drawLabel(textMeasurer, "%", c, Color.White, fontSize = 9f, bold = true)
             }
         }
 
@@ -188,7 +237,7 @@ fun StoreMap(
         stops.forEachIndexed { index, stop ->
             val c = p(stop.point)
             val isNext = index == 0
-            val radius = scale * if (isNext) 0.85f else 0.65f
+            val radius = mk * if (isNext) 0.85f else 0.65f
             if (isNext) drawCircle(FcAmber, radius = radius * 1.35f, center = c)
             drawCircle(if (stop.isCheckout) colors.secondary else colors.primary, radius = radius, center = c)
             drawLabel(
@@ -204,7 +253,7 @@ fun StoreMap(
         // Customer position
         position?.let {
             val c = p(it)
-            val base = scale * 0.6f
+            val base = mk * 0.6f
             drawCircle(
                 PositionBlue.copy(alpha = if (positionConfident) 0.25f else 0.12f),
                 radius = base * (if (positionConfident) 1.8f else 3.2f) * pulse,
@@ -234,3 +283,5 @@ private fun DrawScope.drawLabel(
     if (maxWidthPx != null && layout.size.width > maxWidthPx) return
     drawText(layout, topLeft = Offset(center.x - layout.size.width / 2f, center.y - layout.size.height / 2f))
 }
+
+private fun Color.darken(factor: Float = 0.65f) = Color(red * factor, green * factor, blue * factor, alpha)

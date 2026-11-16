@@ -7,25 +7,35 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Design document 3.3 – the two snapping cases. */
+/** Design document 3.3 – the two snapping cases, on the 9 × 12 m classroom layout. */
 class PositionSnapperTest {
     private val store = TestData.store
-    private fun beacon(letter: Char) = store.points.first { it.type == PointType.BEACON && it.name.startsWith("Beacon $letter") }.id
+    private fun beacon(number: Int) =
+        store.points.first { it.type == PointType.BEACON && it.name.startsWith("Beacon B$number") }.id
 
     @Test
     fun `beacon close to the route - dot snaps onto the route`() {
-        // route walks up aisle C past shelf C3 (13 m) – the C beacon (10 m) is 3 m away
-        val route = listOf(TestData.shelf("C4"), TestData.shelf("C3"))
-        val snap = PositionSnapper.snap(store, beacon('C'), route)
+        // route walks along aisle 3 past S32, which is 0.75 m from beacon B3
+        val route = listOf(TestData.shelf("S31"), TestData.shelf("S32"))
+        val snap = PositionSnapper.snap(store, beacon(3), route)
         assertTrue(snap.snappedToRoute)
-        assertEquals(TestData.shelf("C3"), snap.pointId)
+        assertEquals(TestData.shelf("S32"), snap.pointId)
     }
 
     @Test
-    fun `beacon off the route - dot snaps to the beacon point`() {
-        val route = listOf(TestData.shelf("A1"), TestData.shelf("A2"))
-        val snap = PositionSnapper.snap(store, beacon('E'), route)
+    fun `route in the next aisle is not used - dot snaps to the beacon point`() {
+        // aisle 2 is only 2.1 m from beacon B3, but it is another zone
+        val route = listOf(TestData.shelf("S23"), TestData.shelf("S24"))
+        val snap = PositionSnapper.snap(store, beacon(3), route)
         assertFalse(snap.snappedToRoute)
-        assertEquals(beacon('E'), snap.pointId)
+        assertEquals(beacon(3), snap.pointId)
+    }
+
+    @Test
+    fun `beacon far from the route - dot snaps to the beacon point`() {
+        val route = listOf(TestData.shelf("S11"), TestData.shelf("S12"))
+        val snap = PositionSnapper.snap(store, beacon(5), route)
+        assertFalse(snap.snappedToRoute)
+        assertEquals(beacon(5), snap.pointId)
     }
 }

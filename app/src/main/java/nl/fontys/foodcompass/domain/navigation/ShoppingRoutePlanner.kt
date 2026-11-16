@@ -76,9 +76,11 @@ class ShoppingRoutePlanner(
         val byShelf: Map<Int, List<Pair<Product, ShoppingItem>>> = known.groupBy { it.first.shelfPointId }
 
         val optimized = optimizer.optimize(startPointId, byShelf.keys, end)
+        // Naive walk: zone after zone in the order of the store data, each from left to right
+        val zoneOrder = store.zones.withIndex().associate { (index, zone) -> zone.id to index }
         val aisleOrder = byShelf.keys
             .mapNotNull(store.pointsById::get)
-            .sortedWith(compareBy<MapPoint> { it.x }.thenBy { it.y })
+            .sortedWith(compareBy<MapPoint> { zoneOrder[it.zoneId] ?: Int.MAX_VALUE }.thenBy { it.x }.thenBy { it.y })
             .map { it.id }
         val listOrder = known.map { it.first.shelfPointId }.distinct()
 

@@ -32,7 +32,7 @@ class RouteOptimizerTest {
         val optimizer = RouteOptimizer(StoreGraph(TestData.store.connections))
         val start = TestData.store.entrancePointId
         val end = TestData.store.checkoutPointId
-        val targets = listOf("A1", "C3", "E2", "B4", "D1").map(TestData::shelf)
+        val targets = listOf("S14", "S22", "S33", "S43", "S12").map(TestData::shelf)
 
         val best = optimizer.optimize(start, targets, end)
         permutations(targets).forEach { order ->

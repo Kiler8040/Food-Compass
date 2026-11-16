@@ -33,6 +33,8 @@ import nl.fontys.foodcompass.AppContainer
 import nl.fontys.foodcompass.FoodCompassApplication
 import nl.fontys.foodcompass.data.model.Store
 import nl.fontys.foodcompass.data.repository.StoreState
+import nl.fontys.foodcompass.ui.calibration.BeaconCheckScreen
+import nl.fontys.foodcompass.ui.calibration.BeaconCheckViewModel
 import nl.fontys.foodcompass.ui.list.ShoppingListScreen
 import nl.fontys.foodcompass.ui.list.ShoppingListViewModel
 import nl.fontys.foodcompass.ui.navigation.NavigationScreen
@@ -50,6 +52,7 @@ object Routes {
     const val RECIPE = "recipe"
     const val STORE = "store"
     const val NAVIGATE = "navigate"
+    const val BEACONS = "beacons"
 }
 
 @Composable
@@ -81,6 +84,7 @@ fun FoodCompassNavHost() {
                     onSearch = { nav.navigate(Routes.SEARCH) },
                     onRecipe = { nav.navigate(Routes.RECIPE) },
                     onStartRoute = { nav.navigate(Routes.STORE) },
+                    onBeaconCheck = { nav.navigate(Routes.BEACONS) },
                 )
             }
             composable(Routes.SEARCH) {
@@ -102,6 +106,10 @@ fun FoodCompassNavHost() {
             composable(Routes.NAVIGATE) {
                 val vm = appViewModel { NavigationViewModel(it, store) }
                 NavigationScreen(viewModel = vm, onBack = { nav.popBackStack() })
+            }
+            composable(Routes.BEACONS) {
+                val vm = appViewModel { BeaconCheckViewModel(it, store) }
+                BeaconCheckScreen(viewModel = vm, onBack = { nav.popBackStack() })
             }
         }
     }

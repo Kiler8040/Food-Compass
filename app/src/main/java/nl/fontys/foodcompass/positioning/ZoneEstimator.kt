@@ -10,6 +10,8 @@ data class BeaconReading(
     val minor: Int,
     val rssi: Int,
     val timestampMillis: Long,
+    /** "Measured power" the beacon advertises (expected RSSI at 1 m), if known. */
+    val txPower: Int? = null,
 )
 
 /** The five outcomes of the zone determination loop (BLE Zone Detection design, flowchart). */
