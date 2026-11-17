@@ -8,4 +8,8 @@
             <certificates src="system" />
         </trust-anchors>
     </base-config>
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.61.1.87</domain>
+    </domain-config>
 </network-security-config>
