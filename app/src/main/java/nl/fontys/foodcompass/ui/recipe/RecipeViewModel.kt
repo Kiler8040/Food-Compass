@@ -3,6 +3,8 @@ package nl.fontys.foodcompass.ui.recipe
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
+import android.util.Log
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,14 +37,17 @@ data class RecipeUiState(
     val isExtracting: Boolean = false,
     val rows: List<IngredientRow>? = null,
     val addedCount: Int? = null,
+    val error: String? = null,
 ) {
     val selectedCount: Int get() = rows.orEmpty().count { it.included && it.selected != null }
 }
 
 class RecipeViewModel(
     container: AppContainer,
-    store: Store,
+    private val store: Store,
 ) : ViewModel() {
+    private val aiApiClient = container.aiApiClient
+    private val useServerStore = container.useServerStore
     private val repository = container.shoppingListRepository
     private val matcher = ProductMatcher(store.products)
 
@@ -53,24 +58,60 @@ class RecipeViewModel(
     private val _state = MutableStateFlow(RecipeUiState())
     val state: StateFlow<RecipeUiState> = _state.asStateFlow()
 
-    fun setText(text: String) = _state.update { it.copy(text = text, rows = null, addedCount = null) }
+    fun setText(text: String) = _state.update {
+        if (it.isExtracting) it else it.copy(text = text, rows = null, addedCount = null, error = null)
+    }
     fun setName(name: String) = _state.update { it.copy(recipeName = name) }
 
     fun useExample(example: RecipeExample) =
-        _state.update { RecipeUiState(recipeName = example.name, text = example.text) }
+        _state.update { if (it.isExtracting) it else RecipeUiState(recipeName = example.name, text = example.text) }
 
     fun extract() {
         val text = _state.value.text
-        if (text.isBlank()) return
-        _state.update { it.copy(isExtracting = true, rows = null, addedCount = null) }
+        if (text.isBlank() || _state.value.isExtracting) return
+        if (text.trim().length > 10000) {
+            _state.update { it.copy(error = "Recipe must be at most 10000 characters") }
+            return
+        }
+        _state.update { it.copy(isExtracting = true, rows = null, addedCount = null, error = null) }
         viewModelScope.launch {
-            val rows = withContext(Dispatchers.Default) {
-                matcher.matchAll(extractor.extract(text))
-                    .map(::toRow)
-                    // "salad" and "lettuce" in one text must not add lettuce twice
-                    .distinctBy { row -> row.selected?.id?.toString() ?: "?" + row.ingredient.name }
+            try {
+                val unmapped = mutableListOf<String>()
+                val rows = if (useServerStore) {
+                    val results = aiApiClient.processRecipe(text, store.id)
+                    results.mapNotNull { result ->
+                        // Server IDs are authoritative. Never substitute a demo ID by name.
+                        val product = store.productsById[result.productId]
+                        if (product == null || result.storeId != store.id ||
+                            (result.pickupPointId != null && result.pickupPointId != product.shelfPointId)) {
+                            unmapped.add(result.name)
+                            null
+                        } else {
+                            IngredientRow(
+                                Ingredient(result.name), listOf(product), product,
+                                included = true, kind = IngredientRow.Kind.MATCHED,
+                            )
+                        }
+                    }.distinctBy { it.selected?.id }
+                } else {
+                    withContext(Dispatchers.Default) {
+                        matcher.matchAll(extractor.extract(text)).map(::toRow)
+                            .distinctBy { row -> row.selected?.id?.toString() ?: "?" + row.ingredient.name }
+                    }
+                }
+                _state.update {
+                    it.copy(
+                        isExtracting = false, rows = rows,
+                        error = unmapped.takeIf { names -> names.isNotEmpty() }
+                            ?.joinToString(prefix = "Store data does not match AI results: "),
+                    )
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w("RecipeViewModel", "Recipe processing failed", e)
+                _state.update { it.copy(isExtracting = false, error = "Could not process recipe. Please try again.") }
             }
-            _state.update { it.copy(isExtracting = false, rows = rows) }
         }
     }
 

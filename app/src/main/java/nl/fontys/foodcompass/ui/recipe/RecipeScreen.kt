@@ -93,7 +93,7 @@ fun RecipeScreen(viewModel: RecipeViewModel, onBack: () -> Unit) {
             item {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     RecipeExamples.forEach { example ->
-                        AssistChip(onClick = { viewModel.useExample(example) }, label = { Text(example.name) })
+                        AssistChip(onClick = { viewModel.useExample(example) }, enabled = !state.isExtracting, label = { Text(example.name) })
                     }
                 }
             }
@@ -110,6 +110,7 @@ fun RecipeScreen(viewModel: RecipeViewModel, onBack: () -> Unit) {
                 OutlinedTextField(
                     value = state.text,
                     onValueChange = viewModel::setText,
+                    enabled = !state.isExtracting,
                     label = { Text("Recipe or ingredients") },
                     placeholder = { Text("200 g spaghetti\n2 eggs\n100 g parmesan …") },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 160.dp),
@@ -126,6 +127,12 @@ fun RecipeScreen(viewModel: RecipeViewModel, onBack: () -> Unit) {
                         Spacer(Modifier.width(8.dp))
                     }
                     Text("Find ingredients")
+                }
+            }
+
+            state.error?.let { error ->
+                item {
+                    Text(error, color = MaterialTheme.colorScheme.error)
                 }
             }
 

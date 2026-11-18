@@ -15,8 +15,11 @@ import nl.fontys.foodcompass.data.source.StoreJson
  * device – see "Data privacy concerns" in the risk assessment). Survives app restarts so the list
  * can be prepared at home before going to the store.
  */
-class ShoppingListRepository(context: Context) {
-    private val prefs = context.getSharedPreferences("shopping_list", Context.MODE_PRIVATE)
+class ShoppingListRepository(
+    context: Context,
+    storageName: String = "shopping_list",
+) {
+    private val prefs = context.getSharedPreferences(storageName, Context.MODE_PRIVATE)
     private val _items = MutableStateFlow(read())
     val items: StateFlow<List<ShoppingItem>> = _items.asStateFlow()
 

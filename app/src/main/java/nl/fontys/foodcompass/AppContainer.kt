@@ -4,6 +4,8 @@ import android.content.Context
 import nl.fontys.foodcompass.data.repository.ShoppingListRepository
 import nl.fontys.foodcompass.data.repository.StoreRepository
 import nl.fontys.foodcompass.data.source.AssetStoreDataSource
+import nl.fontys.foodcompass.data.source.RemoteStoreDataSource
+import nl.fontys.foodcompass.data.source.AiApiClient
 import nl.fontys.foodcompass.positioning.LogZoneReporter
 import nl.fontys.foodcompass.positioning.ZoneReporter
 
@@ -13,7 +15,17 @@ import nl.fontys.foodcompass.positioning.ZoneReporter
  */
 class AppContainer(context: Context) {
     val appContext: Context = context.applicationContext
-    val storeRepository = StoreRepository(AssetStoreDataSource(appContext))
-    val shoppingListRepository = ShoppingListRepository(appContext)
+    // Enable only after the main backend serves the agreed StoreFileDto contract.
+    val useServerStore = false
+    private val storeId = 1
+    val storeRepository = StoreRepository(
+        if (useServerStore) RemoteStoreDataSource(storeId)
+        else AssetStoreDataSource(appContext)
+    )
+    val aiApiClient = AiApiClient()
+    val shoppingListRepository = ShoppingListRepository(
+        appContext,
+        storageName = if (useServerStore) "shopping_list_server_$storeId" else "shopping_list"
+    )
     val zoneReporter: ZoneReporter = LogZoneReporter()
 }
