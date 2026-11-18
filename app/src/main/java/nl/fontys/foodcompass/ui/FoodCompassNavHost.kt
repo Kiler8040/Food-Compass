@@ -33,8 +33,8 @@ import nl.fontys.foodcompass.AppContainer
 import nl.fontys.foodcompass.FoodCompassApplication
 import nl.fontys.foodcompass.data.model.Store
 import nl.fontys.foodcompass.data.repository.StoreState
-import nl.fontys.foodcompass.ui.calibration.BeaconCheckScreen
-import nl.fontys.foodcompass.ui.calibration.BeaconCheckViewModel
+//import nl.fontys.foodcompass.ui.calibration.BeaconCheckScreen
+//import nl.fontys.foodcompass.ui.calibration.BeaconCheckViewModel
 import nl.fontys.foodcompass.ui.list.ShoppingListScreen
 import nl.fontys.foodcompass.ui.list.ShoppingListViewModel
 import nl.fontys.foodcompass.ui.navigation.NavigationScreen
@@ -46,6 +46,11 @@ import nl.fontys.foodcompass.ui.search.SearchViewModel
 import nl.fontys.foodcompass.ui.store.StoreSelectionScreen
 import nl.fontys.foodcompass.ui.store.StoreSelectionViewModel
 
+
+//
+//  Some of the code (for the beacon connection) was commented out so that API intergration
+//  to the server can be tested out, for launch to be commented back in
+//
 object Routes {
     const val LIST = "list"
     const val SEARCH = "search"
@@ -107,10 +112,10 @@ fun FoodCompassNavHost() {
                 val vm = appViewModel { NavigationViewModel(it, store) }
                 NavigationScreen(viewModel = vm, onBack = { nav.popBackStack() })
             }
-            composable(Routes.BEACONS) {
-                val vm = appViewModel { BeaconCheckViewModel(it, store) }
-                BeaconCheckScreen(viewModel = vm, onBack = { nav.popBackStack() })
-            }
+            //composable(Routes.BEACONS) {
+                //val vm = appViewModel { BeaconCheckViewModel(it, store) }
+                //BeaconCheckScreen(viewModel = vm, onBack = { nav.popBackStack() })
+            //}
         }
     }
 }

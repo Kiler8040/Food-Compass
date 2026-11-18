@@ -8,6 +8,7 @@ import nl.fontys.foodcompass.data.source.RemoteStoreDataSource
 import nl.fontys.foodcompass.data.source.AiApiClient
 import nl.fontys.foodcompass.positioning.LogZoneReporter
 import nl.fontys.foodcompass.positioning.ZoneReporter
+import nl.fontys.foodcompass.data.source.AiApiClient
 
 /**
  * Manual dependency injection: one place that creates the shared objects.
@@ -28,4 +29,5 @@ class AppContainer(context: Context) {
         storageName = if (useServerStore) "shopping_list_server_$storeId" else "shopping_list"
     )
     val zoneReporter: ZoneReporter = LogZoneReporter()
+    val aiApiClient = AiApiClient()
 }
