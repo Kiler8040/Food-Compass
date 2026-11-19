@@ -131,6 +131,11 @@ data class Store(
 data class ShoppingItem(
     val productId: Int,
     val quantity: Int = 1,
-    /** Free text such as "200 g – from recipe". */
+    /** Free text, e.g. the name of the recipe. */
     val note: String? = null,
-)
+    /** Amounts requested by recipes, separate from the adjustable number of shopping items. */
+    val recipeAmounts: List<String> = emptyList(),
+) {
+    val recipeAmountLabel: String?
+        get() = recipeAmounts.filter { it.isNotBlank() }.joinToString(" + ").takeIf { it.isNotBlank() }
+}

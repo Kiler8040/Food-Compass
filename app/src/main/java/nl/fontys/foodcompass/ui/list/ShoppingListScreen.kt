@@ -202,11 +202,18 @@ private fun ListRowCard(row: ListRow, onIncrease: () -> Unit, onDecrease: () -> 
             Column(Modifier.weight(1f)) {
                 Text(row.product.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "${row.product.unit} · ${euro(row.product.price)}",
+                    listOfNotNull(row.product.unit.takeIf { it.isNotBlank() }, euro(row.product.price)).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 ZoneLabel(row.zone, row.shelfName, Modifier.padding(top = 2.dp))
+                row.item.recipeAmountLabel?.let {
+                    Text(
+                        "Recipe amount: $it",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
                 row.item.note?.let {
                     Text(
                         it,

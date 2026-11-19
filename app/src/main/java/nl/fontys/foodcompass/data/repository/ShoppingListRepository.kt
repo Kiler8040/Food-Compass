@@ -23,14 +23,23 @@ class ShoppingListRepository(
     private val _items = MutableStateFlow(read())
     val items: StateFlow<List<ShoppingItem>> = _items.asStateFlow()
 
-    fun add(productId: Int, quantity: Int = 1, note: String? = null) = mutate { list ->
+    fun add(
+        productId: Int,
+        quantity: Int = 1,
+        note: String? = null,
+        recipeAmounts: List<String> = emptyList(),
+    ) = mutate { list ->
         val existing = list.firstOrNull { it.productId == productId }
         if (existing == null) {
-            list + ShoppingItem(productId, quantity, note)
+            list + ShoppingItem(productId, quantity, note, recipeAmounts)
         } else {
             list.map {
                 if (it.productId == productId) {
-                    it.copy(quantity = it.quantity + quantity, note = mergeNotes(it.note, note))
+                    it.copy(
+                        quantity = it.quantity + quantity,
+                        note = mergeNotes(it.note, note),
+                        recipeAmounts = it.recipeAmounts + recipeAmounts,
+                    )
                 } else it
             }
         }
@@ -61,13 +70,13 @@ class ShoppingListRepository(
     private fun read(): List<ShoppingItem> = runCatching {
         val raw = prefs.getString(KEY, null) ?: return emptyList()
         StoreJson.decodeFromString(ListSerializer(StoredItem.serializer()), raw)
-            .map { ShoppingItem(it.productId, it.quantity, it.note) }
+            .map { ShoppingItem(it.productId, it.quantity, it.note, it.recipeAmounts) }
     }.getOrDefault(emptyList())
 
     private fun write(items: List<ShoppingItem>) {
         val raw = StoreJson.encodeToString(
             ListSerializer(StoredItem.serializer()),
-            items.map { StoredItem(it.productId, it.quantity, it.note) },
+            items.map { StoredItem(it.productId, it.quantity, it.note, it.recipeAmounts) },
         )
         prefs.edit().putString(KEY, raw).apply()
     }
@@ -79,7 +88,12 @@ class ShoppingListRepository(
     }
 
     @Serializable
-    private data class StoredItem(val productId: Int, val quantity: Int, val note: String? = null)
+    private data class StoredItem(
+        val productId: Int,
+        val quantity: Int,
+        val note: String? = null,
+        val recipeAmounts: List<String> = emptyList(),
+    )
 
     private companion object {
         const val KEY = "items_v1"

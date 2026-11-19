@@ -1,6 +1,7 @@
 package nl.fontys.foodcompass
 
 import nl.fontys.foodcompass.domain.recipe.Ingredient
+import nl.fontys.foodcompass.data.model.ShoppingItem
 import nl.fontys.foodcompass.domain.recipe.MatchResult
 import nl.fontys.foodcompass.domain.recipe.ProductMatcher
 import nl.fontys.foodcompass.domain.recipe.RuleBasedIngredientExtractor
@@ -9,6 +10,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RecipeTest {
+    @Test
+    fun `shopping recipe amounts remain separate from item count`() {
+        val item = ShoppingItem(21, quantity = 1, recipeAmounts = listOf("750 g", "1/2 cup"))
+        assertEquals("750 g + 1/2 cup", item.recipeAmountLabel)
+        assertEquals("750 g + 1/2 cup", item.copy(quantity = 2).recipeAmountLabel)
+        assertEquals(null, ShoppingItem(21).recipeAmountLabel)
+    }
+
     private val store = TestData.store
     private val extractor = RuleBasedIngredientExtractor(store.products.flatMap { it.keywords + it.name })
     private val matcher = ProductMatcher(store.products)

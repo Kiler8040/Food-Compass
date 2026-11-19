@@ -21,6 +21,7 @@ data class SearchRow(
     val shelfName: String?,
     val deal: Deal?,
     val quantityInList: Int,
+    val recipeAmount: String? = null,
 )
 
 data class SearchUiState(
@@ -41,7 +42,7 @@ class SearchViewModel(container: AppContainer, private val store: Store) : ViewM
     private val zoneFilter = MutableStateFlow<String?>(null)
 
     val state: StateFlow<SearchUiState> = combine(query, zoneFilter, repository.items) { q, zone, items ->
-        val quantities = items.associate { it.productId to it.quantity }
+        val itemsByProduct = items.associateBy { it.productId }
         val products = matcher.search(q)
             .filter { zone == null || store.shelfOf(it)?.zoneId == zone }
             .let { list -> if (q.isBlank()) list.sortedWith(compareBy({ store.shelfOf(it)?.name }, { it.name })) else list }
@@ -50,7 +51,11 @@ class SearchViewModel(container: AppContainer, private val store: Store) : ViewM
             zoneFilter = zone,
             zones = filterZones,
             results = products.map {
-                SearchRow(it, store.zoneOf(it), store.shelfOf(it)?.name, recommender.dealFor(it.id), quantities[it.id] ?: 0)
+                SearchRow(
+                    it, store.zoneOf(it), store.shelfOf(it)?.name, recommender.dealFor(it.id),
+                    itemsByProduct[it.id]?.quantity ?: 0,
+                    itemsByProduct[it.id]?.recipeAmountLabel,
+                )
             },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchUiState(zones = filterZones))

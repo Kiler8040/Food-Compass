@@ -144,7 +144,7 @@ fun RemoteStoreDto.toDomain(): Store {
             else connections.map { Connection(it.id, it.from, it.to, it.distance) },
         products = products.map { p ->
             Product(p.id, p.name, p.category ?: "Uncategorized", p.price,
-                p.unit ?: "Unit not specified", p.pickupPointId, emptyList(), emptyList())
+                p.unit.orEmpty(), p.pickupPointId, emptyList(), emptyList())
         },
         // There is no batch/discount data in the captured response.
         batches = emptyList(), beacons = mappedBeacons,

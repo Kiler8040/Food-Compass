@@ -137,11 +137,10 @@ class RecipeViewModel(
         val byProduct = chosen.groupBy { it.selected!!.id }
         byProduct.forEach { (productId, rows) ->
             val amounts = rows.mapNotNull { it.ingredient.quantityLabel }
-            val note = listOfNotNull(
-                amounts.joinToString(" + ").takeIf { it.isNotBlank() },
-                "for $recipe",
-            ).joinToString(" ")
-            repository.add(productId, quantity = 1, note = note)
+            repository.add(
+                productId, quantity = 1, note = "for $recipe",
+                recipeAmounts = amounts,
+            )
         }
         _state.update { it.copy(addedCount = byProduct.size) }
     }

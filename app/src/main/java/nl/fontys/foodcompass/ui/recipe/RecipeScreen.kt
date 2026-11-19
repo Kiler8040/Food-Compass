@@ -178,7 +178,7 @@ private fun IngredientCard(
                     )
                     val subtitle = when (row.kind) {
                         IngredientRow.Kind.MATCHED, IngredientRow.Kind.NEEDS_CHOICE -> row.selected?.let {
-                            "→ ${it.name} · ${it.unit} · ${euro(it.price)}"
+                            listOfNotNull("→ ${it.name}", it.unit.takeIf { unit -> unit.isNotBlank() }, euro(it.price)).joinToString(" · ")
                         } ?: "Which product do you mean?"
                         IngredientRow.Kind.NOT_FOUND -> "Not sold in this store"
                     }

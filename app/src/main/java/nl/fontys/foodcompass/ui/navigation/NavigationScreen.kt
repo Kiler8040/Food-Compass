@@ -396,7 +396,10 @@ private fun ProductToCollect(
         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stopItem.product.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             val shelf = stop.point.name.removePrefix("Shelf ").trim()
-            DetailLine("Quantity", "${stopItem.item.quantity} × ${stopItem.product.unit}")
+            stopItem.item.recipeAmountLabel?.let { DetailLine("Recipe amount", it) }
+            val purchaseCount = if (stopItem.product.unit.isBlank()) "${stopItem.item.quantity}"
+                else "${stopItem.item.quantity} × ${stopItem.product.unit}"
+            DetailLine("Shopping count", purchaseCount)
             DetailLine("Found in", stop.zone?.name ?: "-")
             // "S23" → row 2; older codes such as "B3" → aisle B
             val row = Regex("^S(\\d)\\d").find(shelf)?.groupValues?.get(1)

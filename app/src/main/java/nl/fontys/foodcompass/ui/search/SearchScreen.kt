@@ -124,10 +124,13 @@ private fun SearchResultRow(row: SearchRow, onAdd: () -> Unit, onRemove: () -> U
                 DealPrice(row.deal)
             } else {
                 Text(
-                    "${row.product.unit} · ${euro(row.product.price)}",
+                    listOfNotNull(row.product.unit.takeIf { it.isNotBlank() }, euro(row.product.price)).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+            row.recipeAmount?.let {
+                Text("Recipe amount: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
             }
             ZoneLabel(row.zone, row.shelfName)
             if (row.deal != null) {
