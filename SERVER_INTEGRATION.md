@@ -28,3 +28,6 @@ The original visuals were drawn by StoreMap.kt from assets/demo_store.json, not 
 
 ### Current-coordinate decorative map
 The backdrop now derives all 16 shelf rectangles from live pickup coordinates instead of the old bundled rows. It displays current pickup-point IDs, current zone names and midpoint bands between the five server zone anchors. A central passage is kept clear; the original demo mode is unchanged. Actual shelf footprints, walls and zone coverage are still not supplied by the backend, so this remains an illustrative rendering. It does not change graph edges, distances, product IDs, BLE positioning or manual zone selection. Android build/device testing is still required.
+
+## Final checkout navigation
+After all products are picked or skipped, the app keeps the map and BLE positioning active, replans with no product stops, and shows the final leg to the server checkout/end point. An explicit arrival confirmation is required before the completion summary. Undo returns to product navigation. Store 1 currently uses the server's exit point as its checkout destination; no separate checkout coordinates are available. No changes were made to the route algorithm or server data. Added checkout-state and route tests; not run on an Android build here.

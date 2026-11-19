@@ -58,12 +58,23 @@ data class NavigationUiState(
     val simulate: Boolean = false,
     /** Walked distance so far (sum of completed legs), for the completion summary. */
     val walkedMetres: Float = 0f,
+    val checkoutConfirmed: Boolean = false,
 ) {
-    val nextStop: RouteStop? get() = plan?.stops?.firstOrNull { !it.isCheckout }
     val handledCount: Int get() = collected.size + skipped.size
 
-    /** "All items handled?" from the navigation flow: every product is picked or skipped. */
+    /** Every product is picked or skipped; checkout is still a separate final stop. */
     val allHandled: Boolean get() = totalItems > 0 && handledCount >= totalItems
+    val shoppingCompleted: Boolean get() = allHandled && checkoutConfirmed
+
+    // Wait for the route to be recalculated from the current position with no product stops.
+    val checkoutLegReady: Boolean get() = allHandled && plan != null &&
+        plan.start.id == position?.id && plan.stops.none { !it.isCheckout }
+
+    val nextStop: RouteStop?
+        get() = if (shoppingCompleted) null
+        else if (allHandled) {
+            if (checkoutLegReady) plan?.stops?.singleOrNull { it.isCheckout } else null
+        } else plan?.stops?.firstOrNull { !it.isCheckout }
 }
 
 /**
@@ -91,6 +102,7 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
     private val position = MutableStateFlow(store.entrancePointId to PositionSource.ENTRANCE)
     private val simulate = MutableStateFlow(false)
     private val walked = MutableStateFlow(0f)
+    private val checkoutConfirmed = MutableStateFlow(false)
 
     private val handled = combine(picked, skipped) { p, s -> p + s }
 
@@ -109,8 +121,8 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
         lists,
         position,
         combine(engine.state, simulate, ::Pair),
-        walked,
-    ) { plan, (total, collected, skippedItems), (pointId, source), (estimate, simulating), walkedMetres ->
+        combine(walked, checkoutConfirmed, ::Pair),
+    ) { plan, (total, collected, skippedItems), (pointId, source), (estimate, simulating), (walkedMetres, confirmed) ->
         NavigationUiState(
             store = store,
             plan = plan,
@@ -125,6 +137,7 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
             totalItems = total,
             simulate = simulating,
             walkedMetres = walkedMetres,
+            checkoutConfirmed = confirmed,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), NavigationUiState(store))
 
@@ -159,6 +172,7 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
 
     /** Undo a picked or skipped product: it goes back into the route. */
     fun restore(productId: Int) {
+        checkoutConfirmed.value = false
         picked.update { it - productId }
         skipped.update { it - productId }
     }
@@ -166,20 +180,42 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
     /** "Substitute": swap the product for a discounted near-expiry alternative. */
     fun substitute(alternative: Alternative) = repository.replace(alternative.original.id, alternative.deal.product.id)
 
-    fun addDeal(deal: Deal) = repository.add(deal.product.id)
+    fun addDeal(deal: Deal) {
+        checkoutConfirmed.value = false
+        repository.add(deal.product.id)
+    }
+
+    /** Arrival is explicitly confirmed; a nearby beacon alone cannot prove checkout arrival. */
+    fun confirmCheckout() {
+        if (checkoutConfirmed.value) return
+        val currentItems = repository.items.value
+        val handledIds = picked.value + skipped.value
+        if (currentItems.isEmpty() || currentItems.any { it.productId !in handledIds }) return
+        val snapshot = state.value
+        val stop = snapshot.nextStop?.takeIf { it.isCheckout } ?: return
+        if (stop.point.id != store.checkoutPointId || snapshot.plan?.start?.id != position.value.first) return
+        checkoutConfirmed.value = true
+        walked.update { it + stop.distanceFromPrevious }
+        moveTo(store.checkoutPointId, PositionSource.STOP)
+    }
 
     /** Removes the collected products from the list; skipped ones stay for next time. */
     fun finishShopping() {
+        if (!checkoutConfirmed.value) return
+        val handledIds = picked.value + skipped.value
+        if (repository.items.value.any { it.productId !in handledIds }) return
         picked.value.forEach(repository::remove)
         picked.value = emptySet()
         skipped.value = emptySet()
+        checkoutConfirmed.value = false
     }
 
     private fun handle(productId: Int, target: MutableStateFlow<Set<Int>>) {
-        val stop = state.value.plan?.stops?.firstOrNull { s -> s.items.any { it.product.id == productId } }
+        if (checkoutConfirmed.value || productId in picked.value || productId in skipped.value) return
+        val stop = state.value.plan?.stops?.firstOrNull { s -> s.items.any { it.product.id == productId } } ?: return
         target.update { it + productId }
         // When the last product of a shelf is handled, the customer is standing at that shelf.
-        if (stop != null && stop.items.all { it.product.id == productId || it.product.id in picked.value || it.product.id in skipped.value }) {
+        if (stop.items.all { it.product.id == productId || it.product.id in picked.value || it.product.id in skipped.value }) {
             moveTo(stop.point.id, PositionSource.STOP)
             walked.update { it + stop.distanceFromPrevious }
         }
@@ -192,6 +228,7 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
 
     /** Design 3.3: snap to the route when the beacon is close to it, else to the beacon point. */
     private fun onZoneEstimate(estimate: ZoneEstimate) {
+        if (checkoutConfirmed.value) return
         val zoneId = estimate.zoneId ?: return
         if (estimate.status != PositioningStatus.CONFIRMED && estimate.status != PositioningStatus.MANUAL) return
         if (store.pointsById[position.value.first]?.zoneId == zoneId) return // already in that zone

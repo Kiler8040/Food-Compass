@@ -6,6 +6,9 @@ import nl.fontys.foodcompass.domain.deals.NearExpiryRecommender
 import nl.fontys.foodcompass.domain.navigation.RouteOptimizer
 import nl.fontys.foodcompass.domain.navigation.ShoppingRoutePlanner
 import nl.fontys.foodcompass.domain.navigation.StoreGraph
+import nl.fontys.foodcompass.ui.navigation.NavigationUiState
+import nl.fontys.foodcompass.ui.navigation.HandledItem
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -68,6 +71,41 @@ class RouteOptimizerTest {
         assertTrue(plan.stops.last().isCheckout)
         assertEquals(list.size, plan.stops.sumOf { it.items.size })
         plan.stops.forEach { assertTrue(it.directions.isNotBlank()) }
+    }
+
+    @Test
+    fun `last product leaves a checkout leg until explicit confirmation`() {
+        val store = TestData.store
+        val product = store.products.first()
+        val item = ShoppingItem(product.id)
+        val planner = ShoppingRoutePlanner(store, NearExpiryRecommender(store, TestData.today))
+        val start = store.shelfOf(product)!!
+        val plan = planner.plan(start.id, emptyList())
+        val stop = plan.stops.single()
+        assertTrue(stop.isCheckout)
+        assertEquals(store.checkoutPointId, stop.point.id)
+        assertEquals(start.id, stop.pathFromPrevious.first().id)
+        assertEquals(store.checkoutPointId, stop.pathFromPrevious.last().id)
+        assertTrue(stop.distanceFromPrevious > 0f)
+
+        val state = NavigationUiState(store, plan = plan, position = start, totalItems = 1,
+            collected = listOf(HandledItem(product, item, product.price)))
+        assertTrue(state.allHandled)
+        assertFalse(state.shoppingCompleted)
+        assertEquals(stop, state.nextStop)
+        assertNull(state.copy(position = store.pointsById[store.entrancePointId]).nextStop)
+        assertTrue(state.copy(checkoutConfirmed = true).shoppingCompleted)
+        assertNull(state.copy(checkoutConfirmed = true).nextStop)
+        assertFalse(state.copy(collected = emptyList(), checkoutConfirmed = false).shoppingCompleted)
+    }
+
+    @Test
+    fun `checkout at current position still has an arrival stop`() {
+        val store = TestData.store
+        val planner = ShoppingRoutePlanner(store, NearExpiryRecommender(store, TestData.today))
+        val checkout = planner.plan(store.checkoutPointId, emptyList()).stops.single()
+        assertTrue(checkout.isCheckout)
+        assertEquals(0f, checkout.distanceFromPrevious, 0.001f)
     }
 
     private fun <T> permutations(list: List<T>): List<List<T>> =

@@ -150,7 +150,7 @@ fun NavigationScreen(viewModel: NavigationViewModel, onBack: () -> Unit) {
             return@Scaffold
         }
 
-        if (state.allHandled) {
+        if (state.shoppingCompleted) {
             ShoppingCompletedContent(
                 state = state,
                 modifier = Modifier.padding(padding),
@@ -186,7 +186,8 @@ fun NavigationScreen(viewModel: NavigationViewModel, onBack: () -> Unit) {
                 ElevatedCard {
                     StoreMap(
                         store = state.store,
-                        stops = plan?.stops.orEmpty(),
+                        stops = if (state.allHandled && !state.checkoutLegReady) emptyList()
+                            else plan?.stops.orEmpty(),
                         position = state.position,
                         positionConfident = state.positionConfident,
                         highlightedZoneId = state.positioningZone?.id ?: state.position?.zoneId,
@@ -204,7 +205,19 @@ fun NavigationScreen(viewModel: NavigationViewModel, onBack: () -> Unit) {
             }
 
             val next = state.nextStop
-            if (next != null) {
+            if (state.allHandled) {
+                item {
+                    if (next?.isCheckout == true) {
+                        CheckoutStopCard(next, state, onArrived = viewModel::confirmCheckout)
+                    } else {
+                        Text(
+                            if (state.checkoutLegReady) "No walkable route to checkout is available."
+                            else "Calculating your route to checkout…",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            } else if (next != null) {
                 item {
                     NextStopCard(
                         stop = next,
@@ -217,7 +230,9 @@ fun NavigationScreen(viewModel: NavigationViewModel, onBack: () -> Unit) {
                 }
             }
 
-            item { ComparisonCard(plan.comparison, plan.estimatedSeconds, plan.totalMetres) }
+            if (!state.allHandled || state.checkoutLegReady) {
+                item { ComparisonCard(plan.comparison, plan.estimatedSeconds, plan.totalMetres) }
+            }
 
             if (plan.alternatives.isNotEmpty()) {
                 item { SectionTitle("Cheaper and saves food", subtitle = "Discounted alternatives that expire soon") }
@@ -233,7 +248,7 @@ fun NavigationScreen(viewModel: NavigationViewModel, onBack: () -> Unit) {
                 }
             }
 
-            val upcoming = plan.stops.drop(1).filterNot { it.isCheckout }
+            val upcoming = if (state.allHandled) emptyList() else plan.stops.drop(1).filterNot { it.isCheckout }
             if (upcoming.isNotEmpty()) {
                 item { SectionTitle("Next stops") }
                 items(upcoming, key = { "stop-" + it.point.id }) { stop ->
@@ -342,6 +357,42 @@ private fun LegendDot(color: Color, label: String) {
         Surface(color = color, shape = CircleShape, modifier = Modifier.size(10.dp)) {}
         Spacer(Modifier.width(4.dp))
         Text(label, style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+/** Final route leg, shown while the map is still visible and positioning remains active. */
+@Composable
+private fun CheckoutStopCard(stop: RouteStop, state: NavigationUiState, onArrived: () -> Unit) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                "FINAL STOP · ${metres(stop.distanceFromPrevious)}",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Text(
+                "Head to checkout",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Text(
+                if (state.skipped.isEmpty()) "All products collected!"
+                else "All products handled · ${state.skipped.size} skipped.",
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Text(stop.directions, color = MaterialTheme.colorScheme.onPrimaryContainer)
+            Text(
+                "Follow the route on the map. Confirm when you reach the checkout.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Button(onClick = onArrived, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.Check, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text("I've reached checkout")
+            }
+        }
     }
 }
 
@@ -462,7 +513,6 @@ private fun ShoppingCompletedContent(
     onRestore: (Int) -> Unit,
     onFinish: () -> Unit,
 ) {
-    val checkout = state.plan?.stops?.lastOrNull { it.isCheckout }
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -485,10 +535,8 @@ private fun ShoppingCompletedContent(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                checkout?.let {
-                    Spacer(Modifier.height(8.dp))
-                    Text("Head to the checkout: ${it.directions}.", style = MaterialTheme.typography.bodyMedium)
-                }
+                Spacer(Modifier.height(8.dp))
+                Text("Checkout reached", style = MaterialTheme.typography.bodyMedium)
             }
         }
         if (state.collected.isNotEmpty()) {
