@@ -2,6 +2,7 @@ package nl.fontys.foodcompass.ui.components
 
 import nl.fontys.foodcompass.data.model.PointType
 import nl.fontys.foodcompass.data.model.Rect
+import nl.fontys.foodcompass.data.model.Side
 import nl.fontys.foodcompass.data.model.Store
 import nl.fontys.foodcompass.data.model.Wall
 import nl.fontys.foodcompass.data.model.Zone
@@ -14,6 +15,8 @@ internal data class DemoMapBackdrop(
     val walls: List<Wall>,
 )
 
+private fun near(a: Float, b: Float) = abs(a - b) < 0.01f
+
 internal fun supportsDemoBackdrop(store: Store): Boolean {
     if (store.id != 1 || store.name != "Demo Store" ||
         store.width != 9f || store.height != 12f ||
@@ -21,10 +24,8 @@ internal fun supportsDemoBackdrop(store: Store): Boolean {
     ) return false
     val entrance = store.pointsById[store.entrancePointId] ?: return false
     val exit = store.pointsById[store.checkoutPointId] ?: return false
-    fun near(a: Float, b: Float) = abs(a - b) < 0.01f
     if (!near(entrance.x, 4.5f) || !near(entrance.y, 11.7f) ||
         !near(exit.x, 4.5f) || !near(exit.y, 0.3f)) return false
-    // Restrict the fallback to the known current classroom demo layout.
     val shelves = store.points.filter { it.type == PointType.SHELF }
     val expected = listOf(1.8f, 3.3f, 4.8f, 6.3f).flatMap { x ->
         listOf(3.8f, 5.8f, 7.8f, 9.8f).map { y -> x to y }
@@ -34,29 +35,42 @@ internal fun supportsDemoBackdrop(store: Store): Boolean {
     }
 }
 
-internal fun demoBackdropFor(store: Store, original: Store): DemoMapBackdrop? {
-    if (!supportsDemoBackdrop(store) || original.width != store.width ||
-        original.height != store.height || original.shelfUnits.isEmpty()) return null
+internal fun demoBackdropFor(store: Store): DemoMapBackdrop? {
+    if (!supportsDemoBackdrop(store)) return null
 
-    // The old demo shelf rows spanned the new central path. Trim the inner sections
-    // to leave a one-metre illustrative passage, and drop the obsolete shelf codes.
-    val leftEdge = 4f
-    val rightEdge = 5f
-    val shelves = original.shelfUnits.flatMap { shelf ->
-        val end = shelf.x + shelf.width
-        listOf(shelf.x to minOf(end, leftEdge), maxOf(shelf.x, rightEdge) to end)
-            .mapNotNull { (left, right) ->
-                if (right - left > 0.05f) shelf.copy(x = left, width = right - left, label = null)
-                else null
-            }
+    // Only the anchors are authoritative. Midpoint bands are a visual approximation.
+    val anchors = store.zones.sortedBy { it.y }
+    if (anchors.size != 5 || anchors.any { !it.y.isFinite() || it.y !in 0f..store.height } ||
+        anchors.zipWithNext().any { (a, b) -> a.y >= b.y }) return null
+    val palette = listOf(0xFF546E7AL, 0xFF1E88E5L, 0xFF8D6E63L, 0xFFFFB300L, 0xFF43A047L)
+    val bands = anchors.mapIndexed { i, zone ->
+        val top = if (i == 0) 0f else (anchors[i - 1].y + zone.y) / 2f
+        val bottom = if (i == anchors.lastIndex) store.height else (zone.y + anchors[i + 1].y) / 2f
+        zone.copy(
+            color = palette[i], x = 0f, y = top, width = store.width,
+            height = bottom - top, labelX = store.width - 1.05f, labelY = zone.y,
+        )
     }
-    // Keep the exterior outline, but use the new central door positions.
-    // The old internal partition would block the new exit route, so omit it.
+
+    // Draw each section next to its server pickup point, on the increasing-y side.
+    // This keeps the pickup row free for horizontal walking. Leave the centre path open,
+    // including the narrow gap between the centre beacon x=4.5 and pickup x=4.8.
+    val centre = store.pointsById.getValue(store.entrancePointId).x
+    val leftEdge = centre - 0.5f
+    val rightEdge = centre + 0.5f
+    val shelves = store.points.filter { it.type == PointType.SHELF }.map { point ->
+        val left = if (point.x < centre) point.x - 0.6f else maxOf(point.x - 0.6f, rightEdge)
+        val right = if (point.x < centre) minOf(point.x + 0.6f, leftEdge) else point.x + 0.6f
+        Rect(
+            x = left, y = point.y + 0.2f, width = right - left,
+            height = 0.45f, label = point.id.toString(), front = Side.N,
+        )
+    }
     val walls = listOf(
         Wall(0f, 0f, leftEdge, 0f), Wall(rightEdge, 0f, store.width, 0f),
         Wall(0f, store.height, leftEdge, store.height),
         Wall(rightEdge, store.height, store.width, store.height),
         Wall(0f, 0f, 0f, store.height), Wall(store.width, 0f, store.width, store.height),
     )
-    return DemoMapBackdrop(original.zones, shelves, walls)
+    return DemoMapBackdrop(bands, shelves, walls)
 }

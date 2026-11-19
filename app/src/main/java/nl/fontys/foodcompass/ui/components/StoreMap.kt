@@ -47,9 +47,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import nl.fontys.foodcompass.data.model.MapPoint
 import nl.fontys.foodcompass.data.model.Store
-import nl.fontys.foodcompass.data.source.StoreFileDto
-import nl.fontys.foodcompass.data.source.StoreJson
-import nl.fontys.foodcompass.data.source.toDomain
 import nl.fontys.foodcompass.domain.deals.Deal
 import nl.fontys.foodcompass.domain.navigation.RouteStop
 import nl.fontys.foodcompass.ui.theme.DealOrange
@@ -80,16 +77,8 @@ fun StoreMap(
             runCatching { context.assets.open(path).use { BitmapFactory.decodeStream(it)?.asImageBitmap() } }.getOrNull()
         }
     }
-    // Restore the old classroom-demo drawing only as decoration. Do not copy demo IDs,
-    // zone membership, routes or product data into the live store.
-    val demoBackdrop = remember(store, context) {
-        if (supportsDemoBackdrop(store)) {
-            runCatching {
-                val text = context.assets.open("demo_store.json").bufferedReader().use { it.readText() }
-                demoBackdropFor(store, StoreJson.decodeFromString(StoreFileDto.serializer(), text).toDomain())
-            }.getOrNull()
-        } else null
-    }
+    // Decorative rectangles use current server anchors, not the previous demo geometry.
+    val demoBackdrop = remember(store) { demoBackdropFor(store) }
     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
         initialValue = 0.6f,
         targetValue = 1.4f,
@@ -100,7 +89,7 @@ fun StoreMap(
     Column(modifier = modifier) {
         if (demoBackdrop != null) {
             Text(
-                "Illustrative demo layout",
+                "Illustrative layout · server coordinates",
                 style = MaterialTheme.typography.labelSmall,
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 4.dp),
@@ -132,7 +121,7 @@ fun StoreMap(
             drawImage(it, dstOffset = IntOffset.Zero, dstSize = IntSize(size.width.toInt(), size.height.toInt()))
         }
 
-        // The old coloured bands are strictly cosmetic, not measured BLE coverage.
+        // Bands are inferred from current zone anchors, not measured BLE coverage.
         demoBackdrop?.bands?.forEach { band ->
             drawRect(
                 color = Color(band.color).copy(alpha = 0.12f),
@@ -207,7 +196,7 @@ fun StoreMap(
         }
 
         // Zone names: at the position from the store data, or along the top of the zone
-        store.zones.forEach { zone ->
+        (demoBackdrop?.bands ?: store.zones).forEach { zone ->
             val lx = zone.labelX
             val ly = zone.labelY
             val center = if (lx != null && ly != null) p(lx, ly) else p(zone.x + zone.width / 2, zone.y + 0.9f)
@@ -215,10 +204,10 @@ fun StoreMap(
             drawLabel(
                 textMeasurer, zone.name.substringBefore(" &").substringBefore(","),
                 center = center,
-                color = Color(zone.color).copy(alpha = 1f),
+                color = if (demoBackdrop != null) colors.onSurface else Color(zone.color).copy(alpha = 1f),
                 fontSize = (scale * 0.75f).coerceIn(8f, 12f),
                 bold = true,
-                maxWidthPx = (room * scale).takeIf { it > 0f },
+                maxWidthPx = if (demoBackdrop != null) null else (room * scale).takeIf { it > 0f },
             )
         }
 
