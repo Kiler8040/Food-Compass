@@ -16,6 +16,7 @@ import nl.fontys.foodcompass.data.model.Zone
 import nl.fontys.foodcompass.domain.deals.Deal
 import nl.fontys.foodcompass.domain.deals.NearExpiryRecommender
 import nl.fontys.foodcompass.domain.navigation.ShoppingRoutePlanner
+import nl.fontys.foodcompass.domain.validation.StoreDataValidator
 
 data class ListRow(
     val item: ShoppingItem,
@@ -33,13 +34,15 @@ data class ShoppingListUiState(
     val routeMetres: Float? = null,
     val estimatedSeconds: Int? = null,
     val totalPrice: Double = 0.0,
+    val navigationAvailable: Boolean = false,
 )
 
 class ShoppingListViewModel(container: AppContainer, private val store: Store) : ViewModel() {
 
     private val repository = container.shoppingListRepository
     private val recommender = NearExpiryRecommender(store)
-    private val planner = ShoppingRoutePlanner(store, recommender)
+    private val navigationAvailable = StoreDataValidator.navigationIssues(store).isEmpty()
+    private val planner = if (navigationAvailable) ShoppingRoutePlanner(store, recommender) else null
 
     val state: StateFlow<ShoppingListUiState> = repository.items
         .map(::buildState)
@@ -58,7 +61,7 @@ class ShoppingListViewModel(container: AppContainer, private val store: Store) :
             .filterNot { it in inList }
             .mapNotNull(store.productsById::get)
             .take(6)
-        val plan = if (rows.isEmpty()) null else planner.plan(store.entrancePointId, items)
+        val plan = if (rows.isEmpty()) null else planner?.plan(store.entrancePointId, items)
         val total = rows.sumOf { row -> (row.deal?.discountedPrice ?: row.product.price) * row.item.quantity }
 
         return ShoppingListUiState(
@@ -69,6 +72,7 @@ class ShoppingListViewModel(container: AppContainer, private val store: Store) :
             routeMetres = plan?.totalMetres,
             estimatedSeconds = plan?.estimatedSeconds,
             totalPrice = total,
+            navigationAvailable = navigationAvailable,
         )
     }
 

@@ -101,6 +101,7 @@ fun ShoppingListScreen(
                         )
                         DropdownMenuItem(
                             text = { Text("Beacon check") },
+                            enabled = false, // Calibration screen is not present on this branch.
                             onClick = { menuOpen = false; onBeaconCheck() },
                         )
                     }
@@ -252,12 +253,13 @@ private fun RouteBar(state: ShoppingListUiState, onStartRoute: () -> Unit) {
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    state.routeMetres?.let { "${metres(it)} walk · optimized route" } ?: "",
+                    if (!state.navigationAvailable) "Navigation unavailable: store paths missing or incomplete"
+                    else state.routeMetres?.let { "${metres(it)} walk · optimized route" } ?: "",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Button(onClick = onStartRoute) {
+            Button(onClick = onStartRoute, enabled = state.navigationAvailable) {
                 Icon(Icons.Default.Place, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text("Start route")

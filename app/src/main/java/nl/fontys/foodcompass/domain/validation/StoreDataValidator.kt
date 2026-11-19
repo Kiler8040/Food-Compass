@@ -11,7 +11,7 @@ import nl.fontys.foodcompass.domain.navigation.StoreGraph
  */
 object StoreDataValidator {
 
-    fun validate(store: Store): List<String> = buildList {
+    fun validate(store: Store, checkNavigation: Boolean = true): List<String> = buildList {
         duplicates(store.points.map { it.id }).forEach { add("Duplicate point id $it") }
         duplicates(store.products.map { it.id }).forEach { add("Duplicate product id $it") }
         duplicates(store.connections.map { it.id }).forEach { add("Duplicate connection id $it") }
@@ -40,7 +40,7 @@ object StoreDataValidator {
 
         store.connections.forEach { c ->
             if (c.from !in store.pointsById || c.to !in store.pointsById) add("Connection ${c.id} uses an unknown point")
-            if (c.distance <= 0f) add("Connection ${c.id} has a non-positive distance")
+            if (!c.distance.isFinite() || c.distance <= 0f) add("Connection ${c.id} has an invalid distance")
         }
 
         store.beacons.forEach { b ->
@@ -51,10 +51,18 @@ object StoreDataValidator {
             if (b.major != store.beaconMajor) add("Beacon ${b.minor} has major ${b.major}, store expects ${store.beaconMajor}")
         }
 
-        // Every shelf and the checkout must be reachable from the entrance, otherwise no route exists.
+        if (checkNavigation) addAll(navigationIssues(store))
+    }
+
+    /** Missing routes must not prevent shopping, but must prevent navigation. */
+    fun navigationIssues(store: Store): List<String> = buildList {
+        if (store.connections.isEmpty()) {
+            add("No navigation connections supplied by the store")
+            return@buildList
+        }
         val graph = StoreGraph(store.connections)
         val reachable = graph.shortestPathsFrom(store.entrancePointId).distance.keys
-        store.points.filter { it.type == PointType.SHELF || it.type == PointType.CHECKOUT }
+        store.points.filter { it.type == PointType.SHELF || it.type == PointType.CHECKOUT || it.type == PointType.BEACON }
             .filterNot { it.id in reachable }
             .forEach { add("Point ${it.id} '${it.name}' cannot be reached from the entrance") }
     }

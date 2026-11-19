@@ -37,7 +37,7 @@ data class Zone(
     val labelY: Float? = null,
 ) {
     fun contains(px: Float, py: Float): Boolean =
-        px >= x && px <= x + width && py >= y && py <= y + height
+        width > 0f && height > 0f && px >= x && px <= x + width && py >= y && py <= y + height
 }
 
 /** Side of a shelf section that customers take products from. */

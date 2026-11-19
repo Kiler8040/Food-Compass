@@ -25,9 +25,9 @@ class RemoteStoreDataSource(
             val status = connection.responseCode
             if (status !in 200..299) throw IOException("Store server returned HTTP $status")
             val body = connection.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-            val store = StoreJson.decodeFromString(StoreFileDto.serializer(), body).toDomain()
+            val store = StoreJson.decodeFromString(RemoteStoreDto.serializer(), body).toDomain()
             require(store.id == storeId) { "Incorrect store returned by server" }
-            val issues = StoreDataValidator.validate(store)
+            val issues = StoreDataValidator.validate(store, checkNavigation = false)
             require(issues.isEmpty()) { issues.joinToString("\n") }
             store
         } finally {

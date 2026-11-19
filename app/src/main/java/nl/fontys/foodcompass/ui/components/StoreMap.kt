@@ -182,7 +182,7 @@ fun StoreMap(
                 color = Color(zone.color).copy(alpha = 1f),
                 fontSize = (scale * 0.75f).coerceIn(8f, 12f),
                 bold = true,
-                maxWidthPx = room * scale,
+                maxWidthPx = (room * scale).takeIf { it > 0f },
             )
         }
 

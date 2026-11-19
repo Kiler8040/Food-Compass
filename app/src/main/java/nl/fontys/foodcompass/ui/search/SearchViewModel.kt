@@ -34,6 +34,8 @@ class SearchViewModel(container: AppContainer, private val store: Store) : ViewM
     private val repository = container.shoppingListRepository
     private val matcher = ProductMatcher(store.products)
     private val recommender = NearExpiryRecommender(store)
+    private val productZones = store.products.mapNotNull { store.shelfOf(it)?.zoneId }.toSet()
+    private val filterZones = store.zones.filter { it.id in productZones }
 
     private val query = MutableStateFlow("")
     private val zoneFilter = MutableStateFlow<String?>(null)
@@ -46,12 +48,12 @@ class SearchViewModel(container: AppContainer, private val store: Store) : ViewM
         SearchUiState(
             query = q,
             zoneFilter = zone,
-            zones = store.zones,
+            zones = filterZones,
             results = products.map {
                 SearchRow(it, store.zoneOf(it), store.shelfOf(it)?.name, recommender.dealFor(it.id), quantities[it.id] ?: 0)
             },
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchUiState(zones = store.zones))
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchUiState(zones = filterZones))
 
     fun setQuery(value: String) { query.value = value }
     fun setZoneFilter(zoneId: String?) { zoneFilter.value = if (zoneFilter.value == zoneId) null else zoneId }

@@ -33,6 +33,7 @@ import nl.fontys.foodcompass.AppContainer
 import nl.fontys.foodcompass.FoodCompassApplication
 import nl.fontys.foodcompass.data.model.Store
 import nl.fontys.foodcompass.data.repository.StoreState
+import nl.fontys.foodcompass.domain.validation.StoreDataValidator
 //import nl.fontys.foodcompass.ui.calibration.BeaconCheckScreen
 //import nl.fontys.foodcompass.ui.calibration.BeaconCheckViewModel
 import nl.fontys.foodcompass.ui.list.ShoppingListScreen
@@ -88,8 +89,8 @@ fun FoodCompassNavHost() {
                     viewModel = vm,
                     onSearch = { nav.navigate(Routes.SEARCH) },
                     onRecipe = { nav.navigate(Routes.RECIPE) },
-                    onStartRoute = { nav.navigate(Routes.STORE) },
-                    onBeaconCheck = { nav.navigate(Routes.BEACONS) },
+                    onStartRoute = { if (StoreDataValidator.navigationIssues(store).isEmpty()) nav.navigate(Routes.STORE) },
+                    onBeaconCheck = {}, // Calibration destination is not implemented on this branch.
                 )
             }
             composable(Routes.SEARCH) {
