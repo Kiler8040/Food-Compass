@@ -8,6 +8,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -44,6 +47,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import nl.fontys.foodcompass.data.model.MapPoint
 import nl.fontys.foodcompass.data.model.Store
+import nl.fontys.foodcompass.data.source.StoreFileDto
+import nl.fontys.foodcompass.data.source.StoreJson
+import nl.fontys.foodcompass.data.source.toDomain
 import nl.fontys.foodcompass.domain.deals.Deal
 import nl.fontys.foodcompass.domain.navigation.RouteStop
 import nl.fontys.foodcompass.ui.theme.DealOrange
@@ -74,6 +80,16 @@ fun StoreMap(
             runCatching { context.assets.open(path).use { BitmapFactory.decodeStream(it)?.asImageBitmap() } }.getOrNull()
         }
     }
+    // Restore the old classroom-demo drawing only as decoration. Do not copy demo IDs,
+    // zone membership, routes or product data into the live store.
+    val demoBackdrop = remember(store, context) {
+        if (supportsDemoBackdrop(store)) {
+            runCatching {
+                val text = context.assets.open("demo_store.json").bufferedReader().use { it.readText() }
+                demoBackdropFor(store, StoreJson.decodeFromString(StoreFileDto.serializer(), text).toDomain())
+            }.getOrNull()
+        } else null
+    }
     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
         initialValue = 0.6f,
         targetValue = 1.4f,
@@ -81,8 +97,17 @@ fun StoreMap(
         label = "pulse",
     )
 
-    Canvas(
-        modifier = modifier
+    Column(modifier = modifier) {
+        if (demoBackdrop != null) {
+            Text(
+                "Illustrative demo layout",
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 4.dp),
+            )
+        }
+        Canvas(
+        modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(store.width / store.height)
             .semantics { contentDescription = "Store map with your route" }
@@ -107,6 +132,15 @@ fun StoreMap(
             drawImage(it, dstOffset = IntOffset.Zero, dstSize = IntSize(size.width.toInt(), size.height.toInt()))
         }
 
+        // The old coloured bands are strictly cosmetic, not measured BLE coverage.
+        demoBackdrop?.bands?.forEach { band ->
+            drawRect(
+                color = Color(band.color).copy(alpha = 0.12f),
+                topLeft = p(band.x, band.y),
+                size = Size(band.width * scale, band.height * scale),
+            )
+        }
+
         // Zones (also on top of a floor-plan image, so customers can tap their zone)
         store.zones.forEach { zone ->
             val highlighted = zone.id == highlightedZoneId
@@ -126,8 +160,10 @@ fun StoreMap(
         }
 
         // Shelf sections (display only): zone colour, section code, thick edge on the side you pick from
-        store.shelfUnits.forEach { r ->
-            val zoneColor = store.zoneAt(r.x + r.width / 2, r.y + r.height / 2)?.let { Color(it.color) }
+        (demoBackdrop?.shelves ?: store.shelfUnits).forEach { r ->
+            val zoneColor = (demoBackdrop?.bands?.firstOrNull {
+                it.contains(r.x + r.width / 2, r.y + r.height / 2)
+            } ?: store.zoneAt(r.x + r.width / 2, r.y + r.height / 2))?.let { Color(it.color) }
             val topLeft = p(r.x, r.y)
             val w = r.width * scale
             val h = r.height * scale
@@ -163,7 +199,7 @@ fun StoreMap(
         }
 
         // Walls (outer walls with the entrance / exit openings, partitions)
-        store.walls.forEach { wall ->
+        (demoBackdrop?.walls ?: store.walls).forEach { wall ->
             drawLine(
                 colors.onSurfaceVariant, p(wall.x1, wall.y1), p(wall.x2, wall.y2),
                 strokeWidth = 3.dp.toPx(), cap = StrokeCap.Square,
@@ -262,6 +298,7 @@ fun StoreMap(
             drawCircle(Color.White, radius = base * 1.25f, center = c)
             drawCircle(if (positionConfident) PositionBlue else Color.Gray, radius = base, center = c)
         }
+    }
     }
 }
 
