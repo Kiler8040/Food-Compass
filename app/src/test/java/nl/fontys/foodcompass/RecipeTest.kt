@@ -37,6 +37,16 @@ class RecipeTest {
     }
 
     @Test
+    fun `server ingredient amounts preserve fractions ranges and missing units`() {
+        assertEquals("750 g", Ingredient("Pasta", unit = "g", rawQuantity = "750").quantityLabel)
+        assertEquals("1/2 cup", Ingredient("Milk", unit = "cup", rawQuantity = "1/2").quantityLabel)
+        assertEquals("2-3", Ingredient("Apples", rawQuantity = "2-3").quantityLabel)
+        assertEquals("2", Ingredient("Apples", rawQuantity = "2").quantityLabel)
+        assertEquals(null, Ingredient("Salt").quantityLabel)
+        assertEquals("1.5 cup", Ingredient("Flour", quantity = 1.5, unit = "cup").quantityLabel)
+    }
+
+    @Test
     fun `free text is scanned for known products`() {
         val names = extractor.extractSync("Make a salad with lettuce, cherry tomatoes and olive oil.").map { it.name }
         assertTrue("cherry tomato" in names)

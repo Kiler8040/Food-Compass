@@ -18,6 +18,8 @@ data class AiProduct(
     val name: String,
     @SerialName("store_id") val storeId: Int,
     @SerialName("pickup_point_id") val pickupPointId: Int? = null,
+    val quantity: String? = null,
+    val unit: String? = null,
 )
 
 class AiApiClient(

@@ -39,7 +39,10 @@ data class RecipeUiState(
     val addedCount: Int? = null,
     val error: String? = null,
 ) {
-    val selectedCount: Int get() = rows.orEmpty().count { it.included && it.selected != null }
+    val selectedCount: Int get() = rows.orEmpty()
+        .filter { it.included }
+        .mapNotNull { it.selected?.id }
+        .distinct().size
 }
 
 class RecipeViewModel(
@@ -88,11 +91,16 @@ class RecipeViewModel(
                             null
                         } else {
                             IngredientRow(
-                                Ingredient(result.name), listOf(product), product,
+                                Ingredient(
+                                    name = result.name,
+                                    unit = result.unit,
+                                    rawQuantity = result.quantity,
+                                ),
+                                listOf(product), product,
                                 included = true, kind = IngredientRow.Kind.MATCHED,
                             )
                         }
-                    }.distinctBy { it.selected?.id }
+                    }
                 } else {
                     withContext(Dispatchers.Default) {
                         matcher.matchAll(extractor.extract(text)).map(::toRow)
@@ -124,11 +132,18 @@ class RecipeViewModel(
         val state = _state.value
         val chosen = state.rows.orEmpty().filter { it.included && it.selected != null }
         val recipe = state.recipeName.ifBlank { "recipe" }
-        chosen.forEach { row ->
-            val note = listOfNotNull(row.ingredient.quantityLabel, "for $recipe").joinToString(" ")
-            repository.add(row.selected!!.id, quantity = 1, note = note)
+        // Preserve every selected recipe amount, but do not treat grams or ingredient
+        // count as a number of retail packages. The shopper can adjust packages manually.
+        val byProduct = chosen.groupBy { it.selected!!.id }
+        byProduct.forEach { (productId, rows) ->
+            val amounts = rows.mapNotNull { it.ingredient.quantityLabel }
+            val note = listOfNotNull(
+                amounts.joinToString(" + ").takeIf { it.isNotBlank() },
+                "for $recipe",
+            ).joinToString(" ")
+            repository.add(productId, quantity = 1, note = note)
         }
-        _state.update { it.copy(addedCount = chosen.size) }
+        _state.update { it.copy(addedCount = byProduct.size) }
     }
 
     private fun updateRow(index: Int, block: (IngredientRow) -> IngredientRow) = _state.update { s ->

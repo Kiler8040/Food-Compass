@@ -7,11 +7,16 @@ data class Ingredient(
     val unit: String? = null,
     /** The original text the ingredient came from (shown to the customer for confirmation). */
     val sourceText: String = name,
+    /** Server amount as written: preserves fractions, ranges and other non-decimal values. */
+    val rawQuantity: String? = null,
 ) {
     val quantityLabel: String?
-        get() = quantity?.let { q ->
-            val number = if (q % 1.0 == 0.0) q.toLong().toString() else "%.2f".format(q).trimEnd('0').trimEnd('.')
-            listOfNotNull(number, unit).joinToString(" ")
+        get() {
+            val number = rawQuantity?.takeIf { it.isNotBlank() } ?: quantity?.let { q ->
+                if (q % 1.0 == 0.0) q.toLong().toString() else "%.2f".format(java.util.Locale.ROOT, q).trimEnd('0').trimEnd('.')
+            }
+            return listOfNotNull(number, unit?.takeIf { it.isNotBlank() })
+                .joinToString(" ").takeIf { it.isNotBlank() }
         }
 }
 

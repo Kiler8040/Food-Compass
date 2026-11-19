@@ -14,7 +14,7 @@ class RemoteStoreDataSource(
     private val baseUrl: String = "https://storeserver.taild62fca.ts.net",
 ) : StoreDataSource {
     override suspend fun loadStore(): Store = withContext(Dispatchers.IO) {
-        val connection = URL("${baseUrl.trimEnd('/')}/stores/$storeId")
+        val connection = URL("${baseUrl.trimEnd('/')}/api/stores/$storeId/data")
             .openConnection() as HttpsURLConnection
         try {
             connection.requestMethod = "GET"
