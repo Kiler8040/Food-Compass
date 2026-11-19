@@ -74,11 +74,19 @@ def process_recipe():
     )
 
     # STEP 6: Prepare formatted JSON output
-    results = [
-        product_details[product_id]
-        for product_id in product_ids
-        if product_id in product_details
-    ]
+    results = []
+
+    for item in matched_ingredients:
+        product_id = item.get("id")
+
+        if product_id is None or product_id not in product_details:
+            continue
+
+        results.append({
+            **product_details[product_id],
+            "quantity": item.get("quantity"),
+            "unit": item.get("unit")
+        })
 
     # STEP 7: Return JSON to the phone
     return jsonify(results)
