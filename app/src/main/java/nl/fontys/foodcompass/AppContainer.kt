@@ -16,7 +16,7 @@ import nl.fontys.foodcompass.positioning.ZoneReporter
 class AppContainer(context: Context) {
     val appContext: Context = context.applicationContext
     // Enable only after the main backend serves the agreed StoreFileDto contract.
-    val useServerStore = false
+    val useServerStore = true
     private val storeId = 1
     val storeRepository = StoreRepository(
         if (useServerStore) RemoteStoreDataSource(storeId)
