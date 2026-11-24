@@ -81,8 +81,14 @@ import nl.fontys.foodcompass.ui.components.ZoneLabel
 import nl.fontys.foodcompass.ui.components.euro
 import nl.fontys.foodcompass.ui.components.formatMinutes
 import nl.fontys.foodcompass.ui.components.metres
+import nl.fontys.foodcompass.ui.navigation.live.LiveNavigationScreen
+import nl.fontys.foodcompass.ui.navigation.live.NavIcons
+import nl.fontys.foodcompass.ui.navigation.live.RouteBlue
 import nl.fontys.foodcompass.ui.theme.DealOrange
 import nl.fontys.foodcompass.ui.theme.PositionBlue
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.runtime.saveable.rememberSaveable
 
 @Composable
 fun NavigationScreen(viewModel: NavigationViewModel, onBack: () -> Unit) {
@@ -110,6 +116,12 @@ fun NavigationScreen(viewModel: NavigationViewModel, onBack: () -> Unit) {
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) { viewModel.refreshPositioning() }
+
+    var live by rememberSaveable { mutableStateOf(false) }
+    if (live && state.totalItems > 0 && !state.shoppingCompleted) {
+        LiveNavigationScreen(state = state, viewModel = viewModel, onExit = { live = false })
+        return
+    }
 
     Scaffold(
         topBar = {
@@ -181,6 +193,9 @@ fun NavigationScreen(viewModel: NavigationViewModel, onBack: () -> Unit) {
                     onBluetoothSettings = { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) },
                     onSimulate = { viewModel.setSimulation(true) },
                 )
+            }
+            if (plan != null && (!state.allHandled || state.checkoutLegReady)) {
+                item { StartLiveButton { live = true } }
             }
             item {
                 ElevatedCard {
@@ -329,6 +344,24 @@ private fun PositioningBanner(
                     OutlinedButton(onClick = onSimulate) { Text("Simulate (demo)") }
                 }
             }
+        }
+    }
+}
+
+/** Opens the full-screen 3D turn-by-turn navigation (like "Start" in Google Maps). */
+@Composable
+private fun StartLiveButton(onStart: () -> Unit) {
+    Button(
+        onClick = onStart,
+        modifier = Modifier.fillMaxWidth().height(56.dp),
+        shape = RoundedCornerShape(28.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = RouteBlue, contentColor = Color.White),
+    ) {
+        Icon(NavIcons.Navigation, contentDescription = null)
+        Spacer(Modifier.width(10.dp))
+        Column(horizontalAlignment = Alignment.Start) {
+            Text("Start", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text("3D view · turn-by-turn · voice", style = MaterialTheme.typography.labelSmall)
         }
     }
 }

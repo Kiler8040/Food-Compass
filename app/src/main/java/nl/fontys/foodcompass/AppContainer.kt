@@ -1,6 +1,7 @@
 package nl.fontys.foodcompass
 
 import android.content.Context
+import nl.fontys.foodcompass.data.repository.PaceRepository
 import nl.fontys.foodcompass.data.repository.ShoppingListRepository
 import nl.fontys.foodcompass.data.repository.StoreRepository
 import nl.fontys.foodcompass.data.source.AssetStoreDataSource
@@ -28,4 +29,6 @@ class AppContainer(context: Context) {
         storageName = if (useServerStore) "shopping_list_server_$storeId" else "shopping_list"
     )
     val zoneReporter: ZoneReporter = LogZoneReporter()
+    /** Learned walking/picking speed for accurate time estimates. */
+    val paceRepository = PaceRepository(appContext)
 }

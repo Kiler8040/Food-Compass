@@ -8,6 +8,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import nl.fontys.foodcompass.data.model.Store
 import nl.fontys.foodcompass.data.source.StoreDataSource
+import nl.fontys.foodcompass.data.source.BackRowLayout
+import nl.fontys.foodcompass.domain.navigation.AisleWalkways
 import nl.fontys.foodcompass.domain.validation.StoreDataValidator
 
 sealed interface StoreState {
@@ -26,7 +28,9 @@ class StoreRepository(private val source: StoreDataSource) {
         if (!force && _state.value is StoreState.Ready) return@withLock
         _state.value = StoreState.Loading
         _state.value = try {
-            val store = source.loadStore()
+            // Server aisles are dead ends without walkways at their ends; add those (see AisleWalkways).
+            // Zone B5 gets its shelf row (BackRowLayout) before the side walkways are added.
+            val store = AisleWalkways.complete(BackRowLayout.extend(source.loadStore()))
             StoreDataValidator.validate(store).forEach { Log.w(TAG, "Data quality: $it") }
             StoreState.Ready(store)
         } catch (e: Exception) {

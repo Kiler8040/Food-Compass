@@ -27,9 +27,9 @@ internal fun supportsDemoBackdrop(store: Store): Boolean {
     if (!near(entrance.x, 4.5f) || !near(entrance.y, 11.7f) ||
         !near(exit.x, 4.5f) || !near(exit.y, 0.3f)) return false
     val shelves = store.points.filter { it.type == PointType.SHELF }
-    val expected = listOf(1.8f, 3.3f, 4.8f, 6.3f).flatMap { x ->
-        listOf(3.8f, 5.8f, 7.8f, 9.8f).map { y -> x to y }
-    }
+    // Four rows from the server, optionally the fifth row in Zone B5 (BackRowLayout / database).
+    val rowsY = if (shelves.any { near(it.y, 1.8f) }) listOf(1.8f, 3.8f, 5.8f, 7.8f, 9.8f) else listOf(3.8f, 5.8f, 7.8f, 9.8f)
+    val expected = listOf(1.8f, 3.3f, 4.8f, 6.3f).flatMap { x -> rowsY.map { y -> x to y } }
     return shelves.size == expected.size && expected.all { (x, y) ->
         shelves.any { near(it.x, x) && near(it.y, y) }
     }

@@ -1,0 +1,211 @@
+package nl.fontys.foodcompass.ui.navigation.live
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import nl.fontys.foodcompass.domain.navigation.RoutePolyline
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.exp
+import kotlin.math.max
+import kotlin.math.sin
+
+enum class ViewMode(val label: String) {
+    /** Tilted camera behind the customer, heading-up (car navigation style). */
+    FOLLOW("3D"),
+    /** Eye-level, first-person view along the walking direction. */
+    POV("POV"),
+    /** Aerial view of the whole store with the full route. */
+    OVERVIEW("Map");
+
+    fun next(): ViewMode = entries[(ordinal + 1) % entries.size]
+}
+
+/**
+ * State of the live navigation camera: where the customer is along the current leg, the
+ * smoothed position/heading, view mode, free-look offsets from gestures and the demo walk.
+ * All fields are Compose state so the Canvas redraws every frame without recomposing the UI.
+ */
+class LiveNavController(private val scene: StoreScene) {
+    var mode by mutableStateOf(ViewMode.FOLLOW)
+        private set
+    var progress by mutableFloatStateOf(0f)
+        private set
+    var walking by mutableStateOf(false)
+        private set
+    var seconds by mutableFloatStateOf(0f)
+        private set
+    var userX by mutableFloatStateOf(0f)
+        private set
+    var userY by mutableFloatStateOf(0f)
+        private set
+    var heading by mutableFloatStateOf((-PI / 2).toFloat())
+        private set
+    var pose by mutableStateOf<CameraPose?>(null)
+        private set
+    var leg by mutableStateOf<RoutePolyline?>(null)
+        private set
+
+    private var yawOffset by mutableFloatStateOf(0f)
+    private var pitchOffset by mutableFloatStateOf(0f)
+    private var zoom by mutableFloatStateOf(1f)
+    private var recentering = false
+    private var resumeWalking = false
+    private var legKey: String? = null
+    private var blendFrom: CameraPose? = null
+    private var blendT = 0f
+
+    val freeLook: Boolean get() = abs(yawOffset) > 0.03f || abs(pitchOffset) > 0.03f || abs(zoom - 1f) > 0.03f
+
+    val arrived: Boolean get() = leg?.let { progress >= it.length - ARRIVE_METRES } ?: false
+
+    /** New leg from the planner (after Picked/Skip or a beacon update). The customer is at its start. */
+    fun setLeg(key: String, polyline: RoutePolyline) {
+        if (key == legKey) return
+        val first = legKey == null
+        legKey = key
+        leg = polyline
+        progress = 0f
+        val (x, y) = polyline.pointAt(0f)
+        if (first) {
+            userX = x
+            userY = y
+            polyline.headingAt(0f)?.let { heading = it }
+        }
+        if (resumeWalking && polyline.length > ARRIVE_METRES) {
+            walking = true
+            resumeWalking = false
+        }
+    }
+
+    fun clearLeg() {
+        leg = null
+        legKey = null
+    }
+
+    fun toggleWalking() {
+        if (walking) {
+            walking = false
+            resumeWalking = false
+        } else {
+            walking = true
+            resumeWalking = true
+            if (arrived) walking = false // nothing left to walk on this leg; resume on the next one
+        }
+    }
+
+    fun changeMode(to: ViewMode = mode.next()) {
+        if (to == mode) return
+        blendFrom = pose
+        blendT = 0f
+        mode = to
+        yawOffset = 0f
+        pitchOffset = 0f
+        zoom = 1f
+    }
+
+    fun recenter() {
+        recentering = true
+    }
+
+    /** Drag = look around / orbit, pinch = zoom, two-finger twist = rotate. */
+    fun onGesture(panX: Float, panY: Float, zoomChange: Float, rotationDegrees: Float, width: Float) {
+        recentering = false
+        val k = 2.6f / width.coerceAtLeast(1f)
+        yawOffset -= panX * k + Math.toRadians(rotationDegrees.toDouble()).toFloat()
+        pitchOffset = (pitchOffset - panY * k * 0.7f).coerceIn(-0.9f, 0.9f)
+        if (zoomChange > 0f && mode != ViewMode.POV) zoom = (zoom / zoomChange).coerceIn(0.35f, 2.6f)
+    }
+
+    fun zoomIn() {
+        recentering = false
+        if (mode != ViewMode.POV) zoom = (zoom * 0.7f).coerceAtLeast(0.35f)
+    }
+
+    /** One animation frame. */
+    fun step(dt: Float) {
+        seconds += dt
+        val current = leg
+        if (current != null) {
+            if (walking) {
+                progress = (progress + dt * WALK_SPEED).coerceAtMost(current.length)
+                if (progress >= current.length - 0.01f) {
+                    walking = false
+                    resumeWalking = true
+                }
+            }
+            val (tx, ty) = current.pointAt(progress)
+            val follow = 1f - exp(-dt * 8f)
+            userX += (tx - userX) * follow
+            userY += (ty - userY) * follow
+            val look = current.headingAt((progress + 0.45f).coerceAtMost(current.length))
+            if (look != null) heading += angleDelta(heading, look) * (1f - exp(-dt * 4.5f))
+        }
+        if (recentering) {
+            val decay = exp(-dt * 6f)
+            yawOffset *= decay
+            pitchOffset *= decay
+            zoom = 1f + (zoom - 1f) * decay
+            if (!freeLook) {
+                yawOffset = 0f; pitchOffset = 0f; zoom = 1f; recentering = false
+            }
+        }
+        val target = targetPose()
+        val from = blendFrom
+        pose = if (from != null) {
+            blendT = (blendT + dt / BLEND_SECONDS).coerceAtMost(1f)
+            if (blendT >= 1f) blendFrom = null
+            val t = blendT
+            from.lerp(target, t * t * (3f - 2f * t))
+        } else target
+    }
+
+    private fun targetPose(): CameraPose = when (mode) {
+        ViewMode.FOLLOW -> {
+            val yaw = heading + yawOffset
+            val pitch = (0.68f + pitchOffset).coerceIn(0.22f, 1.5f)
+            val dist = 4.6f * zoom
+            val tx = userX + cos(yaw) * 1.2f
+            val ty = userY + sin(yaw) * 1.2f
+            CameraPose(
+                x = tx - dist * cos(pitch) * cos(yaw),
+                y = ty - dist * cos(pitch) * sin(yaw),
+                z = dist * sin(pitch),
+                yaw = yaw, pitch = pitch, fovDegrees = 58f,
+            )
+        }
+        ViewMode.POV -> {
+            val yaw = heading + yawOffset
+            CameraPose(
+                x = userX - cos(yaw) * 0.45f,
+                y = userY - sin(yaw) * 0.45f,
+                z = StoreScene.EYE_HEIGHT,
+                yaw = yaw,
+                pitch = (0.36f + pitchOffset).coerceIn(-0.4f, 1.3f),
+                fovDegrees = 66f,
+            )
+        }
+        ViewMode.OVERVIEW -> {
+            val yaw = (-PI / 2).toFloat() + yawOffset
+            val pitch = (1.02f + pitchOffset).coerceIn(0.45f, 1.56f)
+            val dist = max(scene.width, scene.depth) * 1.3f * zoom
+            val tx = scene.width / 2f
+            val ty = scene.depth / 2f + 0.6f
+            CameraPose(
+                x = tx - dist * cos(pitch) * cos(yaw),
+                y = ty - dist * cos(pitch) * sin(yaw),
+                z = dist * sin(pitch),
+                yaw = yaw, pitch = pitch, fovDegrees = 50f,
+            )
+        }
+    }
+
+    companion object {
+        /** Demo walk speed in m/s (a little faster than ShoppingTimeEstimator's 0.9 m/s). */
+        const val WALK_SPEED = 1.05f
+        const val ARRIVE_METRES = 0.35f
+        const val BLEND_SECONDS = 0.9f
+    }
+}

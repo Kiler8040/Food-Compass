@@ -56,6 +56,8 @@ data class RoutePlan(
 class ShoppingRoutePlanner(
     private val store: Store,
     private val recommender: NearExpiryRecommender,
+    /** Learned walking/picking pace; read at every plan so the estimate follows the customer. */
+    private val pace: () -> ShoppingPace = { ShoppingPace() },
 ) {
     private val optimizer = RouteOptimizer(StoreGraph(store.connections))
 
@@ -95,7 +97,7 @@ class ShoppingRoutePlanner(
             start = start,
             stops = stops,
             totalMetres = optimized.distance,
-            estimatedSeconds = ShoppingTimeEstimator.estimateSeconds(optimized.distance, items, endAtCheckout),
+            estimatedSeconds = ShoppingTimeEstimator.estimateSeconds(optimized.distance, items, pace()),
             comparison = RouteComparison(
                 optimizedMetres = optimized.distance,
                 aisleByAisleMetres = aisle.distance,
@@ -107,6 +109,9 @@ class ShoppingRoutePlanner(
             unavailable = unreachableProducts,
         )
     }
+
+    /** Shortest walking distance between two points of the store. */
+    fun walkingDistance(from: Int, to: Int): Float = optimizer.distance(from, to)
 
     private fun buildStops(
         start: MapPoint,
@@ -143,20 +148,5 @@ class ShoppingRoutePlanner(
             previous = point
         }
         return stops
-    }
-}
-
-/** "Estimated shopping time" (Should Have): walking time + time to pick products + checkout. */
-object ShoppingTimeEstimator {
-    /** Average walking speed with a trolley, in m/s. */
-    const val WALKING_SPEED = 0.9f
-    const val SECONDS_PER_PRODUCT = 20
-    const val SECONDS_PER_EXTRA_UNIT = 4
-    const val CHECKOUT_SECONDS = 120
-
-    fun estimateSeconds(distanceMetres: Float, items: List<ShoppingItem>, includeCheckout: Boolean = true): Int {
-        val walking = distanceMetres / WALKING_SPEED
-        val picking = items.sumOf { SECONDS_PER_PRODUCT + (it.quantity - 1).coerceAtLeast(0) * SECONDS_PER_EXTRA_UNIT }
-        return (walking + picking + if (includeCheckout) CHECKOUT_SECONDS else 0).toInt()
     }
 }

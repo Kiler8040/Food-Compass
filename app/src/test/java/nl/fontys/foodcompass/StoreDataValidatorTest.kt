@@ -30,6 +30,7 @@ class StoreDataValidatorTest {
         val issues = StoreDataValidator.validate(broken)
         assertTrue(issues.any { it.startsWith("Duplicate product id") })
         assertTrue(issues.any { it.contains("has no location") })
-        assertTrue(issues.any { it.contains("non-positive distance") })
+        assertTrue(issues.any { it.contains("has an invalid distance") })
+        assertTrue(issues.any { it.contains("uses an unknown point") })
     }
 }

@@ -33,10 +33,12 @@ import kotlin.math.roundToInt
 
 fun euro(value: Double): String = "€" + String.format(Locale.US, "%.2f", value)
 
-fun formatMinutes(seconds: Int): String {
-    val minutes = (seconds / 60.0).roundToInt().coerceAtLeast(1)
-    return "~$minutes min"
-}
+fun formatMinutes(seconds: Int): String = "~" + formatDuration(seconds)
+
+/** "45 s" under a minute (5 s steps), otherwise whole minutes: "3 min". */
+fun formatDuration(seconds: Int): String =
+    if (seconds < 60) "${(((seconds + 4) / 5) * 5).coerceIn(5, 55)} s"
+    else "${(seconds / 60.0).roundToInt()} min"
 
 fun metres(value: Float): String = "${value.roundToInt()} m"
 

@@ -261,7 +261,9 @@ private fun RouteBar(state: ShoppingListUiState, onStartRoute: () -> Unit) {
                 )
                 Text(
                     if (!state.navigationAvailable) "Navigation unavailable: store paths missing or incomplete"
-                    else state.routeMetres?.let { "${metres(it)} walk · optimized route" } ?: "",
+                    else state.routeMetres?.let {
+                        "${metres(it)} walk + picking" + if (state.paceLearned) " · your pace" else " · optimized route"
+                    } ?: "",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

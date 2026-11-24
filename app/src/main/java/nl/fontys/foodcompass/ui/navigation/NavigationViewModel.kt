@@ -1,5 +1,6 @@
 package nl.fontys.foodcompass.ui.navigation
 
+import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
@@ -25,6 +26,7 @@ import nl.fontys.foodcompass.domain.deals.NearExpiryRecommender
 import nl.fontys.foodcompass.domain.navigation.PositionSnapper
 import nl.fontys.foodcompass.domain.navigation.RoutePlan
 import nl.fontys.foodcompass.domain.navigation.RouteStop
+import nl.fontys.foodcompass.domain.navigation.ShoppingPace
 import nl.fontys.foodcompass.domain.navigation.ShoppingRoutePlanner
 import nl.fontys.foodcompass.positioning.BleBeaconScanner
 import nl.fontys.foodcompass.positioning.PositioningEngine
@@ -59,6 +61,8 @@ data class NavigationUiState(
     /** Walked distance so far (sum of completed legs), for the completion summary. */
     val walkedMetres: Float = 0f,
     val checkoutConfirmed: Boolean = false,
+    /** Learned walking/picking pace, for the live time estimate. */
+    val pace: ShoppingPace = ShoppingPace(),
 ) {
     val handledCount: Int get() = collected.size + skipped.size
 
@@ -88,7 +92,8 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
 
     private val repository = container.shoppingListRepository
     private val recommender = NearExpiryRecommender(store)
-    private val planner = ShoppingRoutePlanner(store, recommender)
+    private val paceRepository = container.paceRepository
+    private val planner = ShoppingRoutePlanner(store, recommender) { paceRepository.pace.value }
     private val engine = PositioningEngine(
         store = store,
         realScanner = BleBeaconScanner(container.appContext, store.beacons.firstOrNull()?.uuid ?: ""),
@@ -104,9 +109,13 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
     private val walked = MutableStateFlow(0f)
     private val checkoutConfirmed = MutableStateFlow(false)
 
+    // Timing of the current leg (previous stop → next stop), used to learn the customer's pace.
+    private var legStartedAt = SystemClock.elapsedRealtime()
+    private var legFromPointId = store.entrancePointId
+
     private val handled = combine(picked, skipped) { p, s -> p + s }
 
-    private val plan = combine(repository.items, handled, position) { items, handledIds, (pointId, _) ->
+    private val plan = combine(repository.items, handled, position, paceRepository.pace) { items, handledIds, (pointId, _), _ ->
         Triple(items, handledIds, pointId)
     }.mapLatest { (items, handledIds, pointId) ->
         planner.plan(pointId, items.filterNot { it.productId in handledIds }, alreadyInTrolley = handledIds)
@@ -121,8 +130,8 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
         lists,
         position,
         combine(engine.state, simulate, ::Pair),
-        combine(walked, checkoutConfirmed, ::Pair),
-    ) { plan, (total, collected, skippedItems), (pointId, source), (estimate, simulating), (walkedMetres, confirmed) ->
+        combine(walked, checkoutConfirmed, paceRepository.pace, ::Triple),
+    ) { plan, (total, collected, skippedItems), (pointId, source), (estimate, simulating), (walkedMetres, confirmed, pace) ->
         NavigationUiState(
             store = store,
             plan = plan,
@@ -138,6 +147,7 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
             simulate = simulating,
             walkedMetres = walkedMetres,
             checkoutConfirmed = confirmed,
+            pace = pace,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), NavigationUiState(store))
 
@@ -147,7 +157,11 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
 
     // --- Lifecycle: scan only while the screen is visible (battery + Android scan limits) ---------
 
-    fun onScreenVisible() = engine.start(simulate.value)
+    fun onScreenVisible() {
+        // Time spent with the app in the background is not shopping pace: restart the leg timer here.
+        restartLegTimer()
+        engine.start(simulate.value)
+    }
     fun onScreenHidden() = engine.stop()
     fun refreshPositioning() = engine.start(simulate.value)
 
@@ -173,6 +187,7 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
     /** Undo a picked or skipped product: it goes back into the route. */
     fun restore(productId: Int) {
         checkoutConfirmed.value = false
+        restartLegTimer()
         picked.update { it - productId }
         skipped.update { it - productId }
     }
@@ -218,7 +233,22 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
         if (stop.items.all { it.product.id == productId || it.product.id in picked.value || it.product.id in skipped.value }) {
             moveTo(stop.point.id, PositionSource.STOP)
             walked.update { it + stop.distanceFromPrevious }
+            recordLeg(stop)
         }
+    }
+
+    /** Shelf done: walked from the previous shelf and handled its products in the measured time. */
+    private fun recordLeg(stop: RouteStop) {
+        val now = SystemClock.elapsedRealtime()
+        val metres = planner.walkingDistance(legFromPointId, stop.point.id)
+        if (metres.isFinite()) paceRepository.record(metres, stop.items.size, (now - legStartedAt) / 1000f)
+        legStartedAt = now
+        legFromPointId = stop.point.id
+    }
+
+    private fun restartLegTimer() {
+        legStartedAt = SystemClock.elapsedRealtime()
+        legFromPointId = position.value.first
     }
 
     private fun moveTo(pointId: Int, source: PositionSource) {
