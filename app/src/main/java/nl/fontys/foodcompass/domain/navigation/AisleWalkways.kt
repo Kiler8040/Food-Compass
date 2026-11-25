@@ -4,6 +4,7 @@ import nl.fontys.foodcompass.data.model.Connection
 import nl.fontys.foodcompass.data.model.MapPoint
 import nl.fontys.foodcompass.data.model.PointType
 import nl.fontys.foodcompass.data.model.Store
+import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
@@ -17,15 +18,54 @@ import kotlin.math.roundToInt
  * (only where there is at least [MIN_CORRIDOR] metres of floor between the shelves and the wall),
  * connected to the end of every row and to the cross aisles in front of and behind the rows.
  *
+ * Each row is also joined to the aisle on its other side: the server links a row's middle pickup
+ * point only to the beacon in front of it, so walking deeper into the store went back to that
+ * beacon first (9 → 3 → 4 → 14 instead of 9 → 4 → 14).
+ *
  * Stores that model their own walkways (any JUNCTION point) are returned unchanged.
  */
 object AisleWalkways {
     /** Ids of added points/connections start here, far above the server's ids. */
     const val ID_BASE = 9000
     const val MIN_CORRIDOR = 0.8f
+    /** How far the aisle point on the other side may be from the exact mirror position. */
+    const val MIRROR_TOLERANCE = 0.3f
 
     fun complete(store: Store): Store {
         if (store.connections.isEmpty() || store.points.any { it.type == PointType.JUNCTION }) return store
+        return addWalkways(linkBothAisles(store))
+    }
+
+    /**
+     * For every link between a pickup point and an aisle point in front of or behind it, adds the
+     * mirrored link to the aisle point on the other side of the row, when such a point exists.
+     */
+    fun linkBothAisles(store: Store): Store {
+        val existing = store.connections.map { setOf(it.from, it.to) }.toMutableSet()
+        val aislePoints = store.points.filter { it.type != PointType.SHELF }
+        var nextConnectionId = maxOf(ID_BASE, (store.connections.maxOfOrNull { it.id } ?: 0) + 1)
+        val added = mutableListOf<Connection>()
+        for (c in store.connections) {
+            val a = store.pointsById[c.from] ?: continue
+            val b = store.pointsById[c.to] ?: continue
+            val (shelf, aisle) = when {
+                a.type == PointType.SHELF && b.type != PointType.SHELF -> a to b
+                b.type == PointType.SHELF && a.type != PointType.SHELF -> b to a
+                else -> continue
+            }
+            // Only links that cross into the aisle in front/behind, not along the row.
+            if (abs(aisle.y - shelf.y) < 0.5f || abs(aisle.x - shelf.x) > abs(aisle.y - shelf.y)) continue
+            val mirrorY = 2f * shelf.y - aisle.y
+            val other = aislePoints
+                .filter { it.id != aisle.id && hypot(it.x - aisle.x, it.y - mirrorY) <= MIRROR_TOLERANCE }
+                .minByOrNull { hypot(it.x - aisle.x, it.y - mirrorY) } ?: continue
+            if (!existing.add(setOf(shelf.id, other.id))) continue
+            added += Connection(nextConnectionId++, shelf.id, other.id, hypot(shelf.x - other.x, shelf.y - other.y))
+        }
+        return if (added.isEmpty()) store else store.copy(connections = store.connections + added)
+    }
+
+    private fun addWalkways(store: Store): Store {
         val rows = store.points
             .filter { it.type == PointType.SHELF }
             .groupBy { (it.y * 10).roundToInt() }

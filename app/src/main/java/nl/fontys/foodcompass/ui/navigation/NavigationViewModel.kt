@@ -256,15 +256,24 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
         if (simulate.value) store.pointsById[pointId]?.let { engine.setSimulatedPosition(it.x, it.y) }
     }
 
-    /** Design 3.3: snap to the route when the beacon is close to it, else to the beacon point. */
+    /** Design 3.3, refined: forward along the leg, keep a just-confirmed shelf, else the beacon point. */
     private fun onZoneEstimate(estimate: ZoneEstimate) {
         if (checkoutConfirmed.value) return
         val zoneId = estimate.zoneId ?: return
         if (estimate.status != PositioningStatus.CONFIRMED && estimate.status != PositioningStatus.MANUAL) return
         if (store.pointsById[position.value.first]?.zoneId == zoneId) return // already in that zone
         val beaconPoint = store.beaconPointFor(zoneId) ?: return
-        val routePath = state.value.plan?.stops.orEmpty().flatMap { stop -> stop.pathFromPrevious.map { it.id } }
-        val snap = PositionSnapper.snap(store, beaconPoint, routePath)
+        // Only the leg to the next stop: snapping onto a later leg would skip a stop.
+        val legPath = state.value.plan?.stops?.firstOrNull()?.pathFromPrevious.orEmpty().map { it.id }
+        val (pointId, source) = position.value
+        val snap = PositionSnapper.onZoneChange(
+            store = store,
+            currentPointId = pointId,
+            // A zone the customer tapped by hand always counts; only beacon readings are held.
+            atConfirmedShelf = source == PositionSource.STOP && estimate.status != PositioningStatus.MANUAL,
+            beaconPointId = beaconPoint,
+            legPath = legPath,
+        ) ?: return
         position.value = snap.pointId to
             if (snap.snappedToRoute) PositionSource.SNAPPED_TO_ROUTE else PositionSource.BEACON_POINT
     }

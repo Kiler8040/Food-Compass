@@ -11,6 +11,7 @@ import nl.fontys.foodcompass.data.source.BackRowLayout
 import nl.fontys.foodcompass.ui.components.demoBackdropFor
 import nl.fontys.foodcompass.domain.navigation.AisleWalkways
 import nl.fontys.foodcompass.domain.navigation.PaceLearner
+import nl.fontys.foodcompass.domain.navigation.PositionSnapper
 import nl.fontys.foodcompass.domain.navigation.RouteOptimizer
 import nl.fontys.foodcompass.domain.navigation.ShoppingPace
 import nl.fontys.foodcompass.domain.navigation.ShoppingTimeEstimator
@@ -93,6 +94,43 @@ class AisleWalkwaysAndPaceTest {
             Zone((11 + i).toString(), "Zone B${i + 1}", 0xFF64748BL, 4.5f, y, 0f, 0f)
         }
         assertEquals(20, demoBackdropFor(extended.copy(zones = zones))?.shelves?.size)
+    }
+
+    @Test
+    fun `a row is joined to the aisle behind it as well, so the route does not go back to the beacon in front`() {
+        val linked = AisleWalkways.linkBothAisles(serverStore)
+        val added = linked.connections.drop(serverStore.connections.size).map { setOf(it.from, it.to) }.toSet()
+        assertEquals(setOf(setOf(9, 4), setOf(14, 5), setOf(17, 6), setOf(22, 7)), added)
+        val completed = AisleWalkways.complete(serverStore)
+        assertEquals(4.08f, distance(serverStore, 9, 14), 0.05f) // 9 → 3 → 4 → 14
+        assertEquals(2.08f, distance(completed, 9, 14), 0.05f) // 9 → 4 → 14
+        assertTrue(distance(completed, 8, 15) < distance(serverStore, 8, 15) - 1.9f)
+        // Applying it twice adds nothing
+        assertSame(linked, AisleWalkways.linkBothAisles(linked))
+        // The back row is not joined to the exit behind it
+        val back = AisleWalkways.complete(BackRowLayout.extend(serverStore))
+        assertTrue(back.connections.none { setOf(it.from, it.to) == setOf(27, 25) })
+    }
+
+    @Test
+    fun `after a pick the shelf is kept when the neighbouring zone is detected`() {
+        val store = AisleWalkways.complete(serverStore)
+        // Picked at 11 (zone 11), next stop 8 in the same row; beacon 4 (zone 12) is 2.9 m away.
+        assertEquals(null, PositionSnapper.onZoneChange(store, 11, atConfirmedShelf = true, beaconPointId = 4, legPath = listOf(11, 10, 9, 8)))
+        // Without a confirmed shelf the old rule applies: the dot goes to the beacon point.
+        assertEquals(PositionSnapper.Snap(4, snappedToRoute = false),
+            PositionSnapper.onZoneChange(store, 11, atConfirmedShelf = false, beaconPointId = 4, legPath = listOf(11, 10, 9, 8)))
+    }
+
+    @Test
+    fun `after a pick the dot only moves forward along the leg`() {
+        val store = AisleWalkways.complete(serverStore)
+        // Picked at 9, walking 9 → 4 → 14: zone 12 puts the dot on beacon point 4, ahead on the leg.
+        assertEquals(PositionSnapper.Snap(4, snappedToRoute = true),
+            PositionSnapper.onZoneChange(store, 9, atConfirmedShelf = true, beaconPointId = 4, legPath = listOf(9, 4, 14)))
+        // A zone far from the shelf and off the leg still moves the dot to its beacon point.
+        assertEquals(PositionSnapper.Snap(6, snappedToRoute = false),
+            PositionSnapper.onZoneChange(store, 9, atConfirmedShelf = true, beaconPointId = 6, legPath = listOf(9, 4, 14)))
     }
 
     @Test

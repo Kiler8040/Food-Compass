@@ -11,13 +11,45 @@ import kotlin.math.hypot
  *  - otherwise → snap the blue dot to the beacon point and recalculate the route from there.
  * No free or interpolated coordinates: the dot is always on a stored point.
  * (Smooth sliding / trilateration are deliberately out of v1.)
+ * After a pick, [onZoneChange] keeps the dot at the shelf or moves it forward along the leg.
  */
 object PositionSnapper {
 
     /** "Close to the route" threshold in metres. */
     const val SNAP_DISTANCE_METRES = 4f
 
+    /**
+     * A confirmed shelf ("Picked"/"Skip") is not given up for a beacon that is at most this far
+     * away: pickup rows sit between two beacons, so the neighbouring zone is often detected
+     * while the customer is still standing at the shelf.
+     */
+    const val HOLD_AT_SHELF_METRES = 3f
+
     data class Snap(val pointId: Int, val snappedToRoute: Boolean)
+
+    /**
+     * A new zone was confirmed. Returns where the blue dot goes, or null to keep it where it is.
+     *  - zone on the leg being walked → the dot moves forward onto that leg (never further: points
+     *    of later legs would skip a stop);
+     *  - customer just confirmed a shelf next to that beacon → keep the shelf, it is boundary noise;
+     *  - otherwise → beacon point, and the route is recalculated from there.
+     */
+    fun onZoneChange(
+        store: Store,
+        currentPointId: Int,
+        atConfirmedShelf: Boolean,
+        beaconPointId: Int,
+        legPath: List<Int>,
+    ): Snap? {
+        val beacon = store.pointsById[beaconPointId] ?: return null
+        val onLeg = snap(store, beaconPointId, legPath)
+        if (onLeg.snappedToRoute) return onLeg
+        val current = store.pointsById[currentPointId]
+        if (atConfirmedShelf && current != null &&
+            hypot(current.x - beacon.x, current.y - beacon.y) <= HOLD_AT_SHELF_METRES
+        ) return null
+        return onLeg
+    }
 
     fun snap(
         store: Store,
