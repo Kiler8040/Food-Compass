@@ -6,7 +6,9 @@ import re
 
 
 # All the possible characters that can be used + 1 for error: �
-vocabs = " �!$&',-.:;?/()[]%+–½¼¾abcdefghijklmnopqrstuvwxyz0123456789"
+vocabs = (  " �!$&',-.:;?/()[]%+–½¼¾"   # Special
+            "abcdefghijklmnopqrstuvwxyz" # Letters
+            "0123456789")                # Nums
 vocab_size = len(vocabs)
 # The % of training/validation data
 training_size = 0.9
@@ -15,7 +17,9 @@ block_size = 32
 # How many independent sequences will we process in parallel
 batch_size = 4
 n_embd = 32
-learning_rate = 1e-2
+learning_rate = 1e-3
+# The amount of training episodes
+traing_range = 5_000
 
 # Tags for the ingredients, quantities, units and other
 TAGS = {
@@ -36,7 +40,9 @@ def tokenize(text):
 def prepeare_data(data):
     training_data = []
     for line_num, line in enumerate(data.splitlines(), start=1):
-        if not line.strip():
+
+        # Skip empty lines and comments
+        if not line.strip() or line.strip().startswith("#"):
             continue
 
         text, labels = line.rsplit("|", 1)
@@ -151,7 +157,7 @@ steps = []
 train_losses = []
 val_losses = []
 
-for step in range(5_000):
+for step in range(traing_range):
     a, b = get_batch('train')
     logits, loss = m(a, b)
     optimizer.zero_grad(set_to_none=True)
@@ -167,7 +173,23 @@ for step in range(5_000):
         print(f"Step {step}, loss: {losses['train']}, ")
 print(f"Validation final loss: {losses['val']}")
 
-test_print("100 g of pasta")
+print("----------------------")
+test_print("250 g flour")
+print("----------------------")
+test_print("2 eggs")
+print("----------------------")
+test_print("500 ml milk")
+print("----------------------")
+test_print("a pinch of salt")
+print("----------------------")
+test_print("butter for frying")
+print("----------------------")
+test_print("maple syrup")
+print("----------------------")
+test_print("fresh bananas to serve")
+print("----------------------")
+
+
 plt.plot(steps, train_losses, label="Training")
 plt.plot(steps, val_losses, label="Validation")
 plt.xlabel("Steps")
