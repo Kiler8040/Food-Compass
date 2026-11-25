@@ -48,16 +48,20 @@ data class ZoneEstimate(
  *  4. and win [windowsToConfirm] windows in a row (hysteresis – no flipping at zone borders);
  *     until then the previous zone is kept ("new zone waits one more window").
  * A failed check gives NO_SIGNAL or UNCERTAIN instead of a guess, and the last confirmed zone is kept.
- * Thresholds follow the design document (section 4.2): above −90 dBm and ≥ 6 dB ahead of the next.
- * TODO(smart industry): tune these after the coverage tests with the real TEL0168 beacons.
+ * Thresholds: above −90 dBm (design document, section 4.2) and ≥ 4 dB ahead of the next zone.
+ * With the original design values (median of 5, 6 dB, readings kept 8 s, 2-second windows) a zone
+ * change took 3–7 s in the first walk test with the real TEL0168 beacons: they are only 2 m apart,
+ * so neighbouring zones rarely differ by 6 dB. Now: median of 3, readings kept 3 s and 1-second
+ * windows (PositioningEngine), so a zone change should be confirmed after about 1–2.5 s.
+ * TODO(smart industry): check these values in the next walk test.
  */
 class ZoneEstimator(
     beacons: List<Beacon>,
-    private val samplesPerBeacon: Int = 5,
+    private val samplesPerBeacon: Int = 3,
     private val minRssi: Int = -90,
-    private val minMarginDb: Int = 6,
+    private val minMarginDb: Int = 4,
     private val windowsToConfirm: Int = 2,
-    private val maxReadingAgeMillis: Long = 8_000,
+    private val maxReadingAgeMillis: Long = 3_000,
 ) {
     private val zoneByBeacon: Map<String, String> = beacons.associate { it.key to it.zoneId }
     private val readings = HashMap<String, ArrayDeque<BeaconReading>>()

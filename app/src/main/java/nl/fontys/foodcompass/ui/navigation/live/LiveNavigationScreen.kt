@@ -66,7 +66,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.AlertDialog
+import androidx.compose.runtime.mutableFloatStateOf
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import nl.fontys.foodcompass.positioning.Compass
+import nl.fontys.foodcompass.positioning.CompassCalibration
+import kotlin.math.abs
 import nl.fontys.foodcompass.data.model.MapPoint
 import nl.fontys.foodcompass.domain.navigation.Maneuver
 import nl.fontys.foodcompass.domain.navigation.ManeuverType
@@ -109,6 +115,35 @@ fun LiveNavigationScreen(state: NavigationUiState, viewModel: NavigationViewMode
     val voice = rememberVoice()
     val haptics = LocalHapticFeedback.current
 
+    // --- Compass (heading-up view) ---------------------------------------------------------------
+    val context = LocalContext.current
+    val compass = remember { Compass(context) }
+    val calibration = remember { CompassCalibration(context) }
+    var compassOffset by remember { mutableStateOf(calibration.offsetFor(state.store.id)) }
+    // On by default once this store was calibrated on this phone.
+    var compassOn by remember { mutableStateOf(compass.available && compassOffset != null) }
+    var calibrating by remember { mutableStateOf(false) }
+    var lastAzimuth by remember { mutableFloatStateOf(0f) }
+    var compassReliable by remember { mutableStateOf(true) }
+    LaunchedEffect(compassOn, calibrating, compassOffset) {
+        if (!compassOn && !calibrating) {
+            controller.compassHeading = null
+            return@LaunchedEffect
+        }
+        try {
+            compass.readings().collect { reading ->
+                lastAzimuth = reading.azimuth
+                compassReliable = reading.reliable
+                val offset = compassOffset
+                // While calibrating the view follows the route, so the blue line points straight ahead.
+                controller.compassHeading =
+                    if (compassOn && !calibrating && offset != null) CompassCalibration.mapHeading(reading.azimuth, offset) else null
+            }
+        } finally {
+            controller.compassHeading = null
+        }
+    }
+
     BackHandler(onBack = onExit)
     KeepScreenOn()
 
@@ -124,11 +159,40 @@ fun LiveNavigationScreen(state: NavigationUiState, viewModel: NavigationViewMode
     }
     val maneuvers = remember(polyline) { polyline?.maneuvers().orEmpty() }
     val targetShelf = remember(next) { next?.takeIf { !it.isCheckout }?.let { scene.shelfFor(it.point) } }
-    val arriveSide: TargetSide? = remember(polyline, targetShelf) {
-        val stop = next ?: return@remember null
-        if (stop.isCheckout || targetShelf == null) return@remember TargetSide.AHEAD
-        val finalHeading = polyline?.headingAt(polyline.length) ?: controller.heading
-        RoutePolyline.sideOf(stop.point.x, stop.point.y, finalHeading, targetShelf.centerX, targetShelf.centerY)
+    val arriveSide: TargetSide? by remember(polyline, targetShelf) {
+        derivedStateOf {
+            val stop = next ?: return@derivedStateOf null
+            if (stop.isCheckout || targetShelf == null) return@derivedStateOf TargetSide.AHEAD
+            // With the compass on: the side as seen from where the phone points now.
+            val finalHeading = if (controller.compassHeading != null && controller.arrived) controller.heading
+                else polyline?.headingAt(polyline.length) ?: controller.heading
+            RoutePolyline.sideOf(stop.point.x, stop.point.y, finalHeading, targetShelf.centerX, targetShelf.centerY)
+        }
+    }
+    // "Turn around" hint when the phone points away from the route (with hysteresis, no flicker).
+    // Read through derivedStateOf: the heading changes every frame, the bucket only now and then.
+    val hasNext = next != null
+    val turnBucket by remember(hasNext) {
+        derivedStateOf {
+            val degrees = controller.turnToRoute?.let { Math.toDegrees(it.toDouble()).toFloat() }
+            when {
+                degrees == null || !hasNext || controller.arrived -> TurnBucket.NONE
+                abs(degrees) > 135f -> TurnBucket.AROUND
+                abs(degrees) > 45f -> if (degrees < 0) TurnBucket.LEFT else TurnBucket.RIGHT
+                abs(degrees) < 30f -> TurnBucket.NONE
+                else -> TurnBucket.BETWEEN
+            }
+        }
+    }
+    var turnHint by remember { mutableStateOf<ManeuverType?>(null) }
+    LaunchedEffect(turnBucket) {
+        turnHint = when (turnBucket) {
+            TurnBucket.NONE -> null
+            TurnBucket.BETWEEN -> turnHint // hysteresis: keep what is shown
+            TurnBucket.LEFT -> ManeuverType.LEFT
+            TurnBucket.RIGHT -> ManeuverType.RIGHT
+            TurnBucket.AROUND -> ManeuverType.U_TURN
+        }
     }
     val laterStops = if (state.allHandled) emptyList() else plan?.stops.orEmpty().drop(1)
 
@@ -176,6 +240,26 @@ fun LiveNavigationScreen(state: NavigationUiState, viewModel: NavigationViewMode
         }
     }
     LaunchedEffect(muted) { if (muted) voice.stop() }
+    LaunchedEffect(turnHint, muted) {
+        val hint = turnHint ?: return@LaunchedEffect
+        if (muted) return@LaunchedEffect
+        delay(1_200) // only when the customer really faces the wrong way
+        voice.say(if (hint == ManeuverType.U_TURN) "Turn around to face your route" else "Turn ${if (hint == ManeuverType.LEFT) "left" else "right"} to face your route")
+    }
+
+    if (calibrating) {
+        CompassCalibrationDialog(
+            reliable = compassReliable,
+            hasSaved = compassOffset != null,
+            onAligned = {
+                compassOffset = calibration.calibrate(state.store.id, lastAzimuth, controller.routeHeading)
+                calibrating = false
+                compassOn = true
+            },
+            onUseSaved = { calibrating = false; compassOn = true },
+            onCancel = { calibrating = false },
+        )
+    }
 
     Box(Modifier.fillMaxSize()) {
         // --- 3D scene --------------------------------------------------------------------------
@@ -266,8 +350,12 @@ fun LiveNavigationScreen(state: NavigationUiState, viewModel: NavigationViewMode
                     }
                 }
             }
+            turnHint?.let { hint ->
+                Spacer(Modifier.size(8.dp))
+                TurnToRouteBanner(hint)
+            }
             Spacer(Modifier.size(8.dp))
-            PositionChip(state, controller)
+            PositionChip(state, controller, compassOn = controller.compassHeading != null, compassReliable = compassReliable)
         }
 
         // --- Right: view controls -------------------------------------------------------------------
@@ -283,6 +371,17 @@ fun LiveNavigationScreen(state: NavigationUiState, viewModel: NavigationViewMode
                 label = controller.mode.label,
                 description = "Switch view, now ${controller.mode.label}",
             ) { controller.changeMode() }
+            if (compass.available) {
+                RoundControl(
+                    icon = NavIcons.Explore,
+                    label = if (compassOn) "On" else "Off",
+                    description = if (compassOn) "Compass on: the view turns with your phone. Tap to turn off"
+                        else "Turn on the compass: the view turns with your phone",
+                    highlighted = compassOn,
+                ) {
+                    if (compassOn) compassOn = false else calibrating = true
+                }
+            }
             RoundControl(
                 icon = if (muted) NavIcons.VolumeOff else NavIcons.VolumeUp,
                 description = if (muted) "Unmute voice guidance" else "Mute voice guidance",
@@ -466,7 +565,12 @@ private fun StepList(
 }
 
 @Composable
-private fun PositionChip(state: NavigationUiState, controller: LiveNavController) {
+private fun PositionChip(
+    state: NavigationUiState,
+    controller: LiveNavController,
+    compassOn: Boolean,
+    compassReliable: Boolean,
+) {
     val estimate = state.positioning
     val zone = state.positioningZone?.name
     val (dot, label) = when {
@@ -475,6 +579,12 @@ private fun PositionChip(state: NavigationUiState, controller: LiveNavController
         estimate.status == PositioningStatus.MANUAL -> RouteBlue to "${zone ?: "Zone"} · picked by you"
         estimate.status == PositioningStatus.UNCERTAIN -> Color(0xFFF9AB00) to "Position uncertain · press ▶ to demo walk"
         else -> Color(0xFF9AA0A6) to "No beacon signal · press ▶ to demo walk"
+    }.let { (dot, text) ->
+        dot to when {
+            !compassOn -> text
+            compassReliable -> "$text · compass"
+            else -> "$text · compass: move phone in a figure 8"
+        }
     }
     Surface(color = Color.White.copy(alpha = 0.94f), shape = RoundedCornerShape(50), shadowElevation = 3.dp) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -486,10 +596,16 @@ private fun PositionChip(state: NavigationUiState, controller: LiveNavController
 }
 
 @Composable
-private fun RoundControl(icon: ImageVector, description: String, label: String? = null, onClick: () -> Unit) {
+private fun RoundControl(
+    icon: ImageVector,
+    description: String,
+    label: String? = null,
+    highlighted: Boolean = false,
+    onClick: () -> Unit,
+) {
     Surface(onClick = onClick, shape = CircleShape, color = Color.White, shadowElevation = 6.dp, modifier = Modifier.size(52.dp)) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Icon(icon, contentDescription = description, tint = Color(0xFF3C4043), modifier = Modifier.size(if (label == null) 24.dp else 20.dp))
+            Icon(icon, contentDescription = description, tint = if (highlighted) RouteBlue else Color(0xFF3C4043), modifier = Modifier.size(if (label == null) 24.dp else 20.dp))
             if (label != null) Text(label, style = MaterialTheme.typography.labelSmall, color = Color(0xFF3C4043), fontWeight = FontWeight.Bold)
         }
     }
@@ -767,4 +883,72 @@ private fun rememberVoice(): Voice {
     val voice = remember { Voice(context) }
     DisposableEffect(voice) { onDispose { voice.shutdown() } }
     return voice
+}
+
+private enum class TurnBucket { NONE, BETWEEN, LEFT, RIGHT, AROUND }
+
+/** Shown when the phone points away from the route: which way to turn to face it. */
+@Composable
+private fun TurnToRouteBanner(hint: ManeuverType) {
+    Surface(color = Color(0xFFF9AB00), shape = RoundedCornerShape(14.dp), shadowElevation = 6.dp, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            ManeuverGlyph(hint, null, size = 30.dp, color = Color(0xFF3C2A00))
+            Spacer(Modifier.width(10.dp))
+            Text(
+                when (hint) {
+                    ManeuverType.U_TURN -> "Turn around to face your route"
+                    ManeuverType.LEFT -> "Turn left to face your route"
+                    else -> "Turn right to face your route"
+                },
+                color = Color(0xFF3C2A00),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+    }
+}
+
+/**
+ * One-time alignment of the compass with the store map: while this dialog is open the 3D view
+ * follows the route, so the blue line points straight ahead on screen.
+ */
+@Composable
+private fun CompassCalibrationDialog(
+    reliable: Boolean,
+    hasSaved: Boolean,
+    onAligned: () -> Unit,
+    onUseSaved: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onCancel,
+        title = { Text("Align the compass") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "Hold the phone the way you walk with it and turn your body until you face the way " +
+                        "the blue route goes – straight ahead on the screen. Then tap Aligned.",
+                )
+                Text(
+                    "This is saved for this store, so you only do it once.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (!reliable) {
+                    Text(
+                        "The compass is not accurate yet: move the phone in a figure 8 a few times.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onAligned) { Text("Aligned") } },
+        dismissButton = {
+            Row {
+                if (hasSaved) TextButton(onClick = onUseSaved) { Text("Use saved") }
+                TextButton(onClick = onCancel) { Text("Cancel") }
+            }
+        },
+    )
 }

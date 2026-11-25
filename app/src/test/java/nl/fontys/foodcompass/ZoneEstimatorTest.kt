@@ -37,8 +37,8 @@ class ZoneEstimatorTest {
         val estimator = ZoneEstimator(beacons)
         estimator.window(-60, -80); estimator.window(-60, -80)
         // one -40 spike from beacon 2 must not move the customer
-        listOf(-81, -40, -79, -80, -82).forEach { now += 400; estimator.add(BeaconReading(uuid, 1, 2, it, now)) }
-        listOf(-61, -60, -59, -62, -60).forEach { estimator.add(BeaconReading(uuid, 1, 1, it, now)) }
+        listOf(-81, -40, -79).forEach { now += 400; estimator.add(BeaconReading(uuid, 1, 2, it, now)) }
+        listOf(-61, -60, -59).forEach { estimator.add(BeaconReading(uuid, 1, 1, it, now)) }
         assertEquals("Z1", estimator.evaluate(now).zoneId)
     }
 
@@ -46,7 +46,7 @@ class ZoneEstimatorTest {
     fun `near a border the zone is uncertain and the last confirmed zone is kept`() {
         val estimator = ZoneEstimator(beacons)
         estimator.window(-60, -80); estimator.window(-60, -80)
-        val border = estimator.window(-70, -75) // 5 dB lead is below the 6 dB margin
+        val border = estimator.window(-70, -73) // 3 dB lead is below the 4 dB margin
         assertEquals(PositioningStatus.UNCERTAIN, border.status)
         assertEquals("Z1", border.zoneId)
     }
@@ -61,6 +61,19 @@ class ZoneEstimatorTest {
         val switched = estimator.window(-80, -60)
         assertEquals(PositioningStatus.CONFIRMED, switched.status)
         assertEquals("Z2", switched.zoneId)
+    }
+
+    @Test
+    fun `readings older than three seconds no longer count`() {
+        val estimator = ZoneEstimator(beacons)
+        estimator.window(-60, -80); estimator.window(-60, -80)
+        // Walked away from beacon 1: only beacon 2 is heard now
+        now += 3_500
+        repeat(3) { now += 300; estimator.add(BeaconReading(uuid, 1, 2, -62, now)) }
+        estimator.evaluate(now)
+        now += 1_000
+        estimator.add(BeaconReading(uuid, 1, 2, -61, now))
+        assertEquals("Z2", estimator.evaluate(now).zoneId)
     }
 
     @Test

@@ -24,7 +24,8 @@ class PositioningEngine(
     private val simulatedScanner: SimulatedBeaconScanner,
     private val reporter: ZoneReporter,
     private val scope: CoroutineScope,
-    private val windowMillis: Long = 2_000,
+    /** One decision per second; two winning windows in a row confirm a new zone. */
+    private val windowMillis: Long = 1_000,
 ) {
     private val estimator = ZoneEstimator(store.beacons)
     private val _state = MutableStateFlow(ZoneEstimate(PositioningStatus.NO_SIGNAL, zoneId = null))

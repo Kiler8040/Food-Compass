@@ -47,6 +47,17 @@ class LiveNavController(private val scene: StoreScene) {
         private set
     var leg by mutableStateOf<RoutePolyline?>(null)
         private set
+    /** Direction of the route just ahead of the customer (map radians). */
+    var routeHeading by mutableFloatStateOf((-PI / 2).toFloat())
+        private set
+    /**
+     * Where the phone points on the map (radians, from the calibrated compass), or null when the
+     * compass is off. While set, the 3D view and the arrow follow the phone instead of the route.
+     */
+    var compassHeading by mutableStateOf<Float?>(null)
+
+    /** How far the customer must turn to face the route: negative = left, positive = right. */
+    val turnToRoute: Float? get() = compassHeading?.let { angleDelta(heading, routeHeading) }
 
     private var yawOffset by mutableFloatStateOf(0f)
     private var pitchOffset by mutableFloatStateOf(0f)
@@ -72,7 +83,7 @@ class LiveNavController(private val scene: StoreScene) {
         if (first) {
             userX = x
             userY = y
-            polyline.headingAt(0f)?.let { heading = it }
+            polyline.headingAt(0f)?.let { heading = it; routeHeading = it }
         }
         if (resumeWalking && polyline.length > ARRIVE_METRES) {
             walking = true
@@ -141,8 +152,12 @@ class LiveNavController(private val scene: StoreScene) {
             userX += (tx - userX) * follow
             userY += (ty - userY) * follow
             val look = current.headingAt((progress + 0.45f).coerceAtMost(current.length))
-            if (look != null) heading += angleDelta(heading, look) * (1f - exp(-dt * 4.5f))
+            if (look != null) routeHeading = look
         }
+        // Heading-up: follow the phone when the compass is on, otherwise the route direction.
+        val compass = compassHeading
+        if (compass != null) heading += angleDelta(heading, compass) * (1f - exp(-dt * 7f))
+        else if (current != null) heading += angleDelta(heading, routeHeading) * (1f - exp(-dt * 4.5f))
         if (recentering) {
             val decay = exp(-dt * 6f)
             yawOffset *= decay
