@@ -1,0 +1,32 @@
+[
+    {
+        "quantity": "300",
+        "unit": "g",
+        "ingredient": "of meat"
+    },
+    {
+        "quantity": "2",
+        "unit": null,
+        "ingredient": "apples"
+    },
+    {
+        "quantity": "100",
+        "unit": "ml",
+        "ingredient": "milk"
+    },
+    {
+        "quantity": "1 1/2",
+        "unit": "cups",
+        "ingredient": "of flour"
+    },
+    {
+        "quantity": null,
+        "unit": null,
+        "ingredient": "olive oil"
+    },
+    {
+        "quantity": "to taste",
+        "unit": null,
+        "ingredient": "salt"
+    }
+]

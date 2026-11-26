@@ -1,0 +1,19 @@
+from run_NER import RecipeToIngrediants
+import json
+
+
+recipe = """
+300 g of minced meat
+2 apples
+100 ml milk
+1 1/2 cups of flour
+olive oil
+salt to taste
+"""
+
+extraction_ai = RecipeToIngrediants(
+    recipe,
+    save_output=True
+)
+
+print("Done test")
