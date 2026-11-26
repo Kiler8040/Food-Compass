@@ -14,10 +14,13 @@ vocab_size = len(vocabs)
 training_size = 0.9
 # Maximum number of characters per word
 block_size = 32
+# Patter to break down text into words
+pattern = r"\d+(?:[./–-]\d+)*[½¼¾]?|[½¼¾]|[^\W\d_]+|[^\s]"
 # How many independent sequences will we process in parallel
 batch_size = 4
 n_embd = 32
 learning_rate = 1e-3
+drop_out = 0.1
 # The amount of training episodes
 traing_range = 5_000
 
@@ -33,7 +36,6 @@ TAGS = {
 def encode(text): return [vocabs.index(char) if char in vocabs else 1 for char in text]
 def decode(numbers): return ''.join([vocabs[num] if 0 <= num < len(vocabs) else '�' for num in numbers])
 def tokenize(text):
-    pattern = r"\d+(?:[./–-]\d+)*[½¼¾]?|[½¼¾]|[^\W\d_]+|[^\s]"
     return re.findall(pattern, text.lower())
 
 # Rework the data so it can be used for training / validation
@@ -86,6 +88,23 @@ def test_print(text):
     for token, prediction in zip(tokens, predictions):
         print(f"{token}: {ID_TO_TAG[prediction]}")
     m.train()
+
+def save_version():
+    torch.save({
+        # All trained model parameters
+        "model_state_dict": m.state_dict(),
+
+        # Model configurations
+        "vocabs": vocabs,
+        "vocab_size": vocab_size,
+        "n_embd": n_embd,
+        "block_size": block_size,
+        "dropout": drop_out,
+
+        "tags": TAGS,       # Available classifications
+        "tokenizer_pattern": pattern    # Tokenization pattern
+
+    }, "NER.pt")
     
 
 # test_input loading
@@ -134,7 +153,7 @@ def get_batch(split):
             y[i, j] = labels[j]
     return x, y
 
-m = CWC(vocab_size, n_embd, block_size)
+m = CWC(vocab_size, n_embd, block_size, dropout=drop_out)
 optimizer = torch.optim.AdamW(m.parameters(), lr=learning_rate)
 
 
@@ -172,6 +191,7 @@ for step in range(traing_range):
     if step % 500 == 0:
         print(f"Step {step}, loss: {losses['train']}, ")
 print(f"Validation final loss: {losses['val']}")
+save_version()
 
 print("----------------------")
 test_print("250 g flour")
