@@ -9,6 +9,7 @@ import nl.fontys.foodcompass.data.source.RemoteStoreDataSource
 import nl.fontys.foodcompass.data.source.AiApiClient
 import nl.fontys.foodcompass.positioning.LogZoneReporter
 import nl.fontys.foodcompass.positioning.ZoneReporter
+import nl.fontys.foodcompass.data.auth.FirebaseAuthRepository
 
 /**
  * Manual dependency injection: one place that creates the shared objects.
@@ -31,4 +32,6 @@ class AppContainer(context: Context) {
     val zoneReporter: ZoneReporter = LogZoneReporter()
     /** Learned walking/picking speed for accurate time estimates. */
     val paceRepository = PaceRepository(appContext)
+
+    val firebaseAuthRepository = FirebaseAuthRepository()
 }
