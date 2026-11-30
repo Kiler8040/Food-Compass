@@ -20,8 +20,11 @@ class AppContainer(context: Context) {
     // Enable only after the main backend serves the agreed StoreFileDto contract.
     val useServerStore = true
     private val storeId = 1
+    val firebaseAuthRepository = FirebaseAuthRepository()
     val storeRepository = StoreRepository(
-        if (useServerStore) RemoteStoreDataSource(storeId)
+        if (useServerStore) RemoteStoreDataSource(
+            storeId = storeId,
+            authRepository = firebaseAuthRepository)
         else AssetStoreDataSource(appContext)
     )
     val aiApiClient = AiApiClient()
@@ -33,5 +36,4 @@ class AppContainer(context: Context) {
     /** Learned walking/picking speed for accurate time estimates. */
     val paceRepository = PaceRepository(appContext)
 
-    val firebaseAuthRepository = FirebaseAuthRepository()
 }
