@@ -36,6 +36,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import nl.fontys.foodcompass.data.source.instagramRecipeUrl
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -49,8 +51,15 @@ import nl.fontys.foodcompass.ui.components.SectionTitle
 import nl.fontys.foodcompass.ui.components.euro
 
 @Composable
-fun RecipeScreen(viewModel: RecipeViewModel, onBack: () -> Unit) {
+fun RecipeScreen(viewModel: RecipeViewModel, onBack: () -> Unit, sharedUrl: String? = null, onSharedConsumed: () -> Unit = {}) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+
+    LaunchedEffect(sharedUrl, state.isExtracting) {
+        if (sharedUrl != null && !state.isExtracting) {
+            viewModel.setText(sharedUrl)
+            onSharedConsumed()
+        }
+    }
 
     LaunchedEffect(state.addedCount) {
         if (state.addedCount != null) onBack()
@@ -70,7 +79,7 @@ fun RecipeScreen(viewModel: RecipeViewModel, onBack: () -> Unit) {
                 Surface(tonalElevation = 3.dp, shadowElevation = 6.dp) {
                     Button(
                         onClick = viewModel::addSelectedToList,
-                        enabled = state.selectedCount > 0,
+                        enabled = state.selectedCount > 0 && !state.hasPendingChoices,
                         modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp),
                     ) { Text("Add ${state.selectedCount} products to my list") }
                 }
@@ -84,8 +93,7 @@ fun RecipeScreen(viewModel: RecipeViewModel, onBack: () -> Unit) {
         ) {
             item {
                 Text(
-                    "Paste a recipe or a list of ingredients. Food Compass finds the ingredients and matches " +
-                        "them to products in this store – you confirm before anything is added.",
+                    "Paste a recipe, ingredient list, or Instagram reel/post link. You can also share an Instagram link directly to Food Compass. Confirm uncertain matches before adding products.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -111,7 +119,7 @@ fun RecipeScreen(viewModel: RecipeViewModel, onBack: () -> Unit) {
                     value = state.text,
                     onValueChange = viewModel::setText,
                     enabled = !state.isExtracting,
-                    label = { Text("Recipe or ingredients") },
+                    label = { Text("Recipe or Instagram link") },
                     placeholder = { Text("200 g spaghetti\n2 eggs\n100 g parmesan …") },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 160.dp),
                 )
@@ -126,7 +134,7 @@ fun RecipeScreen(viewModel: RecipeViewModel, onBack: () -> Unit) {
                         CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                         Spacer(Modifier.width(8.dp))
                     }
-                    Text("Find ingredients")
+                    Text(if (instagramRecipeUrl(state.text) != null) "Import Instagram recipe" else "Find ingredients")
                 }
             }
 
@@ -149,6 +157,7 @@ fun RecipeScreen(viewModel: RecipeViewModel, onBack: () -> Unit) {
                         row = row,
                         onToggle = { viewModel.toggle(index) },
                         onChoose = { viewModel.choose(index, it) },
+                        onSkip = { viewModel.skipChoice(index) },
                     )
                 }
             }
@@ -161,6 +170,7 @@ private fun IngredientCard(
     row: IngredientRow,
     onToggle: () -> Unit,
     onChoose: (nl.fontys.foodcompass.data.model.Product) -> Unit,
+    onSkip: () -> Unit,
 ) {
     val container = when (row.kind) {
         IngredientRow.Kind.MATCHED -> MaterialTheme.colorScheme.surfaceContainerLow
@@ -179,7 +189,7 @@ private fun IngredientCard(
                     val subtitle = when (row.kind) {
                         IngredientRow.Kind.MATCHED, IngredientRow.Kind.NEEDS_CHOICE -> row.selected?.let {
                             listOfNotNull("→ ${it.name}", it.unit.takeIf { unit -> unit.isNotBlank() }, euro(it.price)).joinToString(" · ")
-                        } ?: "Which product do you mean?"
+                        } ?: if (row.skipped) "Skipped" else "Which product do you mean?"
                         IngredientRow.Kind.NOT_FOUND -> "Not sold in this store"
                     }
                     Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -196,10 +206,11 @@ private fun IngredientCard(
                         FilterChip(
                             selected = row.selected?.id == product.id,
                             onClick = { onChoose(product) },
-                            label = { Text(product.name) },
+                            label = { Text(product.name + (row.candidateScores[product.id]?.let { " · %.2f".format(java.util.Locale.ROOT, it) } ?: "")) },
                         )
                     }
                 }
+                TextButton(onClick = onSkip) { Text(if (row.skipped) "Skipped" else "Skip ingredient") }
             }
         }
     }

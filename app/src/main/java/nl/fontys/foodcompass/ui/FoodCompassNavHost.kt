@@ -84,9 +84,12 @@ inline fun <reified VM : ViewModel> appViewModel(crossinline create: (AppContain
 }
 
 @Composable
-fun FoodCompassNavHost() {
+fun FoodCompassNavHost(sharedUrl: String? = null, onSharedConsumed: () -> Unit = {}) {
     StoreGate { store ->
         val nav = rememberNavController()
+        LaunchedEffect(sharedUrl) {
+            if (sharedUrl != null) nav.navigate(Routes.RECIPE) { launchSingleTop = true }
+        }
         NavHost(navController = nav, startDestination = Routes.LIST) {
             composable(Routes.LIST) {
                 val vm = appViewModel { ShoppingListViewModel(it, store) }
@@ -104,7 +107,7 @@ fun FoodCompassNavHost() {
             }
             composable(Routes.RECIPE) {
                 val vm = appViewModel { RecipeViewModel(it, store) }
-                RecipeScreen(viewModel = vm, onBack = { nav.popBackStack() })
+                RecipeScreen(viewModel = vm, onBack = { nav.popBackStack() }, sharedUrl = sharedUrl, onSharedConsumed = onSharedConsumed)
             }
             composable(Routes.STORE) {
                 val vm = appViewModel { StoreSelectionViewModel(it, store) }
