@@ -16,7 +16,6 @@ data class RecipeRequest(
     @SerialName("store_id") val storeId: Int,
     val recipe: String,
     @SerialName("input_type") val inputType: String,
-    @SerialName("response_version") val responseVersion: Int,
 )
 
 @Serializable
@@ -64,7 +63,7 @@ class AiApiClient(
                     "AiApiClient",
                     "Authorization header added: ${token.isNotBlank()}"
                 )
-                val body = StoreJson.encodeToString(RecipeRequest.serializer(), RecipeRequest(storeId, input, if (instagram == null) "text" else "instagram", 2))
+                val body = StoreJson.encodeToString(RecipeRequest.serializer(), RecipeRequest(storeId, input, if (instagram == null) "text" else "instagram"))
                 connection.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
                 val status = connection.responseCode
                 if (status !in 200..299) throw IOException("AI server returned HTTP $status")
