@@ -8,6 +8,8 @@ import kotlinx.serialization.builtins.ListSerializer
 import java.io.IOException
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
+import nl.fontys.foodcompass.data.auth.FirebaseAuthRepository
+import android.util.Log
 
 @Serializable
 data class RecipeRequest(@SerialName("store_id") val storeId: Int, val recipe: String)
@@ -23,10 +25,13 @@ data class AiProduct(
 )
 
 class AiApiClient(
+    private val authRepository: FirebaseAuthRepository,
     private val baseUrl: String = "https://storeserver.taild62fca.ts.net:8443",
 ) {
-    suspend fun processRecipe(recipe: String, storeId: Int): List<AiProduct> =
-        withContext(Dispatchers.IO) {
+    suspend fun processRecipe(recipe: String, storeId: Int): List<AiProduct> {
+        val token = authRepository.getIdToken()
+        return withContext(Dispatchers.IO)
+        {
             val connection = URL("${baseUrl.trimEnd('/')}/process-recipe")
                 .openConnection() as HttpsURLConnection
             try {
@@ -37,6 +42,11 @@ class AiApiClient(
                 connection.doOutput = true
                 connection.setRequestProperty("Content-Type", "application/json")
                 connection.setRequestProperty("Accept", "application/json")
+                connection.setRequestProperty("Authorization", "Bearer $token")
+                Log.d(
+                    "AiApiClient",
+                    "Authorization header added: ${token.isNotBlank()}"
+                )
                 val body = StoreJson.encodeToString(RecipeRequest.serializer(), RecipeRequest(storeId, recipe))
                 connection.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
                 val status = connection.responseCode
@@ -47,4 +57,5 @@ class AiApiClient(
                 connection.disconnect()
             }
         }
+    }
 }

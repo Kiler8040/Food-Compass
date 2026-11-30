@@ -27,7 +27,9 @@ class AppContainer(context: Context) {
             authRepository = firebaseAuthRepository)
         else AssetStoreDataSource(appContext)
     )
-    val aiApiClient = AiApiClient()
+    val aiApiClient = AiApiClient(
+        authRepository = firebaseAuthRepository
+    )
     val shoppingListRepository = ShoppingListRepository(
         appContext,
         storageName = if (useServerStore) "shopping_list_server_$storeId" else "shopping_list"
