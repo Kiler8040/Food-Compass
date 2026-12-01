@@ -68,10 +68,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.mutableFloatStateOf
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import nl.fontys.foodcompass.positioning.Compass
 import nl.fontys.foodcompass.positioning.CompassCalibration
+import nl.fontys.foodcompass.positioning.StepDetector
 import kotlin.math.abs
 import nl.fontys.foodcompass.data.model.MapPoint
 import nl.fontys.foodcompass.domain.navigation.Maneuver
@@ -142,6 +145,28 @@ fun LiveNavigationScreen(state: NavigationUiState, viewModel: NavigationViewMode
         } finally {
             controller.compassHeading = null
         }
+    }
+
+    // --- Step tracking: the customer's own steps move the dot, beacon passes correct it -----------
+    val stepDetector = remember { StepDetector(context) }
+    var stepsOn by remember { mutableStateOf(stepDetector.available) }
+    LaunchedEffect(stepsOn) {
+        viewModel.setStepTracking(stepsOn)
+        if (!stepsOn) return@LaunchedEffect
+        coroutineScope {
+            launch { stepDetector.steps().collect { controller.onStep() } }
+            launch { viewModel.nearBeaconPoints.collect { controller.onBeaconPass(it.x, it.y) } }
+        }
+    }
+    DisposableEffect(viewModel) { onDispose { viewModel.setStepTracking(false) } }
+    // A zone change on the same leg moves the dot to that zone (coarse correction between passes).
+    val confirmedZone = state.positioning.zoneId
+        ?.takeIf { state.positioning.status == PositioningStatus.CONFIRMED && !state.simulate }
+    LaunchedEffect(confirmedZone, stepsOn) {
+        val zone = confirmedZone ?: return@LaunchedEffect
+        if (!stepsOn) return@LaunchedEffect
+        val beacon = state.store.beaconPointFor(zone)?.let(state.store.pointsById::get) ?: return@LaunchedEffect
+        controller.onZoneConfirmed(zone, beacon.x, beacon.y)
     }
 
     BackHandler(onBack = onExit)
@@ -301,7 +326,7 @@ fun LiveNavigationScreen(state: NavigationUiState, viewModel: NavigationViewMode
                     userY = controller.userY,
                     userHeading = controller.heading,
                     showPuck = controller.mode != ViewMode.POV,
-                    puckConfident = state.positionConfident || controller.walking || controller.progress > 0f,
+                    puckConfident = state.positionConfident || controller.walking || controller.tracking || controller.progress > 0f,
                     seconds = controller.seconds,
                 ),
                 text,
@@ -355,7 +380,7 @@ fun LiveNavigationScreen(state: NavigationUiState, viewModel: NavigationViewMode
                 TurnToRouteBanner(hint)
             }
             Spacer(Modifier.size(8.dp))
-            PositionChip(state, controller, compassOn = controller.compassHeading != null, compassReliable = compassReliable)
+            PositionChip(state, controller, compassOn = controller.compassHeading != null, compassReliable = compassReliable, stepsOn = stepsOn)
         }
 
         // --- Right: view controls -------------------------------------------------------------------
@@ -381,6 +406,15 @@ fun LiveNavigationScreen(state: NavigationUiState, viewModel: NavigationViewMode
                 ) {
                     if (compassOn) compassOn = false else calibrating = true
                 }
+            }
+            if (stepDetector.available) {
+                RoundControl(
+                    icon = NavIcons.DirectionsWalk,
+                    label = if (stepsOn) "On" else "Off",
+                    description = if (stepsOn) "Step tracking on: your steps move the dot. Tap to turn off"
+                        else "Turn on step tracking: your steps move the dot",
+                    highlighted = stepsOn,
+                ) { stepsOn = !stepsOn }
             }
             RoundControl(
                 icon = if (muted) NavIcons.VolumeOff else NavIcons.VolumeUp,
@@ -570,20 +604,24 @@ private fun PositionChip(
     controller: LiveNavController,
     compassOn: Boolean,
     compassReliable: Boolean,
+    stepsOn: Boolean,
 ) {
     val estimate = state.positioning
     val zone = state.positioningZone?.name
+    // Without a signal the dot still moves with the steps, so only suggest the demo walk without them.
+    val fallback = if (stepsOn) "walk to move the dot" else "press ▶ to demo walk"
     val (dot, label) = when {
-        controller.walking -> RouteBlue to "Demo walk · following the route"
+        controller.walking -> RouteBlue to "Demo walk · simulated, not your position"
         estimate.status == PositioningStatus.CONFIRMED -> RouteBlue to "${zone ?: "In store"} · " + if (state.simulate) "simulated beacons" else "live beacons"
         estimate.status == PositioningStatus.MANUAL -> RouteBlue to "${zone ?: "Zone"} · picked by you"
-        estimate.status == PositioningStatus.UNCERTAIN -> Color(0xFFF9AB00) to "Position uncertain · press ▶ to demo walk"
-        else -> Color(0xFF9AA0A6) to "No beacon signal · press ▶ to demo walk"
+        estimate.status == PositioningStatus.UNCERTAIN -> Color(0xFFF9AB00) to "Position uncertain · $fallback"
+        else -> Color(0xFF9AA0A6) to "No beacon signal · $fallback"
     }.let { (dot, text) ->
+        val withSteps = if (stepsOn && !controller.walking) "$text · ${controller.steps} steps" else text
         dot to when {
-            !compassOn -> text
-            compassReliable -> "$text · compass"
-            else -> "$text · compass: move phone in a figure 8"
+            !compassOn -> withSteps
+            compassReliable -> "$withSteps · compass"
+            else -> "$withSteps · compass: move phone in a figure 8"
         }
     }
     Surface(color = Color.White.copy(alpha = 0.94f), shape = RoundedCornerShape(50), shadowElevation = 3.dp) {

@@ -7,8 +7,10 @@ import nl.fontys.foodcompass.data.model.Connection
 import nl.fontys.foodcompass.data.model.MapPoint
 import nl.fontys.foodcompass.data.model.PointType
 import nl.fontys.foodcompass.data.model.Product
+import nl.fontys.foodcompass.data.model.ProductBatch
 import nl.fontys.foodcompass.data.model.Store
 import nl.fontys.foodcompass.data.model.Zone
+import java.time.LocalDate
 
 /** Wire format of GET /api/stores/{id}/data, separate from the bundled demo format. */
 @Serializable
@@ -19,6 +21,8 @@ data class RemoteStoreDto(
     val products: List<RemoteProductDto>,
     @SerialName("navigation_points") val points: List<RemotePointDto>,
     @SerialName("navigation_connections") val connections: List<RemoteConnectionDto> = emptyList(),
+    /** Optional: near-expiry stock. Without it the app shows its own sample offers (SampleDeals). */
+    val batches: List<RemoteBatchDto> = emptyList(),
     @SerialName("_missing") val missing: List<String> = emptyList(),
 )
 
@@ -79,6 +83,19 @@ data class RemoteProductDto(
     val price: Double,
     val unit: String? = null,
     @SerialName("pickup_point_id") val pickupPointId: Int,
+)
+
+/**
+ * Proposed contract for the server team (one row per delivery of a product), e.g.
+ * {"batch_id": 7, "product_id": 1, "expiry_date": "2026-11-30", "quantity": 6, "discount_percent": 35}
+ */
+@Serializable
+data class RemoteBatchDto(
+    @SerialName("batch_id") val id: Int,
+    @SerialName("product_id") val productId: Int,
+    @SerialName("expiry_date") val expiryDate: String,
+    val quantity: Int,
+    @SerialName("discount_percent") val discountPercent: Int = 0,
 )
 
 fun RemoteStoreDto.toDomain(): Store {
@@ -146,7 +163,10 @@ fun RemoteStoreDto.toDomain(): Store {
             Product(p.id, p.name, p.category ?: "Uncategorized", p.price,
                 p.unit.orEmpty(), p.pickupPointId, emptyList(), emptyList())
         },
-        // There is no batch/discount data in the captured response.
-        batches = emptyList(), beacons = mappedBeacons,
+        batches = batches.map { b ->
+            require(products.any { it.id == b.productId }) { "Batch ${b.id} has unknown product ${b.productId}" }
+            ProductBatch("S${b.id}", b.productId, LocalDate.parse(b.expiryDate), b.quantity, b.discountPercent.coerceIn(0, 100))
+        },
+        beacons = mappedBeacons,
     )
 }

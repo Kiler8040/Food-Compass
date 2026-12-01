@@ -4,12 +4,16 @@ import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import nl.fontys.foodcompass.data.model.Beacon
 import nl.fontys.foodcompass.data.model.Store
 
 /**
@@ -30,6 +34,11 @@ class PositioningEngine(
     private val estimator = ZoneEstimator(store.beacons)
     private val _state = MutableStateFlow(ZoneEstimate(PositioningStatus.NO_SIGNAL, zoneId = null))
     val state: StateFlow<ZoneEstimate> = _state.asStateFlow()
+
+    private val proximity = BeaconProximity(store.beacons)
+    private val _nearBeacon = MutableSharedFlow<Beacon>(extraBufferCapacity = 8)
+    /** The customer just walked past this beacon (about 1 m), used to correct the step tracking. */
+    val nearBeacon: SharedFlow<Beacon> = _nearBeacon.asSharedFlow()
 
     private var scanJob: Job? = null
     private var windowJob: Job? = null
@@ -65,7 +74,10 @@ class PositioningEngine(
         scanJob = scope.launch {
             scanner.readings()
                 .catch { e -> Log.w(TAG, "Scanning stopped", e) }
-                .collect { estimator.add(it) }
+                .collect { reading ->
+                    estimator.add(reading)
+                    proximity.add(reading)?.let { _nearBeacon.tryEmit(it) }
+                }
         }
         windowJob = scope.launch {
             while (isActive) {
@@ -76,6 +88,7 @@ class PositioningEngine(
     }
 
     fun stop() {
+        proximity.reset()
         scanJob?.cancel(); scanJob = null
         windowJob?.cancel(); windowJob = null
     }

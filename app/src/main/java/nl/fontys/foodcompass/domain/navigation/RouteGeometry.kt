@@ -85,6 +85,31 @@ class RoutePolyline(val points: List<MapPoint>) {
         return result
     }
 
+    /**
+     * Closest place on the path to ([x], [y]): distance along the path from the start, and how far
+     * the given point is from the path (metres).
+     */
+    fun project(x: Float, y: Float): Pair<Float, Float> {
+        if (points.isEmpty()) return 0f to Float.POSITIVE_INFINITY
+        if (points.size == 1) return 0f to hypot(x - points[0].x, y - points[0].y)
+        var bestAlong = 0f
+        var bestDistance = Float.POSITIVE_INFINITY
+        for (i in 0 until points.size - 1) {
+            val a = points[i]
+            val b = points[i + 1]
+            val dx = b.x - a.x
+            val dy = b.y - a.y
+            val len2 = dx * dx + dy * dy
+            val t = if (len2 <= 0f) 0f else (((x - a.x) * dx + (y - a.y) * dy) / len2).coerceIn(0f, 1f)
+            val distance = hypot(x - (a.x + dx * t), y - (a.y + dy * t))
+            if (distance < bestDistance - 0.001f) {
+                bestDistance = distance
+                bestAlong = cumulative[i] + (cumulative[i + 1] - cumulative[i]) * t
+            }
+        }
+        return bestAlong to bestDistance
+    }
+
     /** Index of the point at which the walker is (or the last passed one). */
     fun passedPointIndex(distance: Float): Int = if (points.size < 2) 0 else segmentIndex(distance)
 
