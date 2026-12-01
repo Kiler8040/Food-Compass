@@ -145,3 +145,41 @@ fun EmptyState(title: String, message: String, modifier: Modifier = Modifier, ac
         actions()
     }
 }
+
+/**
+ * Picture for a product without photos: a food emoji by product name, else by category.
+ * Only emoji up to Unicode 11 (Android 9+), so no empty boxes on older phones.
+ */
+fun productEmoji(name: String, category: String): String {
+    val n = name.lowercase()
+    val byName = listOf(
+        "ice cream" to "🍨", "pizza" to "🍕", "salmon" to "🐟", "berries" to "🍓", "peas" to "🥦",
+        "orange juice" to "🍊", "water" to "💧", "cola" to "🥤", "tomato sauce" to "🥫", "olive oil" to "🍶",
+        "milk" to "🥛", "yogurt" to "🥛", "bread" to "🍞", "rolls" to "🥐", "cheese" to "🧀", "eggs" to "🥚",
+        "bacon" to "🥓", "chicken" to "🍗", "beef" to "🥩", "apple" to "🍎", "banana" to "🍌",
+        "tomato" to "🍅", "cucumber" to "🥒", "potato" to "🥔", "carrot" to "🥕", "lettuce" to "🥬",
+        "pasta" to "🍝", "rice" to "🍚", "cereal" to "🥣", "oats" to "🥣", "coffee" to "☕", "tea" to "🍵",
+        "chocolate" to "🍫", "cookie" to "🍪", "salt" to "🧂", "pepper" to "🌶️",
+    )
+    return byName.firstOrNull { n.contains(it.first) }?.second ?: categoryEmoji(category)
+}
+
+fun categoryEmoji(category: String): String = when (category) {
+    "Dairy" -> "🥛"
+    "Eggs" -> "🥚"
+    "Cheese" -> "🧀"
+    "Bakery" -> "🍞"
+    "Meat" -> "🥩"
+    "Fish" -> "🐟"
+    "Fruit" -> "🍎"
+    "Vegetables" -> "🥕"
+    "Pasta & Rice" -> "🍝"
+    "Sauces & Oil" -> "🥫"
+    "Breakfast" -> "🥣"
+    "Hot drinks" -> "☕"
+    "Drinks" -> "🥤"
+    "Baking & Spices" -> "🧂"
+    "Sweets" -> "🍫"
+    "Frozen" -> "🍨"
+    else -> "🛒"
+}

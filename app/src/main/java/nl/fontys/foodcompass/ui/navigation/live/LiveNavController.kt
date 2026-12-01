@@ -2,9 +2,11 @@ package nl.fontys.foodcompass.ui.navigation.live
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import nl.fontys.foodcompass.domain.navigation.RoutePolyline
+import nl.fontys.foodcompass.domain.navigation.StepProgress
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -56,6 +58,20 @@ class LiveNavController(private val scene: StoreScene) {
      */
     var compassHeading by mutableStateOf<Float?>(null)
 
+    /** Steps counted by the phone in this navigation (real movement, not the demo walk). */
+    var steps by mutableIntStateOf(0)
+        private set
+    /** [seconds] at the last step or beacon pass; the dot counts as "live" for a while after it. */
+    var lastMovementAt by mutableFloatStateOf(-100f)
+        private set
+    /** Beacon passes that corrected the dot. */
+    var beaconFixes by mutableIntStateOf(0)
+        private set
+    private val stepProgress = StepProgress()
+
+    /** The dot was moved by real steps or a beacon pass recently. */
+    val tracking: Boolean get() = seconds - lastMovementAt < TRACKING_SECONDS
+
     /** How far the customer must turn to face the route: negative = left, positive = right. */
     val turnToRoute: Float? get() = compassHeading?.let { angleDelta(heading, routeHeading) }
 
@@ -79,6 +95,7 @@ class LiveNavController(private val scene: StoreScene) {
         legKey = key
         leg = polyline
         progress = 0f
+        stepProgress.onNewLeg()
         val (x, y) = polyline.pointAt(0f)
         if (first) {
             userX = x
@@ -105,6 +122,48 @@ class LiveNavController(private val scene: StoreScene) {
             resumeWalking = true
             if (arrived) walking = false // nothing left to walk on this leg; resume on the next one
         }
+    }
+
+    /**
+     * The phone detected a real step: the dot moves along the leg (forward, back or not at all,
+     * depending on where the phone points). Ignored during the demo walk.
+     */
+    fun onStep() {
+        if (walking) return
+        val current = leg ?: return
+        progress = stepProgress.onStep(progress, current, compassHeading)
+        steps++
+        lastMovementAt = seconds
+    }
+
+    /** The customer walked right past a beacon at ([x], [y]): put the dot there (removes drift). */
+    fun onBeaconPass(x: Float, y: Float) {
+        if (walking) return
+        val current = leg ?: return
+        progress = stepProgress.onFix(current, x, y) ?: return
+        beaconFixes++
+        lastMovementAt = seconds
+    }
+
+    /**
+     * A new zone was confirmed while the dot is still in another zone of the same leg: move it to
+     * where the leg passes that zone's beacon. Coarser than a beacon pass, so it is not used to
+     * learn the step length.
+     */
+    fun onZoneConfirmed(zoneId: String, beaconX: Float, beaconY: Float) {
+        if (walking) return
+        val current = leg ?: return
+        if (current.zoneNear(progress) == zoneId) return
+        val (along, offset) = current.project(beaconX, beaconY)
+        if (offset > ZONE_FIX_OFFSET || current.zoneNear(along) != zoneId) return
+        progress = along
+        stepProgress.onNewLeg() // the step count since the last beacon pass no longer matches
+    }
+
+    /** Zone of the leg point closest to [distance] along the leg (route points carry their zone). */
+    private fun RoutePolyline.zoneNear(distance: Float): String? {
+        val (x, y) = pointAt(distance)
+        return points.minByOrNull { (it.x - x) * (it.x - x) + (it.y - y) * (it.y - y) }?.zoneId
     }
 
     fun changeMode(to: ViewMode = mode.next()) {
@@ -222,5 +281,8 @@ class LiveNavController(private val scene: StoreScene) {
         const val WALK_SPEED = 1.05f
         const val ARRIVE_METRES = 0.35f
         const val BLEND_SECONDS = 0.9f
+        const val TRACKING_SECONDS = 4f
+        /** Same as PositionSnapper.SNAP_DISTANCE_METRES: the zone's beacon counts as "on the leg". */
+        const val ZONE_FIX_OFFSET = 4f
     }
 }

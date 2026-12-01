@@ -28,6 +28,9 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import android.net.Uri
 import kotlinx.coroutines.launch
 import nl.fontys.foodcompass.AppContainer
 import nl.fontys.foodcompass.FoodCompassApplication
@@ -44,6 +47,7 @@ import nl.fontys.foodcompass.ui.recipe.RecipeScreen
 import nl.fontys.foodcompass.ui.recipe.RecipeViewModel
 import nl.fontys.foodcompass.ui.search.SearchScreen
 import nl.fontys.foodcompass.ui.search.SearchViewModel
+import nl.fontys.foodcompass.ui.store.StoreMapScreen
 import nl.fontys.foodcompass.ui.store.StoreSelectionScreen
 import nl.fontys.foodcompass.ui.store.StoreSelectionViewModel
 import nl.fontys.foodcompass.data.auth.FirebaseAuthRepository
@@ -60,6 +64,7 @@ import android.util.Log
 object Routes {
     const val LIST = "list"
     const val SEARCH = "search"
+    const val MAP = "map"
     const val RECIPE = "recipe"
     const val STORE = "store"
     const val NAVIGATE = "navigate"
@@ -95,15 +100,34 @@ fun FoodCompassNavHost(sharedUrl: String? = null, onSharedConsumed: () -> Unit =
                 val vm = appViewModel { ShoppingListViewModel(it, store) }
                 ShoppingListScreen(
                     viewModel = vm,
-                    onSearch = { nav.navigate(Routes.SEARCH) },
-                    onRecipe = { nav.navigate(Routes.RECIPE) },
+                    recipeTab = { onDone ->
+                        val recipeVm = appViewModel { RecipeViewModel(it, store) }
+                        RecipeScreen(viewModel = recipeVm, onBack = {
+                            // After "Add to my list" the screen closes; start empty next time.
+                            val added = recipeVm.state.value.addedCount != null
+                            if (added) recipeVm.setText("")
+                            onDone(added)
+                        })
+                    },
+                    onSearch = { query ->
+                        nav.navigate(if (query == null) Routes.SEARCH else "${Routes.SEARCH}?q=${Uri.encode(query)}")
+                    },
                     onStartRoute = { if (StoreDataValidator.navigationIssues(store).isEmpty()) nav.navigate(Routes.STORE) },
+                    onStoreMap = { nav.navigate(Routes.MAP) },
                     onBeaconCheck = {}, // Calibration destination is not implemented on this branch.
                 )
             }
-            composable(Routes.SEARCH) {
+            composable(
+                "${Routes.SEARCH}?q={q}",
+                arguments = listOf(navArgument("q") { type = NavType.StringType; nullable = true; defaultValue = null }),
+            ) { entry ->
                 val vm = appViewModel { SearchViewModel(it, store) }
+                val initialQuery = entry.arguments?.getString("q")
+                LaunchedEffect(initialQuery) { if (initialQuery != null) vm.setQuery(initialQuery) }
                 SearchScreen(viewModel = vm, onBack = { nav.popBackStack() })
+            }
+            composable(Routes.MAP) {
+                StoreMapScreen(store = store, onBack = { nav.popBackStack() })
             }
             composable(Routes.RECIPE) {
                 val vm = appViewModel { RecipeViewModel(it, store) }

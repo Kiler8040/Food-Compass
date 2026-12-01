@@ -115,6 +115,8 @@ data class Store(
     val products: List<Product>,
     val batches: List<ProductBatch>,
     val beacons: List<Beacon>,
+    /** True when [batches] are the app's sample offers because the store sent no expiry/discount data. */
+    val dealsAreSamples: Boolean = false,
 ) {
     val pointsById: Map<Int, MapPoint> = points.associateBy { it.id }
     val productsById: Map<Int, Product> = products.associateBy { it.id }

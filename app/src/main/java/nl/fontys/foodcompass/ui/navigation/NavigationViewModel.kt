@@ -5,12 +5,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -151,6 +154,22 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), NavigationUiState(store))
 
+    /** Beacon points the customer just walked past (real beacons only, not the simulation). */
+    val nearBeaconPoints: Flow<MapPoint> = engine.nearBeacon
+        .filter { !simulate.value }
+        .mapNotNull { store.pointsById[it.pointId] }
+
+    /**
+     * Step tracking is on in the live view: the customer's own steps move the dot along the leg,
+     * so a zone change on the same leg must not make the dot jump to a stored point.
+     */
+    @Volatile
+    private var stepTracking = false
+
+    fun setStepTracking(enabled: Boolean) {
+        stepTracking = enabled
+    }
+
     init {
         viewModelScope.launch { engine.state.collect(::onZoneEstimate) }
     }
@@ -274,6 +293,9 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
             beaconPointId = beaconPoint,
             legPath = legPath,
         ) ?: return
+        // On the leg being walked the steps and beacon passes place the dot; only leaving the
+        // route (beacon point off the leg) still moves it and recalculates the route.
+        if (stepTracking && snap.snappedToRoute) return
         position.value = snap.pointId to
             if (snap.snappedToRoute) PositionSource.SNAPPED_TO_ROUTE else PositionSource.BEACON_POINT
     }
