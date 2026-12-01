@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "468427511205",
+    "project_id": "foodcompass-d32d2",
+    "storage_bucket": "foodcompass-d32d2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:468427511205:android:1ebdbc64aecbe376d9c44c",
+        "android_client_info": {
+          "package_name": "nl.fontys.foodcompass"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBMBuXxwnr_C-A14OBgMUx92NBOwUV6o2o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

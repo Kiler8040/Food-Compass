@@ -14,6 +14,8 @@ import kotlinx.coroutines.withContext
 import nl.fontys.foodcompass.AppContainer
 import nl.fontys.foodcompass.data.model.Product
 import nl.fontys.foodcompass.data.model.Store
+import nl.fontys.foodcompass.data.source.AiProduct
+import nl.fontys.foodcompass.data.source.instagramRecipeUrl
 import nl.fontys.foodcompass.domain.recipe.Ingredient
 import nl.fontys.foodcompass.domain.recipe.IngredientExtractor
 import nl.fontys.foodcompass.domain.recipe.MatchResult
@@ -27,6 +29,8 @@ data class IngredientRow(
     val selected: Product?,
     val included: Boolean,
     val kind: Kind,
+    val skipped: Boolean = false,
+    val candidateScores: Map<Int, Double> = emptyMap(),
 ) {
     enum class Kind { MATCHED, NEEDS_CHOICE, NOT_FOUND }
 }
@@ -39,6 +43,7 @@ data class RecipeUiState(
     val addedCount: Int? = null,
     val error: String? = null,
 ) {
+    val hasPendingChoices: Boolean get() = rows.orEmpty().any { it.kind == IngredientRow.Kind.NEEDS_CHOICE && it.selected == null && !it.skipped }
     val selectedCount: Int get() = rows.orEmpty()
         .filter { it.included }
         .mapNotNull { it.selected?.id }
@@ -76,29 +81,42 @@ class RecipeViewModel(
             _state.update { it.copy(error = "Recipe must be at most 10000 characters") }
             return
         }
+        if (!useServerStore && instagramRecipeUrl(text) != null) {
+            _state.update { it.copy(error = "Instagram recipes require the server.") }
+            return
+        }
         _state.update { it.copy(isExtracting = true, rows = null, addedCount = null, error = null) }
         viewModelScope.launch {
             try {
                 val unmapped = mutableListOf<String>()
                 val rows = if (useServerStore) {
                     val results = aiApiClient.processRecipe(text, store.id)
-                    results.mapNotNull { result ->
-                        // Server IDs are authoritative. Never substitute a demo ID by name.
+                    fun resolve(result: AiProduct): Product? {
                         val product = store.productsById[result.productId]
                         if (product == null || result.storeId != store.id ||
                             (result.pickupPointId != null && result.pickupPointId != product.shelfPointId)) {
                             unmapped.add(result.name)
-                            null
-                        } else {
-                            IngredientRow(
-                                Ingredient(
-                                    name = result.name,
-                                    unit = result.unit,
-                                    rawQuantity = result.quantity,
-                                ),
-                                listOf(product), product,
-                                included = true, kind = IngredientRow.Kind.MATCHED,
-                            )
+                            return null
+                        }
+                        return product
+                    }
+                    results.map { result ->
+                        val ingredient = Ingredient(
+                            name = result.ingredient, unit = result.unit,
+                            rawQuantity = result.quantity,
+                        )
+                        val confirmed = result.product?.let(::resolve)
+                        val candidates = result.candidates.mapNotNull(::resolve).distinctBy { it.id }
+                        val scores = result.candidates.mapNotNull { candidate ->
+                            candidate.similarity?.let { candidate.productId to it }
+                        }.toMap()
+                        when {
+                            confirmed != null -> IngredientRow(ingredient, listOf(confirmed), confirmed,
+                                included = true, kind = IngredientRow.Kind.MATCHED)
+                            candidates.isNotEmpty() -> IngredientRow(ingredient, candidates, null,
+                                included = false, kind = IngredientRow.Kind.NEEDS_CHOICE, candidateScores = scores)
+                            else -> IngredientRow(ingredient, emptyList(), null,
+                                included = false, kind = IngredientRow.Kind.NOT_FOUND)
                         }
                     }
                 } else {
@@ -126,10 +144,13 @@ class RecipeViewModel(
     fun toggle(index: Int) = updateRow(index) { it.copy(included = !it.included) }
 
     fun choose(index: Int, product: Product) =
-        updateRow(index) { it.copy(selected = product, included = true) }
+        updateRow(index) { if (product in it.candidates) it.copy(selected = product, included = true, skipped = false) else it }
+
+    fun skipChoice(index: Int) = updateRow(index) { it.copy(selected = null, included = false, skipped = true) }
 
     fun addSelectedToList() {
         val state = _state.value
+        if (state.hasPendingChoices) return
         val chosen = state.rows.orEmpty().filter { it.included && it.selected != null }
         val recipe = state.recipeName.ifBlank { "recipe" }
         // Preserve every selected recipe amount, but do not treat grams or ingredient

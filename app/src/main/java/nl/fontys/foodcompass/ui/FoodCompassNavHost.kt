@@ -50,10 +50,15 @@ import nl.fontys.foodcompass.ui.search.SearchViewModel
 import nl.fontys.foodcompass.ui.store.StoreMapScreen
 import nl.fontys.foodcompass.ui.store.StoreSelectionScreen
 import nl.fontys.foodcompass.ui.store.StoreSelectionViewModel
+import nl.fontys.foodcompass.data.auth.FirebaseAuthRepository
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import android.util.Log
 
 
 //
-//  Some of the code (for the beacon connection) was commented out so that API intergration
+//  Some of the code (for the beacon connection) was commented out so that API integration
 //  to the server can be tested out, for launch to be commented back in
 //
 object Routes {
@@ -84,9 +89,12 @@ inline fun <reified VM : ViewModel> appViewModel(crossinline create: (AppContain
 }
 
 @Composable
-fun FoodCompassNavHost() {
+fun FoodCompassNavHost(sharedUrl: String? = null, onSharedConsumed: () -> Unit = {}) {
     StoreGate { store ->
         val nav = rememberNavController()
+        LaunchedEffect(sharedUrl) {
+            if (sharedUrl != null) nav.navigate(Routes.RECIPE) { launchSingleTop = true }
+        }
         NavHost(navController = nav, startDestination = Routes.LIST) {
             composable(Routes.LIST) {
                 val vm = appViewModel { ShoppingListViewModel(it, store) }
@@ -123,7 +131,7 @@ fun FoodCompassNavHost() {
             }
             composable(Routes.RECIPE) {
                 val vm = appViewModel { RecipeViewModel(it, store) }
-                RecipeScreen(viewModel = vm, onBack = { nav.popBackStack() })
+                RecipeScreen(viewModel = vm, onBack = { nav.popBackStack() }, sharedUrl = sharedUrl, onSharedConsumed = onSharedConsumed)
             }
             composable(Routes.STORE) {
                 val vm = appViewModel { StoreSelectionViewModel(it, store) }
@@ -148,21 +156,101 @@ fun FoodCompassNavHost() {
 /** Loads the store data once; shows a spinner or an error with retry until it is ready. */
 @Composable
 private fun StoreGate(content: @Composable (Store) -> Unit) {
-    val repository = appContainer().storeRepository
+    val container = appContainer()
+    val repository = container.storeRepository
+    val authRepository = container.firebaseAuthRepository
+
     val state by repository.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    LaunchedEffect(Unit) { repository.load() }
 
-    when (val s = state) {
-        is StoreState.Ready -> content(s.store)
-        StoreState.Loading -> Surface(Modifier.fillMaxSize()) {
+    var isAuthenticated by remember { mutableStateOf(false) }
+    var authError by remember { mutableStateOf<String?>(null) }
+    var isAuthenticating by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) {
+        try {
+            authRepository.ensureAuthenticated()
+            authRepository.getIdToken()
+
+            val user = authRepository.ensureAuthenticated()
+            Log.d("FirebaseAuth", "Authenticated UID: ${user.uid}")
+
+            authRepository.getIdToken()
+            Log.d("FirebaseAuth", "ID token obtained")
+
+            isAuthenticated = true
+            authError = null
+        } catch (e: Exception) {
+            authError = e.message ?: "Unknown authentication error"
+            Log.e("FirebaseAuth", "Authentication failed", e)
+        } finally {
+            isAuthenticating = false
+        }
+    }
+    LaunchedEffect(isAuthenticated) {
+        if (isAuthenticated) {
+            repository.load()
+        }
+    }
+
+    when {
+        isAuthenticating -> Surface(Modifier.fillMaxSize()) {
             Column(
                 Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally,
-            ) { CircularProgressIndicator() }
+            ) {
+                CircularProgressIndicator()
+                Spacer(Modifier.height(8.dp))
+                Text("Signing in...")
+            }
         }
-        is StoreState.Failed -> Surface(Modifier.fillMaxSize()) {
+
+        !isAuthenticated -> Surface(Modifier.fillMaxSize()) {
+            Column(
+                Modifier.fillMaxSize().padding(32.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text("Authentication failed", style = MaterialTheme.typography.titleLarge)
+                Spacer(Modifier.height(8.dp))
+                Text(authError ?: "Could not sign in.", textAlign = TextAlign.Center)
+                Spacer(Modifier.height(16.dp))
+
+                Button(onClick = {
+                    scope.launch {
+                        isAuthenticating = true
+                        authError = null
+
+                        try {
+                            authRepository.ensureAuthenticated()
+                            authRepository.getIdToken()
+                            isAuthenticated = true
+                        } catch (e: Exception) {
+                            authError = e.message ?: "Unknown authentication error"
+                        } finally {
+                            isAuthenticating = false
+                        }
+                    }
+                }) {
+                    Text("Try again")
+                }
+            }
+        }
+
+        state is StoreState.Ready ->
+            content((state as StoreState.Ready).store)
+
+        state is StoreState.Loading -> Surface(Modifier.fillMaxSize()) {
+            Column(
+                Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                CircularProgressIndicator()
+            }
+        }
+
+        state is StoreState.Failed -> Surface(Modifier.fillMaxSize()) {
             Column(
                 Modifier.fillMaxSize().padding(32.dp),
                 verticalArrangement = Arrangement.Center,
@@ -170,10 +258,17 @@ private fun StoreGate(content: @Composable (Store) -> Unit) {
             ) {
                 Text("Could not load the store", style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(8.dp))
-                Text(s.message, textAlign = TextAlign.Center)
+                Text((state as StoreState.Failed).message, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(16.dp))
-                Button(onClick = { scope.launch { repository.load(force = true) } }) { Text("Try again") }
+                Button(onClick = {
+                    scope.launch {
+                        repository.load(force = true)
+                    }
+                }) {
+                    Text("Try again")
+                }
             }
         }
-    }
+        }
 }
+

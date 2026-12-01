@@ -9,6 +9,7 @@ import nl.fontys.foodcompass.data.source.RemoteStoreDataSource
 import nl.fontys.foodcompass.data.source.AiApiClient
 import nl.fontys.foodcompass.positioning.LogZoneReporter
 import nl.fontys.foodcompass.positioning.ZoneReporter
+import nl.fontys.foodcompass.data.auth.FirebaseAuthRepository
 
 /**
  * Manual dependency injection: one place that creates the shared objects.
@@ -19,11 +20,16 @@ class AppContainer(context: Context) {
     // Enable only after the main backend serves the agreed StoreFileDto contract.
     val useServerStore = true
     private val storeId = 1
+    val firebaseAuthRepository = FirebaseAuthRepository()
     val storeRepository = StoreRepository(
-        if (useServerStore) RemoteStoreDataSource(storeId)
+        if (useServerStore) RemoteStoreDataSource(
+            storeId = storeId,
+            authRepository = firebaseAuthRepository)
         else AssetStoreDataSource(appContext)
     )
-    val aiApiClient = AiApiClient()
+    val aiApiClient = AiApiClient(
+        authRepository = firebaseAuthRepository
+    )
     val shoppingListRepository = ShoppingListRepository(
         appContext,
         storageName = if (useServerStore) "shopping_list_server_$storeId" else "shopping_list"
@@ -31,4 +37,5 @@ class AppContainer(context: Context) {
     val zoneReporter: ZoneReporter = LogZoneReporter()
     /** Learned walking/picking speed for accurate time estimates. */
     val paceRepository = PaceRepository(appContext)
+
 }
