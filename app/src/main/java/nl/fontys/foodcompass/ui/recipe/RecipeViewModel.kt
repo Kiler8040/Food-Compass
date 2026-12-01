@@ -74,6 +74,15 @@ class RecipeViewModel(
     fun useExample(example: RecipeExample) =
         _state.update { if (it.isExtracting) it else RecipeUiState(recipeName = example.name, text = example.text) }
 
+    /** A share is an explicit import request, not just text to paste into the form. */
+    fun importSharedInstagram(url: String): Boolean {
+        if (_state.value.isExtracting) return false
+        val normalized = instagramRecipeUrl(url) ?: return false
+        _state.value = RecipeUiState(text = normalized)
+        extract()
+        return true
+    }
+
     fun extract() {
         val text = _state.value.text
         if (text.isBlank() || _state.value.isExtracting) return

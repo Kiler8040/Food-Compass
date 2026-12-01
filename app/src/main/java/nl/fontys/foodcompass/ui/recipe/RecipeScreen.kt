@@ -55,8 +55,7 @@ fun RecipeScreen(viewModel: RecipeViewModel, onBack: () -> Unit, sharedUrl: Stri
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(sharedUrl, state.isExtracting) {
-        if (sharedUrl != null && !state.isExtracting) {
-            viewModel.setText(sharedUrl)
+        if (sharedUrl != null && !state.isExtracting && viewModel.importSharedInstagram(sharedUrl)) {
             onSharedConsumed()
         }
     }
