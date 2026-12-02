@@ -39,8 +39,9 @@ interface BeaconScanner {
  */
 class BleBeaconScanner(
     private val context: Context,
-    /** Only report iBeacons with this UUID; null reports every iBeacon (used by the beacon check screen). */
-    private val uuid: String?,
+    private val store: Store,
+    /** Only process beacons registered for this store. */
+    private val uuid: String? = store.beacons.firstOrNull()?.uuid,
 ) : BeaconScanner {
 
     private val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter
@@ -64,6 +65,14 @@ class BleBeaconScanner(
             override fun onScanResult(callbackType: Int, result: ScanResult) {
                 val data = result.scanRecord?.getManufacturerSpecificData(IBeaconParser.APPLE_COMPANY_ID)
                 val beacon = IBeaconParser.parse(data) ?: return
+                // Check whether this beacon belongs to the selected store
+                val isRegistered = store.beacons.any {
+                    it.uuid.equals(beacon.uuid, ignoreCase = true) &&
+                            it.major == beacon.major &&
+                            it.minor == beacon.minor
+                }
+                // Ignore beacons that are not registered
+                if (!isRegistered) return
                 trySend(
                     BeaconReading(beacon.uuid, beacon.major, beacon.minor, result.rssi, System.currentTimeMillis(), beacon.txPower),
                 )

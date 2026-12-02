@@ -102,7 +102,7 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
     val zoneMap = ZoneMap(store)
     private val engine = PositioningEngine(
         store = store,
-        realScanner = BleBeaconScanner(container.appContext, store.beacons.firstOrNull()?.uuid ?: ""),
+        realScanner = BleBeaconScanner(container.appContext, store),
         simulatedScanner = SimulatedBeaconScanner(store),
         reporter = container.zoneReporter,
         scope = viewModelScope,
