@@ -21,3 +21,8 @@ __pycache__/
 # Backend (Python)
 backend/.venv/
 .pytest_cache/
+
+# iOS (Xcode / SwiftPM)
+xcuserdata/
+.build/
+DerivedData/
