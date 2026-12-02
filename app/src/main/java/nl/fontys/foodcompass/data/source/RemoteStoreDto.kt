@@ -130,6 +130,7 @@ fun RemoteStoreDto.toDomain(): Store {
                 "checkout" -> "Checkout"
                 "entrance" -> "Entrance"
                 "shelf" -> "Pickup point ${p.id}"
+                "junction" -> zone?.name ?: "Walkway"
                 else -> zone?.name ?: "Point ${p.id}"
             },
             x = p.x, y = p.y, zoneId = zone?.id?.toString(),

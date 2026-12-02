@@ -68,6 +68,8 @@ class LiveNavController(private val scene: StoreScene) {
     var beaconFixes by mutableIntStateOf(0)
         private set
     private val stepProgress = StepProgress()
+    /** Recent steps on this leg: (wall-clock time, metres the dot moved), to place late beacon passes. */
+    private val recentSteps = ArrayDeque<Pair<Long, Float>>()
 
     /** The dot was moved by real steps or a beacon pass recently. */
     val tracking: Boolean get() = seconds - lastMovementAt < TRACKING_SECONDS
@@ -96,6 +98,7 @@ class LiveNavController(private val scene: StoreScene) {
         leg = polyline
         progress = 0f
         stepProgress.onNewLeg()
+        recentSteps.clear()
         val (x, y) = polyline.pointAt(0f)
         if (first) {
             userX = x
@@ -128,42 +131,60 @@ class LiveNavController(private val scene: StoreScene) {
      * The phone detected a real step: the dot moves along the leg (forward, back or not at all,
      * depending on where the phone points). Ignored during the demo walk.
      */
-    fun onStep() {
+    fun onStep(nowMillis: Long = System.currentTimeMillis()) {
         if (walking) return
         val current = leg ?: return
+        val before = progress
         progress = stepProgress.onStep(progress, current, compassHeading)
+        recentSteps.addLast(nowMillis to (progress - before))
+        while (recentSteps.size > 1 && nowMillis - recentSteps.first().first > STEP_HISTORY_MILLIS) recentSteps.removeFirst()
         steps++
         lastMovementAt = seconds
     }
 
-    /** The customer walked right past a beacon at ([x], [y]): put the dot there (removes drift). */
-    fun onBeaconPass(x: Float, y: Float) {
+    /**
+     * The customer walked right past a beacon at ([x], [y]) at [atMillis]: put the dot there
+     * (removes drift), plus the steps taken since that moment – the pass is detected a little late.
+     */
+    fun onBeaconPass(x: Float, y: Float, atMillis: Long = System.currentTimeMillis()) {
         if (walking) return
         val current = leg ?: return
-        progress = stepProgress.onFix(current, x, y) ?: return
+        val later = recentSteps.filter { it.first > atMillis }
+        progress = stepProgress.onFix(
+            current, x, y,
+            stepsAfter = later.size,
+            advanceAfter = later.sumOf { it.second.toDouble() }.toFloat(),
+        ) ?: return
         beaconFixes++
         lastMovementAt = seconds
     }
 
     /**
-     * A new zone was confirmed while the dot is still in another zone of the same leg: move it to
-     * where the leg passes that zone's beacon. Coarser than a beacon pass, so it is not used to
-     * learn the step length.
+     * The beacons place the customer in an area ([inArea], e.g. "fits zone B2" or "between B1 and
+     * B2") while the dot is outside it: move the dot to the nearest spot of this leg inside the
+     * area – its near edge, not the beacon itself, because the zone is confirmed a little late and
+     * the customer is usually just across the border. Coarser than a beacon pass, so it is not used
+     * to learn the step length. Returns true when the dot moved.
      */
-    fun onZoneConfirmed(zoneId: String, beaconX: Float, beaconY: Float) {
-        if (walking) return
-        val current = leg ?: return
-        if (current.zoneNear(progress) == zoneId) return
-        val (along, offset) = current.project(beaconX, beaconY)
-        if (offset > ZONE_FIX_OFFSET || current.zoneNear(along) != zoneId) return
-        progress = along
+    fun onAreaConfirmed(inArea: (x: Float, y: Float) -> Boolean): Boolean {
+        if (walking) return false
+        val current = leg ?: return false
+        val (x, y) = current.pointAt(progress)
+        if (inArea(x, y)) return false
+        var best: Float? = null
+        var d = 0f
+        while (true) {
+            val (px, py) = current.pointAt(d)
+            if (inArea(px, py) && (best == null || abs(d - progress) < abs(best - progress))) best = d
+            if (d >= current.length) break
+            d = (d + AREA_SAMPLE_METRES).coerceAtMost(current.length)
+        }
+        val target = best ?: return false
+        progress = target
         stepProgress.onNewLeg() // the step count since the last beacon pass no longer matches
-    }
-
-    /** Zone of the leg point closest to [distance] along the leg (route points carry their zone). */
-    private fun RoutePolyline.zoneNear(distance: Float): String? {
-        val (x, y) = pointAt(distance)
-        return points.minByOrNull { (it.x - x) * (it.x - x) + (it.y - y) * (it.y - y) }?.zoneId
+        recentSteps.clear()
+        lastMovementAt = seconds
+        return true
     }
 
     fun changeMode(to: ViewMode = mode.next()) {
@@ -282,7 +303,8 @@ class LiveNavController(private val scene: StoreScene) {
         const val ARRIVE_METRES = 0.35f
         const val BLEND_SECONDS = 0.9f
         const val TRACKING_SECONDS = 4f
-        /** Same as PositionSnapper.SNAP_DISTANCE_METRES: the zone's beacon counts as "on the leg". */
-        const val ZONE_FIX_OFFSET = 4f
+        /** Spacing of the leg samples when looking for the nearest spot inside a zone. */
+        const val AREA_SAMPLE_METRES = 0.2f
+        const val STEP_HISTORY_MILLIS = 10_000L
     }
 }

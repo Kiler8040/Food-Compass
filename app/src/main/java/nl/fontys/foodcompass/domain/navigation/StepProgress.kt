@@ -40,24 +40,38 @@ class StepProgress(stepLength: Float = DEFAULT_STEP_METRES) {
     }
 
     /**
-     * The customer is next to a known point ([x], [y]), e.g. a beacon. Returns the progress at that
-     * point, or null when the point is more than [maxOffset] metres away from the leg.
-     * With [learn] the step length is updated from the steps since the previous fix.
+     * The customer was next to a known point ([x], [y]), e.g. a beacon. Returns the new progress,
+     * or null when the point is more than [maxOffset] metres away from the leg.
+     *
+     * The pass is detected a little late (the signal is smoothed): [stepsAfter] steps that moved the
+     * dot [advanceAfter] metres were taken after the customer was at the point. They are added on
+     * top of the point, so the dot is not pulled back, and they count for the next fix instead.
+     * With [learn] the step length is updated from the steps between the previous fix and this one.
      */
-    fun onFix(leg: RoutePolyline, x: Float, y: Float, maxOffset: Float = MAX_FIX_OFFSET, learn: Boolean = true): Float? {
+    fun onFix(
+        leg: RoutePolyline,
+        x: Float,
+        y: Float,
+        maxOffset: Float = MAX_FIX_OFFSET,
+        learn: Boolean = true,
+        stepsAfter: Int = 0,
+        advanceAfter: Float = 0f,
+    ): Float? {
         val (along, offset) = leg.project(x, y)
         if (offset > maxOffset) return null
+        val after = stepsAfter.coerceIn(0, stepsSinceFix)
+        val stepsBefore = stepsSinceFix - after
         val from = progressAtFix
-        if (learn && from != null && allForwardSinceFix && stepsSinceFix >= MIN_STEPS_TO_LEARN) {
-            val measured = abs(along - from) / stepsSinceFix
+        if (learn && from != null && allForwardSinceFix && stepsBefore >= MIN_STEPS_TO_LEARN) {
+            val measured = abs(along - from) / stepsBefore
             if (measured in MIN_STEP_METRES..MAX_STEP_METRES) {
                 stepLength = stepLength * (1f - LEARN_RATE) + measured * LEARN_RATE
             }
         }
         if (learn) progressAtFix = along
-        stepsSinceFix = 0
+        stepsSinceFix = after
         allForwardSinceFix = true
-        return along
+        return (along + advanceAfter).coerceIn(0f, leg.length)
     }
 
     /** A new leg starts where the customer stands: earlier fixes belong to the old leg. */

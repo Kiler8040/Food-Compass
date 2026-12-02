@@ -12,6 +12,7 @@ import nl.fontys.foodcompass.data.source.BackRowLayout
 import nl.fontys.foodcompass.data.source.ProductCatalog
 import nl.fontys.foodcompass.data.source.SampleDeals
 import nl.fontys.foodcompass.domain.navigation.AisleWalkways
+import nl.fontys.foodcompass.domain.navigation.ZoneMap
 import nl.fontys.foodcompass.domain.validation.StoreDataValidator
 
 sealed interface StoreState {
@@ -32,9 +33,12 @@ class StoreRepository(private val source: StoreDataSource) {
         _state.value = try {
             // Server aisles are dead ends without walkways at their ends; add those (see AisleWalkways).
             // Zone B5 gets its shelf row (BackRowLayout) before the side walkways are added.
+            // Points the server sends without a zone get the zone of their beacon (ZoneMap), before
+            // the walkways are added (they copy the zone of the row they join) and once more after.
             // Categories and near-expiry offers are only added where the server sends none.
+            val withZones = ZoneMap.assignZones(BackRowLayout.extend(source.loadStore()))
             val store = SampleDeals.addIfMissing(
-                ProductCatalog.fillCategories(AisleWalkways.complete(BackRowLayout.extend(source.loadStore()))),
+                ProductCatalog.fillCategories(ZoneMap.assignZones(AisleWalkways.complete(withZones))),
             )
             StoreDataValidator.validate(store).forEach { Log.w(TAG, "Data quality: $it") }
             StoreState.Ready(store)

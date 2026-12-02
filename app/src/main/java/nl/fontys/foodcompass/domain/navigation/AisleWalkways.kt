@@ -22,7 +22,9 @@ import kotlin.math.roundToInt
  * point only to the beacon in front of it, so walking deeper into the store went back to that
  * beacon first (9 → 3 → 4 → 14 instead of 9 → 4 → 14).
  *
- * Stores that model their own walkways (any JUNCTION point) are returned unchanged.
+ * Stores that model their own side walkways (a JUNCTION point beside the shelf rows) are returned
+ * unchanged. Junctions between the row ends – e.g. the old beacon points on the centre walkway
+ * after tools/move_beacons_into_aisles.sql – do not count.
  */
 object AisleWalkways {
     /** Ids of added points/connections start here, far above the server's ids. */
@@ -30,10 +32,20 @@ object AisleWalkways {
     const val MIN_CORRIDOR = 0.8f
     /** How far the aisle point on the other side may be from the exact mirror position. */
     const val MIRROR_TOLERANCE = 0.3f
+    /** A junction further than this beside the outermost pickup points is a side walkway. */
+    const val SIDE_MARGIN = 0.3f
 
     fun complete(store: Store): Store {
-        if (store.connections.isEmpty() || store.points.any { it.type == PointType.JUNCTION }) return store
+        if (store.connections.isEmpty() || hasSideWalkways(store)) return store
         return addWalkways(linkBothAisles(store))
+    }
+
+    private fun hasSideWalkways(store: Store): Boolean {
+        val shelves = store.points.filter { it.type == PointType.SHELF }
+        if (shelves.isEmpty()) return store.points.any { it.type == PointType.JUNCTION }
+        val left = shelves.minOf { it.x } - SIDE_MARGIN
+        val right = shelves.maxOf { it.x } + SIDE_MARGIN
+        return store.points.any { it.type == PointType.JUNCTION && (it.x < left || it.x > right) }
     }
 
     /**

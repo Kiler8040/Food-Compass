@@ -342,7 +342,6 @@ private fun HomeHeader(state: ShoppingListUiState, onSearch: () -> Unit, onClear
                     )
                     DropdownMenuItem(
                         text = { Text("Beacon check") },
-                        enabled = false, // Calibration screen is not present on this branch.
                         onClick = { menuOpen = false; onBeaconCheck() },
                     )
                 }

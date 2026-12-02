@@ -155,18 +155,26 @@ fun LiveNavigationScreen(state: NavigationUiState, viewModel: NavigationViewMode
         if (!stepsOn) return@LaunchedEffect
         coroutineScope {
             launch { stepDetector.steps().collect { controller.onStep() } }
-            launch { viewModel.nearBeaconPoints.collect { controller.onBeaconPass(it.x, it.y) } }
+            launch { viewModel.nearBeaconPoints.collect { (point, at) -> controller.onBeaconPass(point.x, point.y, at) } }
         }
     }
     DisposableEffect(viewModel) { onDispose { viewModel.setStepTracking(false) } }
-    // A zone change on the same leg moves the dot to that zone (coarse correction between passes).
+    // A zone change on the same leg moves the dot into that zone (coarse correction between
+    // passes). Two zones that stay equally strong put the customer between their beacons, e.g. in
+    // the pickup row between them. Spots between two beacons fit both zones (ZoneMap).
+    val zoneMap = viewModel.zoneMap
     val confirmedZone = state.positioning.zoneId
         ?.takeIf { state.positioning.status == PositioningStatus.CONFIRMED && !state.simulate }
     LaunchedEffect(confirmedZone, stepsOn) {
         val zone = confirmedZone ?: return@LaunchedEffect
         if (!stepsOn) return@LaunchedEffect
-        val beacon = state.store.beaconPointFor(zone)?.let(state.store.pointsById::get) ?: return@LaunchedEffect
-        controller.onZoneConfirmed(zone, beacon.x, beacon.y)
+        controller.onAreaConfirmed { x, y -> zoneMap.fits(x, y, zone) }
+    }
+    val betweenZones = state.positioning.between?.takeIf { !state.simulate }
+    LaunchedEffect(betweenZones, stepsOn) {
+        val pair = betweenZones ?: return@LaunchedEffect
+        if (!stepsOn) return@LaunchedEffect
+        controller.onAreaConfirmed { x, y -> pair.all { zoneMap.fits(x, y, it) } }
     }
 
     BackHandler(onBack = onExit)

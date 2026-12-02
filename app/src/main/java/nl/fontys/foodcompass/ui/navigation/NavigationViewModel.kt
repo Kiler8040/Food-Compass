@@ -31,6 +31,7 @@ import nl.fontys.foodcompass.domain.navigation.RoutePlan
 import nl.fontys.foodcompass.domain.navigation.RouteStop
 import nl.fontys.foodcompass.domain.navigation.ShoppingPace
 import nl.fontys.foodcompass.domain.navigation.ShoppingRoutePlanner
+import nl.fontys.foodcompass.domain.navigation.ZoneMap
 import nl.fontys.foodcompass.positioning.BleBeaconScanner
 import nl.fontys.foodcompass.positioning.PositioningEngine
 import nl.fontys.foodcompass.positioning.PositioningStatus
@@ -97,6 +98,8 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
     private val recommender = NearExpiryRecommender(store)
     private val paceRepository = container.paceRepository
     private val planner = ShoppingRoutePlanner(store, recommender) { paceRepository.pace.value }
+    /** Which zones each spot on the floor can belong to (rows between two beacons fit both). */
+    val zoneMap = ZoneMap(store)
     private val engine = PositioningEngine(
         store = store,
         realScanner = BleBeaconScanner(container.appContext, store.beacons.firstOrNull()?.uuid ?: ""),
@@ -154,10 +157,13 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), NavigationUiState(store))
 
-    /** Beacon points the customer just walked past (real beacons only, not the simulation). */
-    val nearBeaconPoints: Flow<MapPoint> = engine.nearBeacon
+    /**
+     * Beacon points the customer just walked past (real beacons only, not the simulation), with
+     * the estimated moment of the pass: the signal is smoothed, so the event comes a little late.
+     */
+    val nearBeaconPoints: Flow<Pair<MapPoint, Long>> = engine.nearBeacon
         .filter { !simulate.value }
-        .mapNotNull { store.pointsById[it.pointId] }
+        .mapNotNull { pass -> store.pointsById[pass.beacon.pointId]?.let { it to pass.atMillis } }
 
     /**
      * Step tracking is on in the live view: the customer's own steps move the dot along the leg,
@@ -280,7 +286,9 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
         if (checkoutConfirmed.value) return
         val zoneId = estimate.zoneId ?: return
         if (estimate.status != PositioningStatus.CONFIRMED && estimate.status != PositioningStatus.MANUAL) return
-        if (store.pointsById[position.value.first]?.zoneId == zoneId) return // already in that zone
+        // Already in that zone – or in a row between this beacon and the next, where either zone fits.
+        val here = store.pointsById[position.value.first]
+        if (here != null && (here.zoneId == zoneId || zoneMap.fits(here.x, here.y, zoneId))) return
         val beaconPoint = store.beaconPointFor(zoneId) ?: return
         // Only the leg to the next stop: snapping onto a later leg would skip a stop.
         val legPath = state.value.plan?.stops?.firstOrNull()?.pathFromPrevious.orEmpty().map { it.id }
@@ -292,6 +300,7 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
             atConfirmedShelf = source == PositionSource.STOP && estimate.status != PositioningStatus.MANUAL,
             beaconPointId = beaconPoint,
             legPath = legPath,
+            zoneMap = zoneMap,
         ) ?: return
         // On the leg being walked the steps and beacon passes place the dot; only leaving the
         // route (beacon point off the leg) still moves it and recalculates the route.

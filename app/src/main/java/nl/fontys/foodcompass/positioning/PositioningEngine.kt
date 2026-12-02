@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import nl.fontys.foodcompass.data.model.Beacon
 import nl.fontys.foodcompass.data.model.Store
 
 /**
@@ -36,9 +35,9 @@ class PositioningEngine(
     val state: StateFlow<ZoneEstimate> = _state.asStateFlow()
 
     private val proximity = BeaconProximity(store.beacons)
-    private val _nearBeacon = MutableSharedFlow<Beacon>(extraBufferCapacity = 8)
+    private val _nearBeacon = MutableSharedFlow<BeaconPass>(extraBufferCapacity = 8)
     /** The customer just walked past this beacon (about 1 m), used to correct the step tracking. */
-    val nearBeacon: SharedFlow<Beacon> = _nearBeacon.asSharedFlow()
+    val nearBeacon: SharedFlow<BeaconPass> = _nearBeacon.asSharedFlow()
 
     private var scanJob: Job? = null
     private var windowJob: Job? = null

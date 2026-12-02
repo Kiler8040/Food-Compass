@@ -40,9 +40,10 @@ object PositionSnapper {
         atConfirmedShelf: Boolean,
         beaconPointId: Int,
         legPath: List<Int>,
+        zoneMap: ZoneMap? = null,
     ): Snap? {
         val beacon = store.pointsById[beaconPointId] ?: return null
-        val onLeg = snap(store, beaconPointId, legPath)
+        val onLeg = snap(store, beaconPointId, legPath, zoneMap = zoneMap)
         if (onLeg.snappedToRoute) return onLeg
         val current = store.pointsById[currentPointId]
         if (atConfirmedShelf && current != null &&
@@ -56,13 +57,16 @@ object PositionSnapper {
         beaconPointId: Int,
         routePath: List<Int>,
         maxDistance: Float = SNAP_DISTANCE_METRES,
+        /** With a zone map, a route point also counts when it lies between this beacon and the next one. */
+        zoneMap: ZoneMap? = null,
     ): Snap {
         val beacon = store.pointsById[beaconPointId] ?: return Snap(beaconPointId, snappedToRoute = false)
         // Only route points in the beacon's own zone: in a small store the next aisle can be
         // closer than the threshold, and the dot must never jump into an aisle you are not in.
+        val zoneId = beacon.zoneId
         val nearest = routePath
             .mapNotNull(store.pointsById::get)
-            .filter { beacon.zoneId == null || it.zoneId == beacon.zoneId }
+            .filter { zoneId == null || it.zoneId == zoneId || zoneMap?.fits(it.x, it.y, zoneId) == true }
             .minByOrNull { hypot(it.x - beacon.x, it.y - beacon.y) }
             ?: return Snap(beaconPointId, snappedToRoute = false)
         val distance = hypot(nearest.x - beacon.x, nearest.y - beacon.y)

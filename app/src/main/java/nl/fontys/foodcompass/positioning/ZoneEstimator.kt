@@ -37,6 +37,11 @@ data class ZoneEstimate(
     val marginDb: Int? = null,
     val timestampMillis: Long = 0L,
     val reason: String? = null,
+    /**
+     * Two zones that stayed almost equally strong for [ZoneEstimator.windowsToConfirm] windows in a
+     * row: the customer is between their beacons (e.g. in the pickup row between two zones).
+     */
+    val between: Set<String>? = null,
 )
 
 /**
@@ -60,7 +65,7 @@ class ZoneEstimator(
     private val samplesPerBeacon: Int = 3,
     private val minRssi: Int = -90,
     private val minMarginDb: Int = 4,
-    private val windowsToConfirm: Int = 2,
+    val windowsToConfirm: Int = 2,
     private val maxReadingAgeMillis: Long = 3_000,
 ) {
     private val zoneByBeacon: Map<String, String> = beacons.associate { it.key to it.zoneId }
@@ -69,6 +74,8 @@ class ZoneEstimator(
     private var confirmedZone: String? = null
     private var candidateZone: String? = null
     private var candidateWins = 0
+    private var tiedPair: Set<String>? = null
+    private var tiedWins = 0
 
     val lastConfirmedZone: String? get() = confirmedZone
 
@@ -100,6 +107,7 @@ class ZoneEstimator(
 
         if (strongest == null || strongest.value < minRssi) {
             resetCandidate()
+            resetTie()
             return ZoneEstimate(
                 status = PositioningStatus.NO_SIGNAL,
                 zoneId = confirmedZone,
@@ -111,6 +119,10 @@ class ZoneEstimator(
 
         if (margin != null && margin < minMarginDb) {
             resetCandidate()
+            val pair = ranked.getOrNull(1)?.let { setOf(strongest.key, it.key) }
+            if (pair != null && pair == tiedPair) tiedWins++ else {
+                tiedPair = pair; tiedWins = if (pair != null) 1 else 0
+            }
             return ZoneEstimate(
                 status = PositioningStatus.UNCERTAIN,
                 zoneId = confirmedZone,
@@ -118,9 +130,11 @@ class ZoneEstimator(
                 marginDb = margin,
                 timestampMillis = nowMillis,
                 reason = "Two zones are almost equally strong",
+                between = tiedPair?.takeIf { tiedWins >= windowsToConfirm },
             )
         }
 
+        resetTie()
         if (strongest.key == confirmedZone) {
             resetCandidate()
         } else {
@@ -159,7 +173,11 @@ class ZoneEstimator(
     }
 
     fun reset() {
-        readings.clear(); confirmedZone = null; resetCandidate()
+        readings.clear(); confirmedZone = null; resetCandidate(); resetTie()
+    }
+
+    private fun resetTie() {
+        tiedPair = null; tiedWins = 0
     }
 
     private fun resetCandidate() {

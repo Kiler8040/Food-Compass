@@ -37,8 +37,8 @@ import nl.fontys.foodcompass.FoodCompassApplication
 import nl.fontys.foodcompass.data.model.Store
 import nl.fontys.foodcompass.data.repository.StoreState
 import nl.fontys.foodcompass.domain.validation.StoreDataValidator
-//import nl.fontys.foodcompass.ui.calibration.BeaconCheckScreen
-//import nl.fontys.foodcompass.ui.calibration.BeaconCheckViewModel
+import nl.fontys.foodcompass.ui.calibration.BeaconCheckScreen
+import nl.fontys.foodcompass.ui.calibration.BeaconCheckViewModel
 import nl.fontys.foodcompass.ui.list.ShoppingListScreen
 import nl.fontys.foodcompass.ui.list.ShoppingListViewModel
 import nl.fontys.foodcompass.ui.navigation.NavigationScreen
@@ -114,7 +114,7 @@ fun FoodCompassNavHost(sharedUrl: String? = null, onSharedConsumed: () -> Unit =
                     },
                     onStartRoute = { if (StoreDataValidator.navigationIssues(store).isEmpty()) nav.navigate(Routes.STORE) },
                     onStoreMap = { nav.navigate(Routes.MAP) },
-                    onBeaconCheck = {}, // Calibration destination is not implemented on this branch.
+                    onBeaconCheck = { nav.navigate(Routes.BEACONS) },
                 )
             }
             composable(
@@ -145,10 +145,10 @@ fun FoodCompassNavHost(sharedUrl: String? = null, onSharedConsumed: () -> Unit =
                 val vm = appViewModel { NavigationViewModel(it, store) }
                 NavigationScreen(viewModel = vm, onBack = { nav.popBackStack() })
             }
-            //composable(Routes.BEACONS) {
-                //val vm = appViewModel { BeaconCheckViewModel(it, store) }
-                //BeaconCheckScreen(viewModel = vm, onBack = { nav.popBackStack() })
-            //}
+            composable(Routes.BEACONS) {
+                val vm = appViewModel { BeaconCheckViewModel(it, store) }
+                BeaconCheckScreen(viewModel = vm, onBack = { nav.popBackStack() })
+            }
         }
     }
 }

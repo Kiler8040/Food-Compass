@@ -5,6 +5,7 @@ import nl.fontys.foodcompass.data.model.MapPoint
 import nl.fontys.foodcompass.data.model.PointType
 import nl.fontys.foodcompass.domain.navigation.RoutePolyline
 import nl.fontys.foodcompass.domain.navigation.StepProgress
+import nl.fontys.foodcompass.positioning.BeaconPass
 import nl.fontys.foodcompass.positioning.BeaconProximity
 import nl.fontys.foodcompass.positioning.BeaconReading
 import nl.fontys.foodcompass.positioning.StepDetectionAlgorithm
@@ -112,7 +113,9 @@ class StepTrackingTest {
     private val uuid = "F00DC0DE-5A11-4E7B-9C3A-6F6F64436F6D"
     private val beacons = listOf(Beacon(1, uuid, 1, 1, "Z1", 10), Beacon(2, uuid, 1, 2, "Z2", 20))
     private var now = 0L
-    private fun BeaconProximity.feed(minor: Int, rssi: Int): Beacon? {
+    private fun BeaconProximity.feed(minor: Int, rssi: Int): Beacon? = feedPass(minor, rssi)?.beacon
+
+    private fun BeaconProximity.feedPass(minor: Int, rssi: Int): BeaconPass? {
         now += 200
         return add(BeaconReading(uuid, 1, minor, rssi, now))
     }
@@ -142,6 +145,27 @@ class StepTrackingTest {
         }
         val weak = BeaconProximity(beacons)
         repeat(6) { assertNull(weak.feed(1, -70)) }
+    }
+
+    @Test
+    fun `the pass time is the middle reading, minus the scanner's own smoothing delay`() {
+        val proximity = BeaconProximity(beacons)
+        val pass = (1..3).firstNotNullOfOrNull { proximity.feedPass(1, -58) }!!
+        assertEquals(now - 100, pass.atMillis) // fires on the 2nd reading (200 ms apart): halfway between them
+        val ios = BeaconProximity(beacons, sourceDelayMillis = 500)
+        val late = (1..3).firstNotNullOfOrNull { ios.feedPass(1, -58) }!!
+        assertEquals(now - 100 - 500, late.atMillis)
+    }
+
+    @Test
+    fun `a late beacon fix keeps the steps taken after the pass and learns only from the earlier ones`() {
+        val tracker = StepProgress()
+        tracker.onFix(leg, 0f, 0f)
+        var progress = 0f
+        repeat(7) { progress = tracker.onStep(progress, leg, east) } // 5 steps to the beacon at 4 m, 2 after it
+        val fixed = tracker.onFix(leg, 4f, 0f, stepsAfter = 2, advanceAfter = 1.3f)!!
+        assertEquals(5.3f, fixed, 0.001f) // not pulled back to the beacon
+        assertTrue("learned ${tracker.stepLength}", tracker.stepLength > StepProgress.DEFAULT_STEP_METRES) // 0.8 m/step
     }
 
     @Test
