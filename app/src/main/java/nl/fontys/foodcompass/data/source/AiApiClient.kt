@@ -41,7 +41,7 @@ data class AiIngredient(
 
 class AiApiClient(
     private val authRepository: FirebaseAuthRepository,
-    private val baseUrl: String = "https://storeserver.taild62fca.ts.net:8443",
+    private val baseUrl: String = "https://appserver.taild62fca.ts.net",
 ) {
     suspend fun processRecipe(recipe: String, storeId: Int): List<AiIngredient> {
         val instagram = instagramRecipeUrl(recipe)
