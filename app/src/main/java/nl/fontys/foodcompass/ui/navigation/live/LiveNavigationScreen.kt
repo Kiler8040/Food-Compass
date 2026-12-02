@@ -1,5 +1,6 @@
 package nl.fontys.foodcompass.ui.navigation.live
 
+import androidx.compose.foundation.layout.height
 import android.speech.tts.TextToSpeech
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -334,7 +335,7 @@ fun LiveNavigationScreen(state: NavigationUiState, viewModel: NavigationViewMode
                     userY = controller.userY,
                     userHeading = controller.heading,
                     showPuck = controller.mode != ViewMode.POV,
-                    puckConfident = state.positionConfident || controller.walking || controller.tracking || controller.progress > 0f,
+                    puckConfident = state.positionConfident || controller.previewing || controller.tracking || controller.customerProgress > 0f,
                     seconds = controller.seconds,
                 ),
                 text,
@@ -616,16 +617,16 @@ private fun PositionChip(
 ) {
     val estimate = state.positioning
     val zone = state.positioningZone?.name
-    // Without a signal the dot still moves with the steps, so only suggest the demo walk without them.
-    val fallback = if (stepsOn) "walk to move the dot" else "press ▶ to demo walk"
+    // Without a signal the dot still moves with the steps; without steps the customer taps "I'm here".
+    val fallback = if (stepsOn) "walk to move the dot" else "tap I'm here at each stop"
     val (dot, label) = when {
-        controller.walking -> RouteBlue to "Demo walk · simulated, not your position"
+        controller.previewing -> RouteBlue to "Route preview · not your position"
         estimate.status == PositioningStatus.CONFIRMED -> RouteBlue to "${zone ?: "In store"} · " + if (state.simulate) "simulated beacons" else "live beacons"
         estimate.status == PositioningStatus.MANUAL -> RouteBlue to "${zone ?: "Zone"} · picked by you"
         estimate.status == PositioningStatus.UNCERTAIN -> Color(0xFFF9AB00) to "Position uncertain · $fallback"
         else -> Color(0xFF9AA0A6) to "No beacon signal · $fallback"
     }.let { (dot, text) ->
-        val withSteps = if (stepsOn && !controller.walking) "$text · ${controller.steps} steps" else text
+        val withSteps = if (stepsOn && !controller.previewing) "$text · ${controller.steps} steps" else text
         dot to when {
             !compassOn -> withSteps
             compassReliable -> "$withSteps · compass"
@@ -668,7 +669,7 @@ private fun EtaBar(
     val plan = state.plan
     val legLength = controller.leg?.length ?: 0f
     val laterMetres = if (state.allHandled) 0f else plan?.stops.orEmpty().drop(1).sumOf { it.distanceFromPrevious.toDouble() }.toFloat()
-    val remaining = (legLength - controller.progress).coerceAtLeast(0f) + laterMetres
+    val remaining = (legLength - controller.customerProgress).coerceAtLeast(0f) + laterMetres
     val items = plan?.stops.orEmpty().flatMap { s -> s.items.map { it.item } }
     val seconds = ShoppingTimeEstimator.estimateSeconds(remaining, items, state.pace)
     val arrival = LocalTime.now().plusSeconds(seconds.toLong()).format(DateTimeFormatter.ofPattern("HH:mm", Locale.getDefault()))
@@ -704,17 +705,32 @@ private fun EtaBar(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                val canPreview = controller.leg != null && (controller.previewing || !controller.arrived)
                 Surface(
-                    onClick = controller::toggleWalking,
-                    shape = CircleShape,
-                    color = RouteBlue,
-                    modifier = Modifier.size(46.dp),
+                    onClick = controller::togglePreview,
+                    enabled = canPreview,
+                    shape = RoundedCornerShape(50),
+                    color = if (canPreview) RouteBlue else RouteBlue.copy(alpha = 0.4f),
+                    modifier = Modifier.height(46.dp),
                 ) {
-                    Box(contentAlignment = Alignment.Center) {
+                    Row(
+                        Modifier.padding(horizontal = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
                         Icon(
-                            if (controller.walking) NavIcons.Pause else Icons.Default.PlayArrow,
-                            contentDescription = if (controller.walking) "Pause demo walk" else "Start demo walk",
+                            if (controller.previewing) NavIcons.Stop else NavIcons.Visibility,
+                            contentDescription = null,
                             tint = Color.White,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Text(
+                            if (controller.previewing) "Stop" else "Preview",
+                            color = Color.White,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.semantics {
+                                contentDescription = if (controller.previewing) "Stop route preview" else "Preview the route to the next stop"
+                            },
                         )
                     }
                 }

@@ -217,6 +217,23 @@ class PositioningAccuracyTest {
         assertTrue("backdrop", demoBackdropFor(store) != null) // the drawn map still recognises the layout
     }
 
+    @Test
+    fun `the route preview shows the way and returns to the customer, whose steps still count`() {
+        val controller = LiveNavController(StoreScene(serverStore))
+        controller.setLeg("a", RoutePolyline(listOf(p(1, 0f, 0f), p(2, 5f, 0f))))
+        controller.onStep(nowMillis = 100) // the customer really walked one step
+        controller.togglePreview()
+        assertTrue(controller.previewing)
+        repeat(60) { controller.step(0.05f) } // 3 s: the preview runs ahead
+        assertTrue("preview at ${controller.progress}", controller.progress > 3f)
+        controller.onStep(nowMillis = 200) // a real step during the preview
+        assertEquals(2 * 0.65f, controller.customerProgress, 0.01f)
+        assertFalse(controller.arrived) // the preview reaching the stop is not an arrival
+        repeat(80) { controller.step(0.05f) } // reaches the stop, holds, comes back
+        assertFalse(controller.previewing)
+        assertEquals(controller.customerProgress, controller.progress, 0.001f)
+    }
+
     // --- CSV recorder ---------------------------------------------------------------------------
 
     @Test

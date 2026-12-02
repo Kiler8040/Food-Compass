@@ -27,15 +27,24 @@ enum class ViewMode(val label: String) {
 
 /**
  * State of the live navigation camera: where the customer is along the current leg, the
- * smoothed position/heading, view mode, free-look offsets from gestures and the demo walk.
+ * smoothed position/heading, view mode, free-look offsets from gestures and the route preview.
  * All fields are Compose state so the Canvas redraws every frame without recomposing the UI.
+ *
+ * The dot follows the customer's real movement (steps, beacon passes, zone changes). "Preview"
+ * flies the dot along the route to the next stop and then back to where the customer really is;
+ * the real movement keeps being tracked meanwhile.
  */
 class LiveNavController(private val scene: StoreScene) {
     var mode by mutableStateOf(ViewMode.FOLLOW)
         private set
+    /** Where the dot is drawn along the leg: the customer's own position, or the preview. */
     var progress by mutableFloatStateOf(0f)
         private set
-    var walking by mutableStateOf(false)
+    /** Where the customer really is along the leg (steps, beacons), also during a preview. */
+    var customerProgress by mutableFloatStateOf(0f)
+        private set
+    /** The route preview is running: the dot shows the way ahead, not the customer. */
+    var previewing by mutableStateOf(false)
         private set
     var seconds by mutableFloatStateOf(0f)
         private set
@@ -58,7 +67,7 @@ class LiveNavController(private val scene: StoreScene) {
      */
     var compassHeading by mutableStateOf<Float?>(null)
 
-    /** Steps counted by the phone in this navigation (real movement, not the demo walk). */
+    /** Steps counted by the phone in this navigation (real movement, not the preview). */
     var steps by mutableIntStateOf(0)
         private set
     /** [seconds] at the last step or beacon pass; the dot counts as "live" for a while after it. */
@@ -81,14 +90,20 @@ class LiveNavController(private val scene: StoreScene) {
     private var pitchOffset by mutableFloatStateOf(0f)
     private var zoom by mutableFloatStateOf(1f)
     private var recentering = false
-    private var resumeWalking = false
+    private var previewHold = 0f
     private var legKey: String? = null
     private var blendFrom: CameraPose? = null
     private var blendT = 0f
 
     val freeLook: Boolean get() = abs(yawOffset) > 0.03f || abs(pitchOffset) > 0.03f || abs(zoom - 1f) > 0.03f
 
-    val arrived: Boolean get() = leg?.let { progress >= it.length - ARRIVE_METRES } ?: false
+    val arrived: Boolean get() = leg?.let { customerProgress >= it.length - ARRIVE_METRES } ?: false
+
+    /** Moves the customer's own position; the drawn dot follows unless a preview is running. */
+    private fun setCustomer(value: Float) {
+        customerProgress = value
+        if (!previewing) progress = value
+    }
 
     /** New leg from the planner (after Picked/Skip or a beacon update). The customer is at its start. */
     fun setLeg(key: String, polyline: RoutePolyline) {
@@ -97,6 +112,8 @@ class LiveNavController(private val scene: StoreScene) {
         legKey = key
         leg = polyline
         progress = 0f
+        customerProgress = 0f
+        previewing = false
         stepProgress.onNewLeg()
         recentSteps.clear()
         val (x, y) = polyline.pointAt(0f)
@@ -105,10 +122,6 @@ class LiveNavController(private val scene: StoreScene) {
             userY = y
             polyline.headingAt(0f)?.let { heading = it; routeHeading = it }
         }
-        if (resumeWalking && polyline.length > ARRIVE_METRES) {
-            walking = true
-            resumeWalking = false
-        }
     }
 
     fun clearLeg() {
@@ -116,27 +129,33 @@ class LiveNavController(private val scene: StoreScene) {
         legKey = null
     }
 
-    fun toggleWalking() {
-        if (walking) {
-            walking = false
-            resumeWalking = false
-        } else {
-            walking = true
-            resumeWalking = true
-            if (arrived) walking = false // nothing left to walk on this leg; resume on the next one
+    /** Starts the route preview (from where the customer is to the next stop), or stops it. */
+    fun togglePreview() {
+        if (previewing) {
+            endPreview()
+            return
         }
+        val current = leg ?: return
+        if (customerProgress >= current.length - ARRIVE_METRES) return
+        progress = customerProgress
+        previewHold = 0f
+        previewing = true
+    }
+
+    private fun endPreview() {
+        previewing = false
+        progress = customerProgress // the dot glides back to the customer
     }
 
     /**
      * The phone detected a real step: the dot moves along the leg (forward, back or not at all,
-     * depending on where the phone points). Ignored during the demo walk.
+     * depending on where the phone points). Also counted during a preview.
      */
     fun onStep(nowMillis: Long = System.currentTimeMillis()) {
-        if (walking) return
         val current = leg ?: return
-        val before = progress
-        progress = stepProgress.onStep(progress, current, compassHeading)
-        recentSteps.addLast(nowMillis to (progress - before))
+        val before = customerProgress
+        setCustomer(stepProgress.onStep(customerProgress, current, compassHeading))
+        recentSteps.addLast(nowMillis to (customerProgress - before))
         while (recentSteps.size > 1 && nowMillis - recentSteps.first().first > STEP_HISTORY_MILLIS) recentSteps.removeFirst()
         steps++
         lastMovementAt = seconds
@@ -147,14 +166,13 @@ class LiveNavController(private val scene: StoreScene) {
      * (removes drift), plus the steps taken since that moment – the pass is detected a little late.
      */
     fun onBeaconPass(x: Float, y: Float, atMillis: Long = System.currentTimeMillis()) {
-        if (walking) return
         val current = leg ?: return
         val later = recentSteps.filter { it.first > atMillis }
-        progress = stepProgress.onFix(
+        setCustomer(stepProgress.onFix(
             current, x, y,
             stepsAfter = later.size,
             advanceAfter = later.sumOf { it.second.toDouble() }.toFloat(),
-        ) ?: return
+        ) ?: return)
         beaconFixes++
         lastMovementAt = seconds
     }
@@ -167,20 +185,19 @@ class LiveNavController(private val scene: StoreScene) {
      * to learn the step length. Returns true when the dot moved.
      */
     fun onAreaConfirmed(inArea: (x: Float, y: Float) -> Boolean): Boolean {
-        if (walking) return false
         val current = leg ?: return false
-        val (x, y) = current.pointAt(progress)
+        val (x, y) = current.pointAt(customerProgress)
         if (inArea(x, y)) return false
         var best: Float? = null
         var d = 0f
         while (true) {
             val (px, py) = current.pointAt(d)
-            if (inArea(px, py) && (best == null || abs(d - progress) < abs(best - progress))) best = d
+            if (inArea(px, py) && (best == null || abs(d - customerProgress) < abs(best - customerProgress))) best = d
             if (d >= current.length) break
             d = (d + AREA_SAMPLE_METRES).coerceAtMost(current.length)
         }
         val target = best ?: return false
-        progress = target
+        setCustomer(target)
         stepProgress.onNewLeg() // the step count since the last beacon pass no longer matches
         recentSteps.clear()
         lastMovementAt = seconds
@@ -220,11 +237,12 @@ class LiveNavController(private val scene: StoreScene) {
         seconds += dt
         val current = leg
         if (current != null) {
-            if (walking) {
-                progress = (progress + dt * WALK_SPEED).coerceAtMost(current.length)
-                if (progress >= current.length - 0.01f) {
-                    walking = false
-                    resumeWalking = true
+            if (previewing) {
+                if (progress < current.length - 0.01f) {
+                    progress = (progress + dt * PREVIEW_SPEED).coerceAtMost(current.length)
+                } else {
+                    previewHold += dt // stay at the stop for a moment, then back to the customer
+                    if (previewHold >= PREVIEW_HOLD_SECONDS) endPreview()
                 }
             }
             val (tx, ty) = current.pointAt(progress)
@@ -298,8 +316,9 @@ class LiveNavController(private val scene: StoreScene) {
     }
 
     companion object {
-        /** Demo walk speed in m/s (a little faster than ShoppingTimeEstimator's 0.9 m/s). */
-        const val WALK_SPEED = 1.05f
+        /** Route preview speed in m/s. */
+        const val PREVIEW_SPEED = 1.8f
+        const val PREVIEW_HOLD_SECONDS = 1.2f
         const val ARRIVE_METRES = 0.35f
         const val BLEND_SECONDS = 0.9f
         const val TRACKING_SECONDS = 4f
