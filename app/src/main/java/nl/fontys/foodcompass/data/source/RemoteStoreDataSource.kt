@@ -14,7 +14,7 @@ import android.util.Log
 class RemoteStoreDataSource(
     private val storeId: Int,
     private val authRepository: FirebaseAuthRepository,
-    private val baseUrl: String = "https://storeserver.taild62fca.ts.net",
+    private val baseUrl: String = "https://appserver.taild62fca.ts.net",
 ) : StoreDataSource {
     override suspend fun loadStore(): Store {
         val token = authRepository.getIdToken()
