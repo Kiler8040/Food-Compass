@@ -61,7 +61,10 @@ class ZoneMap(store: Store) {
             beaconPoints.forEach { (p, z) -> distance[p.id] = 0f; zone[p.id] = z }
             val done = HashSet<Int>()
             while (true) {
-                val current = distance.filterKeys { it !in done }.minByOrNull { it.value } ?: break
+                // Equal distances: lowest point id first, so a point exactly between two beacons
+                // always gets the same zone (same rule as the iOS app).
+                val current = distance.filterKeys { it !in done }.entries
+                    .minWithOrNull(compareBy<Map.Entry<Int, Float>>({ it.value }, { it.key })) ?: break
                 done += current.key
                 neighbours[current.key].orEmpty().forEach { (next, length) ->
                     val d = current.value + length

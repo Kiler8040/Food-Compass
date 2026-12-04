@@ -9,11 +9,11 @@
 --
 -- New positions (x 4.05 = middle of the row, at the end of the left shelf facing the centre
 -- walkway, about 1 m above the floor):
---     beacon minor 1  Zone B1  (4.05, 9.8)   row 1, pickup points 8-11
---     beacon minor 2  Zone B2  (4.05, 7.8)   row 2, pickup points 12-15
---     beacon minor 3  Zone B3  (4.05, 5.8)   row 3, pickup points 16-19
---     beacon minor 4  Zone B4  (4.05, 3.8)   row 4, pickup points 20-23
---     beacon minor 5  Zone B5  (4.05, 1.8)   row 5, pickup points 26-29 (back row)
+--     beacon minor 1  Dairy & Breakfast        (4.05, 9.8)   row 1, pickup points 8-11
+--     beacon minor 2  Fresh Produce            (4.05, 7.8)   row 2, pickup points 12-15
+--     beacon minor 3  Meat & Pantry            (4.05, 5.8)   row 3, pickup points 16-19
+--     beacon minor 4  Coffee, Baking & Sweets  (4.05, 3.8)   row 4, pickup points 20-23
+--     beacon minor 5  Drinks & Frozen          (4.05, 1.8)   row 5, pickup points 26-29 (back row)
 -- The physical beacons must be moved to these spots at the same time; the database and the room
 -- must match, otherwise the app puts the customer in the wrong zone.
 --
@@ -23,8 +23,8 @@
 -- 16-20 -> zone 11-15) does not change; only the zone's start point and anchor move.
 -- The apps (Android, iOS, web) work with the data before and after this script.
 --
--- Table and column names follow GET /api/stores/1/data and "python store_api.py --check", as in
--- the other scripts. Run --check first and adjust a name if it differs. One transaction.
+-- Run AFTER server_store_data.sql (it adds row 5 and the walkway links this file needs).
+-- The zone's x/y in the API come from its start point, so only start_point_id changes. One transaction.
 
 BEGIN;
 
@@ -56,11 +56,15 @@ INSERT INTO navigation_connection (connection_id, store_id, from_point_id, to_po
     (40, 1, 34, 28, 0.75);
 
 -- 4. Each zone starts at (and is anchored on) its new beacon point
-UPDATE zone SET start_point_id = 30, x = 4.05, y = 9.8 WHERE store_id = 1 AND zone_id = 11;
-UPDATE zone SET start_point_id = 31, x = 4.05, y = 7.8 WHERE store_id = 1 AND zone_id = 12;
-UPDATE zone SET start_point_id = 32, x = 4.05, y = 5.8 WHERE store_id = 1 AND zone_id = 13;
-UPDATE zone SET start_point_id = 33, x = 4.05, y = 3.8 WHERE store_id = 1 AND zone_id = 14;
-UPDATE zone SET start_point_id = 34, x = 4.05, y = 1.8 WHERE store_id = 1 AND zone_id = 15;
+UPDATE store_zone SET start_point_id = 30 WHERE store_id = 1 AND zone_id = 11;
+UPDATE store_zone SET start_point_id = 31 WHERE store_id = 1 AND zone_id = 12;
+UPDATE store_zone SET start_point_id = 32 WHERE store_id = 1 AND zone_id = 13;
+UPDATE store_zone SET start_point_id = 33 WHERE store_id = 1 AND zone_id = 14;
+UPDATE store_zone SET start_point_id = 34 WHERE store_id = 1 AND zone_id = 15;
+
+
+-- 5. Every point gets the zone it now lies in
+SELECT food_compass_assign_point_zones(1);
 
 COMMIT;
 

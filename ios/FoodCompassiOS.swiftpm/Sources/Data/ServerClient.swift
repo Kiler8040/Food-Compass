@@ -1,9 +1,10 @@
 import Foundation
 
-/// The team's StoreServer, public through Tailscale Funnel (no VPN needed).
+/// The team's AppServer, public through Tailscale Funnel (no VPN needed): the only public entry
+/// point for the store data and the AI recipe service.
 enum ServerConfig {
-    static let storeBaseURL = URL(string: "https://storeserver.taild62fca.ts.net")!
-    static let aiBaseURL = URL(string: "https://storeserver.taild62fca.ts.net:8443")!
+    static let storeBaseURL = URL(string: "https://appserver.taild62fca.ts.net")!
+    static let aiBaseURL = URL(string: "https://appserver.taild62fca.ts.net")!
     static let storeId = 1
 }
 
@@ -31,14 +32,12 @@ private func checkStatus(_ response: URLResponse, _ what: String) throws {
 enum StoreSource: Sendable, Equatable {
     case server
     case savedCopy(Date)
-    case snapshot
 
     var label: String {
         switch self {
         case .server: return "Live server data"
         case .savedCopy(let date):
             return "Offline – saved copy from " + date.formatted(date: .abbreviated, time: .shortened)
-        case .snapshot: return "Offline – built-in snapshot (24 Nov 2026)"
         }
     }
 
@@ -46,8 +45,8 @@ enum StoreSource: Sendable, Equatable {
 }
 
 /**
- * Loads the authoritative store: live server → last good copy saved on this Mac → snapshot
- * bundled in the app (same server ids, so lists and routes stay valid offline).
+ * Loads the store: live server → last good copy saved on this phone. The app has no store data
+ * of its own, so the very first start needs the server.
  */
 enum StoreLoader {
     private static var cacheURL: URL {
@@ -67,12 +66,19 @@ enum StoreLoader {
 
     static func fetchFromServer() async throws -> Store {
         // Same as Android: the anonymous Firebase user's ID token goes with every server request.
-        let token = try await FirebaseAuth.shared.idTokenValue()
-        var request = URLRequest(url: ServerConfig.storeBaseURL.appendingPathComponent("api/stores/\(ServerConfig.storeId)/data"))
-        request.timeoutInterval = 15
-        request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        let (data, response) = try await session.data(for: request)
+        // Whole store in one response: layout, products, stock with expiry dates and discounts.
+        func get(_ token: String) async throws -> (Data, URLResponse) {
+            var request = URLRequest(url: ServerConfig.storeBaseURL.appendingPathComponent("api/stores/\(ServerConfig.storeId)/data-v2"))
+            request.timeoutInterval = 15
+            request.setValue("application/json", forHTTPHeaderField: "Accept")
+            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+            return try await session.data(for: request)
+        }
+        var (data, response) = try await get(try await FirebaseAuth.shared.idTokenValue())
+        if (response as? HTTPURLResponse)?.statusCode == 401 {
+            // Token rejected: get a fresh one and try once more.
+            (data, response) = try await get(try await FirebaseAuth.shared.idTokenValue(forceRefresh: true))
+        }
         try checkStatus(response, "Store server")
         let store = try decode(data)
         try? data.write(to: cacheURL, options: .atomic)
@@ -89,11 +95,8 @@ enum StoreLoader {
                 let attributes = try? FileManager.default.attributesOfItem(atPath: cacheURL.path)
                 return (store, .savedCopy(attributes?[.modificationDate] as? Date ?? Date()))
             }
-            if let url = FoodCompassResources.snapshotURL,
-               let data = try? Data(contentsOf: url), let store = try? decode(data) {
-                return (store, .snapshot)
-            }
-            throw error
+            throw StoreDataError("The store server cannot be reached and there is no saved copy yet. "
+                                 + "Connect to the internet and try again.")
         }
     }
 }
@@ -218,15 +221,5 @@ enum ZoneReporter {
     static func report(storeId: Int, estimate: ZoneEstimate) {
         let zone = estimate.zoneId.map { "\"\($0)\"" } ?? "null"
         NSLog("ZoneReporter {\"storeId\":\(storeId),\"zoneId\":\(zone),\"status\":\"\(estimate.status.rawValue)\",\"timestamp\":\(estimate.timestampMillis)}")
-    }
-}
-
-/// Files bundled with the app.
-enum FoodCompassResources {
-    /// Server response of 24 Nov 2026, used when the server and the saved copy are unavailable.
-    static var snapshotURL: URL? {
-        // Xcode copies the resource into the app itself; Bundle.module is the fallback.
-        Bundle.main.url(forResource: "store_snapshot", withExtension: "json")
-            ?? Bundle.module.url(forResource: "store_snapshot", withExtension: "json")
     }
 }

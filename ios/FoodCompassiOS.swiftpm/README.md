@@ -15,7 +15,8 @@ planning, recipe matching, deals and 3D live navigation. iPhone-specific:
   view flies the dot along the route to the next stop and then back to where you really are; your
   own steps keep being counted meanwhile.
 * **Home with a bottom menu** (Home · Deals · Recipe · My list), near-expiry deals and a store map.
-  While the server sends no expiry dates/discounts, the deals are sample offers and are labelled so.
+  All store data (zones, map, products, stock, offers) comes from the store server; the app adds
+  nothing of its own. Offers appear only when the server sends deliveries with a discount.
 
 ## Run it on your iPhone
 
@@ -51,7 +52,7 @@ Sources/UI/           SwiftUI screens; UI/Live = 3D live navigation
 - **Firebase anonymous sign-in** (`Data/FirebaseAuth.swift`): the app signs in anonymously in the
   Android app's Firebase project through the Firebase Auth REST API (no Firebase SDK) and sends the
   ID token as `Authorization: Bearer …` to the store server and the AI server. The refresh token is
-  kept in the Keychain. If sign-in fails, the store comes from the saved copy or the snapshot.
+  kept in the Keychain. If sign-in fails, the store comes from the last saved copy.
 - **AI v2 recipes** (`UI/RecipeView.swift`): requests use `input_type` and `response_version: 2`.
   Matches above 0.7 are selected; otherwise the shopper picks one of up to three candidates
   (similarity shown) or taps *Skip ingredient*. Products are only added when every orange row is

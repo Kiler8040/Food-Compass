@@ -23,6 +23,9 @@ data class MapPoint(
 /** A walkable connection between two points. Connections are walkable in both directions. */
 data class Connection(val id: Int, val from: Int, val to: Int, val distance: Float)
 
+/** Category of a product the store server sends without one. */
+const val UNCATEGORIZED = "Uncategorized"
+
 data class Zone(
     val id: String,
     val name: String,
@@ -35,6 +38,8 @@ data class Zone(
     /** Where the zone name is drawn on the map (metres); null = centred along the top of the zone. */
     val labelX: Float? = null,
     val labelY: Float? = null,
+    /** What is sold in this zone, from the store server. */
+    val description: String? = null,
 ) {
     fun contains(px: Float, py: Float): Boolean =
         width > 0f && height > 0f && px >= x && px <= x + width && py >= y && py <= y + height
@@ -70,7 +75,14 @@ data class Product(
     val pairsWith: List<Int>,
     /** Products that can replace this one (used for discounted near-expiry alternatives). */
     val substitutes: List<Int> = emptyList(),
-)
+    /**
+     * Pieces that can still be sold (expired stock is not counted), from the store server.
+     * Null when the server does not send stock.
+     */
+    val stock: Int? = null,
+) {
+    val soldOut: Boolean get() = stock == 0
+}
 
 /** Expiry dates are stored per batch: two batches of the same product can expire on different days. */
 data class ProductBatch(
@@ -115,8 +127,8 @@ data class Store(
     val products: List<Product>,
     val batches: List<ProductBatch>,
     val beacons: List<Beacon>,
-    /** True when [batches] are the app's sample offers because the store sent no expiry/discount data. */
-    val dealsAreSamples: Boolean = false,
+    /** Set when the store server could not be reached and a saved copy is shown, e.g. "Offline – saved copy from …". */
+    val offlineNote: String? = null,
 ) {
     val pointsById: Map<Int, MapPoint> = points.associateBy { it.id }
     val productsById: Map<Int, Product> = products.associateBy { it.id }
@@ -127,6 +139,17 @@ data class Store(
     fun shelfOf(product: Product): MapPoint? = pointsById[product.shelfPointId]
     fun beaconPointFor(zoneId: String): Int? = beacons.firstOrNull { it.zoneId == zoneId }?.pointId
     fun zoneAt(x: Float, y: Float): Zone? = zones.firstOrNull { it.contains(x, y) }
+
+    /**
+     * Zone for a tap on the map: the zone under the finger, otherwise the closest zone.
+     * Zones from the store server are often only an anchor point without a size, so a tap
+     * would otherwise never hit them.
+     */
+    fun zoneNearest(x: Float, y: Float): Zone? = zoneAt(x, y) ?: zones.minByOrNull { zone ->
+        val dx = maxOf(zone.x - x, 0f, x - (zone.x + zone.width))
+        val dy = maxOf(zone.y - y, 0f, y - (zone.y + zone.height))
+        dx * dx + dy * dy
+    }
 }
 
 /** One line on the customer's shopping list. */

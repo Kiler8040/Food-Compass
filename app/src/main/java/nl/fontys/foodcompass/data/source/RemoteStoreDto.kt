@@ -8,11 +8,15 @@ import nl.fontys.foodcompass.data.model.MapPoint
 import nl.fontys.foodcompass.data.model.PointType
 import nl.fontys.foodcompass.data.model.Product
 import nl.fontys.foodcompass.data.model.ProductBatch
+import nl.fontys.foodcompass.data.model.Rect
+import nl.fontys.foodcompass.data.model.Side
 import nl.fontys.foodcompass.data.model.Store
+import nl.fontys.foodcompass.data.model.UNCATEGORIZED
+import nl.fontys.foodcompass.data.model.Wall
 import nl.fontys.foodcompass.data.model.Zone
 import java.time.LocalDate
 
-/** Wire format of GET /api/stores/{id}/data, separate from the bundled demo format. */
+/** Wire format of GET /api/stores/{id}/data-v2 (the old /data has the same shape without stock). */
 @Serializable
 data class RemoteStoreDto(
     val store: RemoteStoreInfoDto,
@@ -21,8 +25,13 @@ data class RemoteStoreDto(
     val products: List<RemoteProductDto>,
     @SerialName("navigation_points") val points: List<RemotePointDto>,
     @SerialName("navigation_connections") val connections: List<RemoteConnectionDto> = emptyList(),
-    /** Optional: near-expiry stock. Without it the app shows its own sample offers (SampleDeals). */
-    val batches: List<RemoteBatchDto> = emptyList(),
+    /**
+     * Stock that can still be sold, one row per delivery, with expiry date and discount. Null when the
+     * server does not send stock; the app then shows no offers and no stock.
+     */
+    val batches: List<RemoteBatchDto>? = null,
+    @SerialName("shelf_units") val shelfUnits: List<RemoteShelfUnitDto> = emptyList(),
+    val walls: List<RemoteWallDto> = emptyList(),
     @SerialName("_missing") val missing: List<String> = emptyList(),
 )
 
@@ -42,6 +51,15 @@ data class RemoteZoneDto(
     @SerialName("start_point_id") val startPointId: Int,
     val x: Float,
     val y: Float,
+    val description: String? = null,
+    /** "#RRGGBB" */
+    val color: String? = null,
+    @SerialName("area_x") val areaX: Float? = null,
+    @SerialName("area_y") val areaY: Float? = null,
+    @SerialName("area_width") val areaWidth: Float? = null,
+    @SerialName("area_height") val areaHeight: Float? = null,
+    @SerialName("label_x") val labelX: Float? = null,
+    @SerialName("label_y") val labelY: Float? = null,
 )
 
 @Serializable
@@ -83,20 +101,45 @@ data class RemoteProductDto(
     val price: Double,
     val unit: String? = null,
     @SerialName("pickup_point_id") val pickupPointId: Int,
+    val keywords: List<String> = emptyList(),
+    val substitutes: List<Int> = emptyList(),
+    @SerialName("pairs_with") val pairsWith: List<Int> = emptyList(),
+    /** Stock that can still be sold; only meaningful when the response has batches. */
+    val quantity: Int? = null,
 )
 
 /**
- * Proposed contract for the server team (one row per delivery of a product), e.g.
- * {"batch_id": 7, "product_id": 1, "expiry_date": "2026-11-30", "quantity": 6, "discount_percent": 35}
+ * One delivery of a product that can still be sold, e.g.
+ * {"batch_id": 7, "product_id": 1, "expiry_date": "2026-11-30", "quantity": 6, "discount_percent": 35}.
+ * discount_percent is the discount the database worked out from the expiry date.
  */
 @Serializable
 data class RemoteBatchDto(
     @SerialName("batch_id") val id: Int,
     @SerialName("product_id") val productId: Int,
-    @SerialName("expiry_date") val expiryDate: String,
+    /** Null for a delivery that does not expire; such a delivery is never a near-expiry offer. */
+    @SerialName("expiry_date") val expiryDate: String? = null,
     val quantity: Int,
-    @SerialName("discount_percent") val discountPercent: Int = 0,
+    @SerialName("discount_percent") val discountPercent: Int? = null,
 )
+
+@Serializable
+data class RemoteShelfUnitDto(
+    val x: Float,
+    val y: Float,
+    val width: Float,
+    val height: Float,
+    val label: String? = null,
+    /** N, E, S or W: the side customers take products from. */
+    val front: String? = null,
+)
+
+@Serializable
+data class RemoteWallDto(val x1: Float, val y1: Float, val x2: Float, val y2: Float)
+
+/** "#43A047" → 0xFF43A047; null or invalid → the neutral zone colour. */
+internal fun zoneColor(hex: String?): Long =
+    hex?.removePrefix("#")?.takeIf { it.length == 6 }?.toLongOrNull(16)?.let { 0xFF000000L or it } ?: 0xFF64748BL
 
 fun RemoteStoreDto.toDomain(): Store {
     require(store.width > 0 && store.height > 0 && store.width.isFinite() && store.height.isFinite()) {
@@ -154,19 +197,37 @@ fun RemoteStoreDto.toDomain(): Store {
         imagePath = null, width = store.width, height = store.height,
         entrancePointId = entrance.id, checkoutPointId = checkout.id,
         beaconMajor = majors.singleOrNull() ?: store.id,
-        // Only a zone anchor is known; do not invent coverage rectangles.
-        zones = zones.map { Zone(it.id.toString(), it.name, 0xFF64748BL,
-            it.x, it.y, 0f, 0f, it.x, it.y) },
-        shelfUnits = emptyList(), walls = emptyList(), points = mappedPoints,
+        // The zone area comes from the server; without it only the anchor is known (no invented rectangle).
+        zones = zones.map { z ->
+            val hasArea = z.areaX != null && z.areaY != null && (z.areaWidth ?: 0f) > 0f && (z.areaHeight ?: 0f) > 0f
+            Zone(
+                id = z.id.toString(), name = z.name, color = zoneColor(z.color),
+                x = if (hasArea) z.areaX!! else z.x, y = if (hasArea) z.areaY!! else z.y,
+                width = if (hasArea) z.areaWidth!! else 0f, height = if (hasArea) z.areaHeight!! else 0f,
+                labelX = z.labelX ?: z.x, labelY = z.labelY ?: z.y, description = z.description,
+            )
+        },
+        shelfUnits = shelfUnits.map { r ->
+            Rect(r.x, r.y, r.width, r.height, r.label,
+                r.front?.uppercase()?.let { f -> Side.entries.firstOrNull { it.name == f } })
+        },
+        walls = walls.map { Wall(it.x1, it.y1, it.x2, it.y2) },
+        points = mappedPoints,
         connections = if ("navigation_connection" in missing) emptyList()
             else connections.map { Connection(it.id, it.from, it.to, it.distance) },
         products = products.map { p ->
-            Product(p.id, p.name, p.category ?: "Uncategorized", p.price,
-                p.unit.orEmpty(), p.pickupPointId, emptyList(), emptyList())
+            Product(
+                id = p.id, name = p.name, category = p.category?.takeIf { it.isNotBlank() } ?: UNCATEGORIZED,
+                price = p.price, unit = p.unit.orEmpty(), shelfPointId = p.pickupPointId,
+                keywords = p.keywords, pairsWith = p.pairsWith, substitutes = p.substitutes,
+                // Stock is only trusted when the server sends its deliveries (batches) as well.
+                stock = if (batches != null) (p.quantity ?: 0).coerceAtLeast(0) else null,
+            )
         },
-        batches = batches.map { b ->
+        batches = batches.orEmpty().mapNotNull { b ->
             require(products.any { it.id == b.productId }) { "Batch ${b.id} has unknown product ${b.productId}" }
-            ProductBatch("S${b.id}", b.productId, LocalDate.parse(b.expiryDate), b.quantity, b.discountPercent.coerceIn(0, 100))
+            val expiry = b.expiryDate ?: return@mapNotNull null
+            ProductBatch("S${b.id}", b.productId, LocalDate.parse(expiry), b.quantity, (b.discountPercent ?: 0).coerceIn(0, 100))
         },
         beacons = mappedBeacons,
     )

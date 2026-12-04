@@ -23,7 +23,9 @@ actor FirebaseAuth {
     }()
 
     /// A valid ID token; signs in anonymously the first time.
-    func idTokenValue() async throws -> String {
+    /// [forceRefresh] = true after the server rejected the token (HTTP 401).
+    func idTokenValue(forceRefresh: Bool = false) async throws -> String {
+        if forceRefresh { idToken = nil }
         if let idToken, Date() < expiresAt.addingTimeInterval(-60) { return idToken }
         if let pending { return try await pending.value }
         let task = Task { try await self.signIn() }

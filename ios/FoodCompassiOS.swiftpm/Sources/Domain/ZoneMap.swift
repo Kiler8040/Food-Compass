@@ -63,7 +63,10 @@ struct ZoneMap: Sendable {
         var zone: [Int: String] = [:]
         for (p, z) in beaconPoints { distance[p.id] = 0; zone[p.id] = z }
         var done = Set<Int>()
-        while let current = distance.filter({ !done.contains($0.key) }).min(by: { $0.value < $1.value }) {
+        // Equal distances: lowest point id first, so a point exactly between two beacons always gets
+        // the same zone (Dictionary order changes on every launch).
+        while let current = distance.filter({ !done.contains($0.key) })
+            .min(by: { $0.value != $1.value ? $0.value < $1.value : $0.key < $1.key }) {
             done.insert(current.key)
             for (next, length) in neighbours[current.key] ?? [] {
                 let d = current.value + length

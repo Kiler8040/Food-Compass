@@ -75,17 +75,17 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import nl.fontys.foodcompass.data.model.Product
 import nl.fontys.foodcompass.domain.deals.Deal
 import nl.fontys.foodcompass.ui.components.DealBadge
 import nl.fontys.foodcompass.ui.components.EmptyState
 import nl.fontys.foodcompass.ui.components.QuantityStepper
 import nl.fontys.foodcompass.ui.components.SectionTitle
 import nl.fontys.foodcompass.ui.components.ZoneLabel
-import nl.fontys.foodcompass.ui.components.categoryEmoji
 import nl.fontys.foodcompass.ui.components.euro
 import nl.fontys.foodcompass.ui.components.formatMinutes
 import nl.fontys.foodcompass.ui.components.metres
-import nl.fontys.foodcompass.ui.components.productEmoji
+import nl.fontys.foodcompass.ui.components.productIcon
 import nl.fontys.foodcompass.ui.navigation.live.NavIcons
 import nl.fontys.foodcompass.ui.theme.DealOrange
 import nl.fontys.foodcompass.ui.theme.DealOrangeContainer
@@ -236,7 +236,7 @@ private fun HomeTabContent(
             item {
                 SectionHeader(
                     title = "Save food, save money",
-                    subtitle = "Expires soon, so it's cheaper today" + if (state.dealsAreSamples) " · sample offers" else "",
+                    subtitle = "Expires soon, so it's cheaper today",
                     action = "See all",
                 ) { onTab(HomeTab.DEALS) }
             }
@@ -256,15 +256,15 @@ private fun HomeTabContent(
             item { SectionHeader("Shop by category") }
             item {
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(state.categories, key = { it }) { category ->
+                    items(state.categories, key = { it.name }) { category ->
                         Surface(
-                            onClick = { onSearch(category) },
+                            onClick = { onSearch(category.name) },
                             shape = RoundedCornerShape(50),
                             color = MaterialTheme.colorScheme.surfaceContainerLowest,
                             modifier = Modifier.border(1.dp, Color(0xFFC8E6C9), RoundedCornerShape(50)),
                         ) {
                             Text(
-                                "${categoryEmoji(category)}  $category",
+                                "${category.icon}  ${category.name}",
                                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                                 style = MaterialTheme.typography.labelLarge,
                             )
@@ -346,6 +346,9 @@ private fun HomeHeader(state: ShoppingListUiState, onSearch: () -> Unit, onClear
                     )
                 }
             }
+        }
+        state.offlineNote?.let { note ->
+            Text(note, color = HeaderText, style = MaterialTheme.typography.labelMedium)
         }
         Text(greeting, color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
         Text(
@@ -461,7 +464,7 @@ private fun DealTile(deal: Deal, inList: Boolean, modifier: Modifier = Modifier,
         border = androidx.compose.foundation.BorderStroke(1.dp, DealOrangeContainer),
     ) {
         Box(Modifier.fillMaxWidth().height(84.dp).background(Color(0xFFFFF3E0)), contentAlignment = Alignment.Center) {
-            Text(productEmoji(deal.product.name, deal.product.category), fontSize = 40.sp)
+            Text(productIcon(deal.product), fontSize = 40.sp)
             Surface(
                 color = DealOrange,
                 contentColor = Color.White,
@@ -513,17 +516,17 @@ private fun DealTile(deal: Deal, inList: Boolean, modifier: Modifier = Modifier,
 }
 
 @Composable
-private fun ProductPicture(name: String, category: String, size: Int = 40) {
+private fun ProductPicture(product: Product, size: Int = 40) {
     Box(
         Modifier.size(size.dp).background(TileGreen, RoundedCornerShape(12.dp)),
         contentAlignment = Alignment.Center,
-    ) { Text(productEmoji(name, category), fontSize = (size / 2).sp) }
+    ) { Text(productIcon(product), fontSize = (size / 2).sp) }
 }
 
 @Composable
 private fun CompactRow(row: ListRow) {
     Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        ProductPicture(row.product.name, row.product.category, size = 36)
+        ProductPicture(row.product, size = 36)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(row.product.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
@@ -560,18 +563,6 @@ private fun DealsTabContent(state: ShoppingListUiState, viewModel: ShoppingListV
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            if (state.dealsAreSamples) {
-                item(span = { GridItemSpan(maxLineSpan) }) {
-                    Surface(color = DealOrangeContainer, contentColor = Color(0xFF4E1A00), shape = RoundedCornerShape(12.dp)) {
-                        Text(
-                            "Sample offers: the store server does not send expiry dates and discounts yet. " +
-                                "Real offers replace these as soon as it does.",
-                            style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.padding(12.dp),
-                        )
-                    }
-                }
-            }
             items(state.allDeals, key = { it.batch.id }) { deal ->
                 DealTile(deal, inList = deal.product.id in state.inList) { viewModel.add(deal.product.id) }
             }
@@ -652,7 +643,7 @@ private fun ListTabContent(
 private fun ListRowCard(row: ListRow, onIncrease: () -> Unit, onDecrease: () -> Unit, onRemove: () -> Unit) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            ProductPicture(row.product.name, row.product.category)
+            ProductPicture(row.product)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(row.product.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
@@ -662,6 +653,9 @@ private fun ListRowCard(row: ListRow, onIncrease: () -> Unit, onDecrease: () -> 
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 ZoneLabel(row.zone, row.shelfName, Modifier.padding(top = 2.dp))
+                if (row.product.soldOut) {
+                    Text("Sold out", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.error)
+                }
                 row.item.recipeAmountLabel?.let {
                     Text("Recipe amount: $it", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                 }

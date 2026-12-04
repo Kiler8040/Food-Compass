@@ -143,6 +143,12 @@ fun RecipeScreen(viewModel: RecipeViewModel, onBack: () -> Unit, sharedUrl: Stri
                 }
             }
 
+            state.notice?.let { notice ->
+                item {
+                    Text(notice, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+
             state.rows?.let { rows ->
                 item {
                     SectionTitle(

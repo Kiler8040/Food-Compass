@@ -77,7 +77,7 @@ fun StoreMap(
             runCatching { context.assets.open(path).use { BitmapFactory.decodeStream(it)?.asImageBitmap() } }.getOrNull()
         }
     }
-    // Decorative rectangles use current server anchors, not the previous demo geometry.
+    // Layout drawn from the server's points while the server sends no shapes of its own.
     val demoBackdrop = remember(store) { demoBackdropFor(store) }
     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
         initialValue = 0.6f,
@@ -104,7 +104,10 @@ fun StoreMap(
                 if (onZoneTap != null) {
                     detectTapGestures { tap ->
                         val scale = size.width / store.width
-                        store.zoneAt(tap.x / scale, tap.y / scale)?.let { onZoneTap(it.id) }
+                        val x = tap.x / scale
+                        val y = tap.y / scale
+                        (demoBackdrop?.bands?.firstOrNull { it.contains(x, y) } ?: store.zoneNearest(x, y))
+                            ?.let { onZoneTap(it.id) }
                     }
                 }
             },
@@ -121,7 +124,7 @@ fun StoreMap(
             drawImage(it, dstOffset = IntOffset.Zero, dstSize = IntSize(size.width.toInt(), size.height.toInt()))
         }
 
-        // Bands are inferred from current zone anchors, not measured BLE coverage.
+        // Bands are inferred from the zone anchors, not measured BLE coverage.
         demoBackdrop?.bands?.forEach { band ->
             drawRect(
                 color = Color(band.color).copy(alpha = 0.12f),
@@ -188,6 +191,19 @@ fun StoreMap(
         }
 
         // Walls (outer walls with the entrance / exit openings, partitions)
+        // Another store without shelf shapes: every pickup point is drawn as a small square.
+        if (demoBackdrop == null && store.shelfUnits.isEmpty()) {
+            store.points.filter { it.type == PointType.SHELF }.forEach { point ->
+                val color = point.zoneId?.let(store.zonesById::get)?.let { Color(it.color) } ?: colors.outline
+                drawRoundRect(
+                    color = color.copy(alpha = 0.75f),
+                    topLeft = p(point) - Offset(mk * 0.55f, mk * 0.55f),
+                    size = Size(mk * 1.1f, mk * 1.1f),
+                    cornerRadius = CornerRadius(3f, 3f),
+                )
+            }
+        }
+
         (demoBackdrop?.walls ?: store.walls).forEach { wall ->
             drawLine(
                 colors.onSurfaceVariant, p(wall.x1, wall.y1), p(wall.x2, wall.y2),
@@ -199,7 +215,12 @@ fun StoreMap(
         (demoBackdrop?.bands ?: store.zones).forEach { zone ->
             val lx = zone.labelX
             val ly = zone.labelY
-            val center = if (lx != null && ly != null) p(lx, ly) else p(zone.x + zone.width / 2, zone.y + 0.9f)
+            val center = when {
+                // Only an anchor (the beacon) from the server: name beside it, not on top of it
+                zone.width <= 0f -> p((lx ?: zone.x) + 1.6f, ly ?: zone.y)
+                lx != null && ly != null -> p(lx, ly)
+                else -> p(zone.x + zone.width / 2, zone.y + 0.9f)
+            }
             val room = if (lx != null) 2 * minOf(lx - zone.x, zone.x + zone.width - lx) else zone.width
             drawLabel(
                 textMeasurer, zone.name.substringBefore(" &").substringBefore(","),
@@ -307,7 +328,11 @@ private fun DrawScope.drawLabel(
     )
     val layout = measurer.measure(text, style, maxLines = 1)
     if (maxWidthPx != null && layout.size.width > maxWidthPx) return
-    drawText(layout, topLeft = Offset(center.x - layout.size.width / 2f, center.y - layout.size.height / 2f))
+    // Keep the whole label inside the map (long zone names near the right wall).
+    val margin = 4f
+    val left = (center.x - layout.size.width / 2f)
+        .coerceAtMost(size.width - layout.size.width - margin).coerceAtLeast(margin)
+    drawText(layout, topLeft = Offset(left, center.y - layout.size.height / 2f))
 }
 
 private fun Color.darken(factor: Float = 0.65f) = Color(red * factor, green * factor, blue * factor, alpha)

@@ -16,7 +16,7 @@ class RemoteStoreDtoTest {
             {
               "_missing":["navigation_connection"],
               "store":{"store_id":1,"name":"Demo Store","storedimension_x":9,"storedimension_y":12},
-              "zones":[{"zone_id":11,"store_id":1,"name":"Zone B1","start_point_id":3,"x":4.5,"y":10.8}],
+              "zones":[{"zone_id":11,"store_id":1,"name":"Dairy & Breakfast","start_point_id":3,"x":4.5,"y":10.8}],
               "beacons":[{"beacon_id":16,"store_id":1,"uuid":"f00dc0de-5a11-4e7b-9c3a-6f6f64436f6d","major":1,"minor":1,"zone_id":11}],
               "navigation_points":[
                 {"point_id":3,"store_id":1,"point_type":"beacon","x":4.5,"y":10.8},

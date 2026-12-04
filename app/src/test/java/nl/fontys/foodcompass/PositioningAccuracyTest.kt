@@ -6,12 +6,9 @@ import nl.fontys.foodcompass.data.model.MapPoint
 import nl.fontys.foodcompass.data.model.PointType
 import nl.fontys.foodcompass.data.model.Store
 import nl.fontys.foodcompass.data.model.Zone
-import nl.fontys.foodcompass.data.source.BackRowLayout
-import nl.fontys.foodcompass.domain.navigation.AisleWalkways
 import nl.fontys.foodcompass.domain.navigation.RouteOptimizer
 import nl.fontys.foodcompass.domain.navigation.StoreGraph
 import nl.fontys.foodcompass.domain.validation.StoreDataValidator
-import nl.fontys.foodcompass.ui.components.demoBackdropFor
 import nl.fontys.foodcompass.domain.navigation.PositionSnapper
 import nl.fontys.foodcompass.domain.navigation.RoutePolyline
 import nl.fontys.foodcompass.domain.navigation.ZoneMap
@@ -84,9 +81,9 @@ class PositioningAccuracyTest {
     }
 
     @Test
-    fun `side walkways added later also get a zone`() {
-        val completed = ZoneMap.assignZones(AisleWalkways.complete(ZoneMap.assignZones(serverStore)))
-        assertTrue(completed.points.all { it.zoneId != null })
+    fun `side walkways from the server also get a zone`() {
+        val stripped = TestData.serverStore.let { st -> st.copy(points = st.points.map { if (it.type == PointType.BEACON) it else it.copy(zoneId = null) }) }
+        assertTrue(ZoneMap.assignZones(stripped).points.all { it.zoneId != null })
     }
 
     @Test
@@ -162,38 +159,31 @@ class PositioningAccuracyTest {
 
     // --- Beacons moved into the rows (tools/move_beacons_into_aisles.sql) ------------------------
 
-    /** The server data after back_row_zone_b5.sql, link_rows_to_both_aisles.sql and move_beacons_into_aisles.sql. */
+    /** The server data (server_store_data.sql) after move_beacons_into_aisles.sql; only beacon points keep a zone. */
     private val movedStore: Store = run {
+        val base = TestData.serverStore
         fun pt(id: Int, type: PointType, x: Float, y: Float, zone: String? = null) = MapPoint(id, type, "P$id", x, y, zone)
-        val points = serverStore.points.map {
-            if (it.id in 3..7) it.copy(type = PointType.JUNCTION, name = "Walkway", zoneId = null) else it
-        } + listOf(26 to 6.3f, 27 to 4.8f, 28 to 3.3f, 29 to 1.8f).map { (id, x) -> pt(id, PointType.SHELF, x, 1.8f) } +
-            listOf(9.8f, 7.8f, 5.8f, 3.8f, 1.8f).mapIndexed { i, y -> pt(30 + i, PointType.BEACON, 4.05f, y, "${11 + i}") }
+        val points = base.points.map {
+            if (it.id in 3..7) it.copy(type = PointType.JUNCTION, name = "Walkway", zoneId = null) else it.copy(zoneId = null)
+        } + listOf(9.8f, 7.8f, 5.8f, 3.8f, 1.8f).mapIndexed { i, y -> pt(30 + i, PointType.BEACON, 4.05f, y, "${11 + i}") }
         val byId = points.associateBy { it.id }
-        val removed = setOf(setOf(9, 10), setOf(13, 14), setOf(17, 18), setOf(21, 22))
-        val pairs = serverStore.connections.map { it.from to it.to }.filter { setOf(it.first, it.second) !in removed } + listOf(
-            7 to 27, 26 to 27, 28 to 29, // back row (27-28 is split below)
-            9 to 4, 14 to 5, 17 to 6, 22 to 7, // rows joined to both aisles
+        val removed = setOf(setOf(9, 10), setOf(13, 14), setOf(17, 18), setOf(21, 22), setOf(27, 28))
+        val pairs = base.connections.map { it.from to it.to }.filter { setOf(it.first, it.second) !in removed } + listOf(
             9 to 30, 30 to 10, 13 to 31, 31 to 14, 17 to 32, 32 to 18, 21 to 33, 33 to 22, 27 to 34, 34 to 28,
         )
-        serverStore.copy(
+        base.copy(
             points = points,
             connections = pairs.mapIndexed { i, (a, b) ->
                 Connection(i + 1, a, b, hypot(byId.getValue(a).x - byId.getValue(b).x, byId.getValue(a).y - byId.getValue(b).y))
             },
-            beacons = serverStore.beacons.mapIndexed { i, b -> b.copy(pointId = 30 + i) },
-            // Zone anchors as RemoteStoreDto maps them: x/y of the zone's (new) start point.
-            zones = listOf(9.8f, 7.8f, 5.8f, 3.8f, 1.8f).mapIndexed { i, y ->
-                Zone("${11 + i}", "Zone B${i + 1}", 0xFF64748BL, 4.05f, y, 0f, 0f, 4.05f, y)
-            },
+            beacons = base.beacons.mapIndexed { i, b -> b.copy(pointId = 30 + i) },
         )
     }
 
-    private fun prepared(store: Store) =
-        ZoneMap.assignZones(AisleWalkways.complete(ZoneMap.assignZones(BackRowLayout.extend(store))))
+    private fun prepared(store: Store) = ZoneMap.assignZones(store)
 
     @Test
-    fun `after moving the beacons the app still adds the side walkways and every shelf is reachable`() {
+    fun `after moving the beacons the side walkways remain and every shelf is reachable`() {
         val store = prepared(movedStore)
         val side = store.points.filter { it.type == PointType.JUNCTION && (it.x < 1f || it.x > 8f) }
         assertTrue("side walkways: ${side.size}", side.size >= 10)
@@ -214,7 +204,6 @@ class PositioningAccuracyTest {
         val map = ZoneMap(store)
         assertEquals(setOf("11"), map.zonesAt(3.3f, 9.8f)) // in the row: only its own zone
         assertEquals(setOf("11", "12"), map.zonesAt(4.5f, 8.8f)) // centre walkway between two rows: both
-        assertTrue("backdrop", demoBackdropFor(store) != null) // the drawn map still recognises the layout
     }
 
     @Test

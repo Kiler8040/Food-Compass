@@ -569,7 +569,7 @@ private fun ShoppingCompletedContent(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(8.dp))
-                Text("Checkout reached", style = MaterialTheme.typography.bodyMedium)
+                Text("Checkout reached · ${metres(state.walkedMetres)} walked", style = MaterialTheme.typography.bodyMedium)
             }
         }
         if (state.collected.isNotEmpty()) {

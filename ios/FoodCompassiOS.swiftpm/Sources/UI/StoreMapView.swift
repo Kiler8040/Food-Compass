@@ -1,58 +1,5 @@
 import SwiftUI
 
-/// Cosmetic backdrop only; never used by the route planner, positioning or product lookups.
-struct DemoMapBackdrop {
-    let bands: [Zone]
-    let shelves: [MapRect]
-    let walls: [Wall]
-}
-
-private func near(_ a: Double, _ b: Double) -> Bool { abs(a - b) < 0.01 }
-
-func supportsDemoBackdrop(_ store: Store) -> Bool {
-    guard store.id == 1, store.name == "Demo Store", store.width == 9, store.height == 12,
-          store.shelfUnits.isEmpty, store.walls.isEmpty,
-          let entrance = store.pointsById[store.entrancePointId], let exit = store.pointsById[store.checkoutPointId],
-          near(entrance.x, 4.5), near(entrance.y, 11.7), near(exit.x, 4.5), near(exit.y, 0.3) else { return false }
-    let shelves = store.points.filter { $0.type == .shelf }
-    // Four rows from the server, optionally the fifth row in Zone B5 (BackRowLayout / database).
-    let rowsY = shelves.contains { near($0.y, 1.8) } ? [1.8, 3.8, 5.8, 7.8, 9.8] : [3.8, 5.8, 7.8, 9.8]
-    let expected = [1.8, 3.3, 4.8, 6.3].flatMap { x in rowsY.map { (x, $0) } }
-    return shelves.count == expected.count && expected.allSatisfy { x, y in shelves.contains { near($0.x, x) && near($0.y, y) } }
-}
-
-func demoBackdropFor(_ store: Store) -> DemoMapBackdrop? {
-    guard supportsDemoBackdrop(store) else { return nil }
-    // Only the anchors are authoritative. Midpoint bands are a visual approximation.
-    let anchors = store.zones.sorted { $0.y < $1.y }
-    guard anchors.count == 5, anchors.allSatisfy({ $0.y.isFinite && (0...store.height).contains($0.y) }),
-          !anchors.zipWithNext().contains(where: { $0.y >= $1.y }) else { return nil }
-    let palette: [UInt32] = [0xFF546E7A, 0xFF1E88E5, 0xFF8D6E63, 0xFFFFB300, 0xFF43A047]
-    let bands = anchors.enumerated().map { i, zone -> Zone in
-        let top = i == 0 ? 0 : (anchors[i - 1].y + zone.y) / 2
-        let bottom = i == anchors.count - 1 ? store.height : (zone.y + anchors[i + 1].y) / 2
-        var band = zone
-        band.color = palette[i]; band.x = 0; band.y = top; band.width = store.width; band.height = bottom - top
-        band.labelX = store.width - 1.05; band.labelY = zone.y
-        return band
-    }
-    // Each section next to its pickup point, on the increasing-y side; the centre path stays open.
-    let centre = store.pointsById[store.entrancePointId]!.x
-    let leftEdge = centre - 0.5, rightEdge = centre + 0.5
-    let shelves = store.points.filter { $0.type == .shelf }.map { point -> MapRect in
-        let left = point.x < centre ? point.x - 0.6 : max(point.x - 0.6, rightEdge)
-        let right = point.x < centre ? min(point.x + 0.6, leftEdge) : point.x + 0.6
-        return MapRect(x: left, y: point.y + 0.2, width: right - left, height: 0.45, label: String(point.id), front: .N)
-    }
-    let walls = [
-        Wall(x1: 0, y1: 0, x2: leftEdge, y2: 0), Wall(x1: rightEdge, y1: 0, x2: store.width, y2: 0),
-        Wall(x1: 0, y1: store.height, x2: leftEdge, y2: store.height),
-        Wall(x1: rightEdge, y1: store.height, x2: store.width, y2: store.height),
-        Wall(x1: 0, y1: 0, x2: 0, y2: store.height), Wall(x1: store.width, y1: 0, x2: store.width, y2: store.height),
-    ]
-    return DemoMapBackdrop(bands: bands, shelves: shelves, walls: walls)
-}
-
 extension Color {
     func darkened(_ factor: Double = 0.65) -> Color {
         let (r, g, b, a) = rgba
@@ -74,6 +21,7 @@ struct StoreMapView: View {
     var onZoneTap: ((String) -> Void)? = nil
 
     var body: some View {
+        // Layout drawn from the server's points while the server sends no shapes of its own.
         let backdrop = demoBackdropFor(store)
         VStack(alignment: .leading, spacing: 4) {
             if backdrop != nil {
@@ -100,7 +48,7 @@ struct StoreMapView: View {
         if let zone = store.zoneAt(x, y) ?? demoBackdropFor(store)?.bands.first(where: { $0.contains(x, y) }) {
             onZoneTap(zone.id)
         } else if let nearest = store.zones.min(by: { abs($0.y - y) < abs($1.y - y) }) {
-            // Server zones are anchors without an area: pick the closest one.
+            // Outside every zone area (or the server sent only anchors): pick the closest one.
             onZoneTap(nearest.id)
         }
     }
@@ -115,11 +63,15 @@ struct StoreMapView: View {
         func p(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: x * scale, y: y * scale) }
         func p(_ point: MapPoint) -> CGPoint { p(point.x, point.y) }
         func circle(_ c: CGPoint, _ r: Double) -> Path { Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r)) }
-        func label(_ text: String, _ center: CGPoint, _ color: Color, _ fontSize: Double, bold: Bool = true, maxWidth: Double? = nil) {
+        func label(_ text: String, _ center: CGPoint, _ color: Color, _ fontSize: Double, bold: Bool = true, maxWidth: Double? = nil,
+                   anchor: UnitPoint = .center) {
             let resolved = context.resolve(Text(text).font(.system(size: fontSize, weight: bold ? .bold : .semibold)).foregroundStyle(color))
             let measured = resolved.measure(in: CGSize(width: 1000, height: 100))
             if let maxWidth, measured.width > maxWidth { return }
-            context.draw(resolved, at: center, anchor: .center)
+            // Keep the whole label inside the map (long zone names near the right wall).
+            let left = center.x - measured.width * anchor.x
+            let shift = min(0, size.width - 4 - (left + measured.width)) + max(0, 4 - left)
+            context.draw(resolved, at: CGPoint(x: center.x + shift, y: center.y), anchor: anchor)
         }
 
         // Floor
@@ -134,6 +86,7 @@ struct StoreMapView: View {
                                with: .color(Color(argb: band.color)), lineWidth: 2.5)
             }
         }
+        // Zone areas, as sent by the store server
         for zone in store.zones where zone.width > 0 {
             let rect = CGRect(x: zone.x * scale, y: zone.y * scale, width: zone.width * scale, height: zone.height * scale)
             context.fill(Path(rect), with: .color(Color(argb: zone.color).opacity(zone.id == highlightedZoneId ? 0.30 : 0.12)))
@@ -162,6 +115,16 @@ struct StoreMapView: View {
             }
         }
 
+        // Another store without shelf units: a small square at every pickup point, in its zone colour
+        if backdrop == nil && store.shelfUnits.isEmpty {
+            for shelf in store.points where shelf.type == .shelf {
+                let color = shelf.zoneId.flatMap { store.zonesById[$0] }.map { Color(argb: $0.color) } ?? .gray
+                let c = p(shelf), half = mk * 0.45
+                context.fill(Path(roundedRect: CGRect(x: c.x - half, y: c.y - half, width: 2 * half, height: 2 * half), cornerRadius: 3),
+                             with: .color(color.opacity(0.75)))
+            }
+        }
+
         // Walls with entrance / exit openings
         for wall in backdrop?.walls ?? store.walls {
             var path = Path()
@@ -176,9 +139,11 @@ struct StoreMapView: View {
             let name = zone.name.components(separatedBy: " &").first!.components(separatedBy: ",").first!
             if backdrop != nil {
                 label(name, center, .primary, (scale * 0.75).clamped(8, 12))
+            } else if zone.width > 0 {
+                label(name, center, Color(argb: zone.color).darkened(), (scale * 0.75).clamped(8, 12), maxWidth: zone.width * scale)
             } else {
                 // Server zones without an area: name beside the beacon anchor.
-                label(name, CGPoint(x: center.x + mk * 2.6, y: center.y), Color.secondary, (scale * 0.6).clamped(8, 11))
+                label(name, CGPoint(x: center.x + mk * 1.0, y: center.y), Color.secondary, (scale * 0.6).clamped(8, 11), anchor: .leading)
             }
         }
 

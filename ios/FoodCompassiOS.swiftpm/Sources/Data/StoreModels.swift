@@ -78,7 +78,17 @@ struct Product: Hashable, Sendable, Identifiable {
     let pairsWith: [Int]
     /// Products that can replace this one (used for discounted near-expiry alternatives).
     var substitutes: [Int] = []
+    /// Sellable stock from the server (expired deliveries not counted); nil = the server does not say.
+    var stock: Int? = nil
+
+    var soldOut: Bool { stock == 0 }
 }
+
+/// Category of products the server sends without one.
+let uncategorized = "Uncategorized"
+
+/// Picture of a product, chosen by the app from its name and category (the server sends none).
+func productIcon(_ product: Product) -> String { productEmoji(product.name, product.category) }
 
 /// Expiry dates are stored per batch: two batches of the same product can expire on different days.
 struct ProductBatch: Hashable, Sendable {
@@ -121,8 +131,6 @@ struct Store: Sendable {
     let products: [Product]
     let batches: [ProductBatch]
     let beacons: [Beacon]
-    /// True when [batches] are the app's sample offers because the store sent no expiry/discount data.
-    let dealsAreSamples: Bool
 
     let pointsById: [Int: MapPoint]
     let productsById: [Int: Product]
@@ -132,8 +140,7 @@ struct Store: Sendable {
     init(id: Int, name: String, address: String, width: Double, height: Double,
          entrancePointId: Int, checkoutPointId: Int, beaconMajor: Int,
          zones: [Zone], shelfUnits: [MapRect] = [], walls: [Wall] = [], points: [MapPoint],
-         connections: [Connection], products: [Product], batches: [ProductBatch], beacons: [Beacon],
-         dealsAreSamples: Bool = false) {
+         connections: [Connection], products: [Product], batches: [ProductBatch], beacons: [Beacon]) {
         self.id = id; self.name = name; self.address = address
         self.width = width; self.height = height
         self.entrancePointId = entrancePointId; self.checkoutPointId = checkoutPointId
@@ -141,7 +148,6 @@ struct Store: Sendable {
         self.zones = zones; self.shelfUnits = shelfUnits; self.walls = walls
         self.points = points; self.connections = connections
         self.products = products; self.batches = batches; self.beacons = beacons
-        self.dealsAreSamples = dealsAreSamples
         self.pointsById = Dictionary(points.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         self.productsById = Dictionary(products.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         self.zonesById = Dictionary(zones.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
@@ -150,13 +156,12 @@ struct Store: Sendable {
 
     /// Copy with some lists replaced (Kotlin's data class `copy`).
     func copy(points: [MapPoint]? = nil, connections: [Connection]? = nil, products: [Product]? = nil,
-              batches: [ProductBatch]? = nil, dealsAreSamples: Bool? = nil) -> Store {
+              batches: [ProductBatch]? = nil) -> Store {
         Store(id: id, name: name, address: address, width: width, height: height,
               entrancePointId: entrancePointId, checkoutPointId: checkoutPointId, beaconMajor: beaconMajor,
               zones: zones, shelfUnits: shelfUnits, walls: walls,
               points: points ?? self.points, connections: connections ?? self.connections,
-              products: products ?? self.products, batches: batches ?? self.batches, beacons: beacons,
-              dealsAreSamples: dealsAreSamples ?? self.dealsAreSamples)
+              products: products ?? self.products, batches: batches ?? self.batches, beacons: beacons)
     }
 
     func zoneOf(_ product: Product) -> Zone? { pointsById[product.shelfPointId]?.zoneId.flatMap { zonesById[$0] } }

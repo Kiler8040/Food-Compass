@@ -95,6 +95,7 @@ private struct SearchResultRow: View {
                 }
                 if let recipeAmount { Text("Recipe amount: \(recipeAmount)").font(.caption).foregroundStyle(Color.fcPrimary) }
                 ZoneLabel(zone: zone, shelfName: shelfName)
+                if product.soldOut { SoldOutLabel() }
                 if let deal { DealBadge(deal: deal) }
             }
             Spacer()

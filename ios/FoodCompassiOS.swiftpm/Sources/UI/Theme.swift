@@ -92,7 +92,7 @@ struct DealPrice: View {
     }
 }
 
-/// Coloured dot + zone name + shelf, e.g. "● Zone B2 · Pickup point 10".
+/// Coloured dot + zone name + shelf, e.g. "● Fresh Produce · Pickup point 12".
 struct ZoneLabel: View {
     let zone: Zone?
     let shelfName: String?

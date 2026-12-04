@@ -226,7 +226,7 @@ class RoutePolyline(val points: List<MapPoint>) {
     }
 }
 
-/** Spoken / banner text of a manoeuvre, e.g. "Turn left" or "Head towards Zone B2". */
+/** Spoken / banner text of a manoeuvre, e.g. "Turn left" or "Head towards Fresh Produce". */
 fun Maneuver.instruction(zoneName: String?): String {
     val towards = zoneName?.let { " towards $it" } ?: ""
     return when (type) {

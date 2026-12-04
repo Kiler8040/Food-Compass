@@ -159,9 +159,10 @@ final class StoreScene {
         self.store = store
         width = store.width
         depth = store.height
+        // Layout drawn from the server's points while the server sends no shapes of its own.
         let backdrop = demoBackdropFor(store)
 
-        floor = (backdrop?.bands ?? store.zones).map {
+        floor = (backdrop?.bands ?? store.zones.filter { $0.width > 0 && $0.height > 0 }).map {
             SceneFloorPatch(x0: $0.x, y0: $0.y, x1: $0.x + $0.width, y1: $0.y + $0.height, color: Color(argb: $0.color))
         }
 

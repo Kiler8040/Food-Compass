@@ -39,9 +39,10 @@ class StoreScene(val store: Store) {
     val width: Float = store.width
     val depth: Float = store.height
 
+    // Layout drawn from the server's points while the server sends no shapes of its own.
     private val backdrop = demoBackdropFor(store)
 
-    val floor: List<SceneFloorPatch> = (backdrop?.bands ?: store.zones).map { z ->
+    val floor: List<SceneFloorPatch> = (backdrop?.bands ?: store.zones.filter { it.width > 0f && it.height > 0f }).map { z ->
         SceneFloorPatch(z.x, z.y, z.x + z.width, z.y + z.height, Color(z.color))
     }
 
@@ -75,10 +76,10 @@ class StoreScene(val store: Store) {
         }
 
     val signs: List<SceneSign> = (backdrop?.bands ?: store.zones).map { z ->
-        // Above the zone's anchor (server zones) or above the middle of the zone.
+        // Above the zone's anchor (drawn layout), the label position from the store data, or the middle of the zone.
         val x = if (backdrop != null) store.width / 2f else (z.labelX ?: (z.x + z.width / 2f)).coerceIn(1f, store.width - 1f)
         val y = if (backdrop != null) (store.zones.firstOrNull { it.id == z.id }?.y ?: (z.y + z.height / 2f))
-            else z.y + z.height / 2f
+            else z.labelY ?: (z.y + z.height / 2f)
         SceneSign(x, y, z.name.substringBefore(" &").substringBefore(","), Color(z.color))
     }
 

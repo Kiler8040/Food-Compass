@@ -9,11 +9,12 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import nl.fontys.foodcompass.AppContainer
+import nl.fontys.foodcompass.data.model.UNCATEGORIZED
+import nl.fontys.foodcompass.ui.components.categoryEmoji
 import nl.fontys.foodcompass.data.model.Product
 import nl.fontys.foodcompass.data.model.ShoppingItem
 import nl.fontys.foodcompass.data.model.Store
 import nl.fontys.foodcompass.data.model.Zone
-import nl.fontys.foodcompass.data.source.ProductCatalog
 import nl.fontys.foodcompass.domain.deals.Deal
 import nl.fontys.foodcompass.domain.deals.NearExpiryRecommender
 import nl.fontys.foodcompass.domain.navigation.ShoppingPace
@@ -28,6 +29,8 @@ data class ListRow(
     val deal: Deal?,
 )
 
+data class CategoryChip(val name: String, val icon: String)
+
 data class ShoppingListUiState(
     val storeName: String = "",
     val rows: List<ListRow> = emptyList(),
@@ -36,11 +39,11 @@ data class ShoppingListUiState(
     val deals: List<Deal> = emptyList(),
     /** Every deal, for the Deals tab (products on the list are marked there). */
     val allDeals: List<Deal> = emptyList(),
-    /** The deals are the app's sample offers, not data from the store server. */
-    val dealsAreSamples: Boolean = false,
+    /** Shown in the header when the store comes from a saved copy instead of the server. */
+    val offlineNote: String? = null,
     val inList: Set<Int> = emptySet(),
     /** Categories with at least one product, most products first. */
-    val categories: List<String> = emptyList(),
+    val categories: List<CategoryChip> = emptyList(),
     val routeMetres: Float? = null,
     val estimatedSeconds: Int? = null,
     /** The estimate uses this customer's measured pace instead of typical values. */
@@ -57,13 +60,13 @@ class ShoppingListViewModel(container: AppContainer, private val store: Store) :
     private val navigationAvailable = StoreDataValidator.navigationIssues(store).isEmpty()
     private val planner = if (navigationAvailable) ShoppingRoutePlanner(store, recommender) { paceRepository.pace.value } else null
 
-    private val categories: List<String> = store.products
-        .groupingBy { it.category }
-        .eachCount()
-        .filterKeys { it.isNotBlank() && it != ProductCatalog.UNCATEGORIZED }
+    /** Categories with their picture (chosen by the app from the category name). */
+    private val categories: List<CategoryChip> = store.products
+        .filter { it.category.isNotBlank() && it.category != UNCATEGORIZED }
+        .groupBy { it.category }
         .entries
-        .sortedByDescending { it.value }
-        .map { it.key }
+        .sortedByDescending { it.value.size }
+        .map { (name, _) -> CategoryChip(name, categoryEmoji(name)) }
 
     // Recalculated when the list changes or a new pace was learned during shopping.
     val state: StateFlow<ShoppingListUiState> = combine(repository.items, paceRepository.pace) { items, pace -> buildState(items, pace) }
@@ -91,7 +94,7 @@ class ShoppingListViewModel(container: AppContainer, private val store: Store) :
             suggestions = suggestions,
             deals = recommender.allDeals().filterNot { it.product.id in inList },
             allDeals = recommender.allDeals(),
-            dealsAreSamples = store.dealsAreSamples,
+            offlineNote = store.offlineNote,
             inList = inList,
             categories = categories,
             routeMetres = plan?.totalMetres,

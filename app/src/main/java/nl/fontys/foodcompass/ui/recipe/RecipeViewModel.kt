@@ -42,6 +42,8 @@ data class RecipeUiState(
     val rows: List<IngredientRow>? = null,
     val addedCount: Int? = null,
     val error: String? = null,
+    /** Information, not an error, e.g. that the ingredients were matched on the phone. */
+    val notice: String? = null,
 ) {
     val hasPendingChoices: Boolean get() = rows.orEmpty().any { it.kind == IngredientRow.Kind.NEEDS_CHOICE && it.selected == null && !it.skipped }
     val selectedCount: Int get() = rows.orEmpty()
@@ -55,7 +57,6 @@ class RecipeViewModel(
     private val store: Store,
 ) : ViewModel() {
     private val aiApiClient = container.aiApiClient
-    private val useServerStore = container.useServerStore
     private val repository = container.shoppingListRepository
     private val matcher = ProductMatcher(store.products)
 
@@ -67,7 +68,7 @@ class RecipeViewModel(
     val state: StateFlow<RecipeUiState> = _state.asStateFlow()
 
     fun setText(text: String) = _state.update {
-        if (it.isExtracting) it else it.copy(text = text, rows = null, addedCount = null, error = null)
+        if (it.isExtracting) it else it.copy(text = text, rows = null, addedCount = null, error = null, notice = null)
     }
     fun setName(name: String) = _state.update { it.copy(recipeName = name) }
 
@@ -90,16 +91,26 @@ class RecipeViewModel(
             _state.update { it.copy(error = "Recipe must be at most 10000 characters") }
             return
         }
-        if (!useServerStore && instagramRecipeUrl(text) != null) {
-            _state.update { it.copy(error = "Instagram recipes require the server.") }
-            return
-        }
-        _state.update { it.copy(isExtracting = true, rows = null, addedCount = null, error = null) }
+        _state.update { it.copy(isExtracting = true, rows = null, addedCount = null, error = null, notice = null) }
         viewModelScope.launch {
             try {
                 val unmapped = mutableListOf<String>()
-                val rows = if (useServerStore) {
-                    val results = aiApiClient.processRecipe(text, store.id)
+                var notice: String? = null
+                val results = run {
+                    try {
+                        aiApiClient.processRecipe(text, store.id)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        // Reading an Instagram post needs the server; there is nothing to match offline.
+                        if (instagramRecipeUrl(text) != null) throw e
+                        // Recipe service unreachable: match on the phone so the feature keeps working.
+                        Log.w("RecipeViewModel", "Recipe service not reachable, matching on the phone", e)
+                        notice = "The online recipe service could not be reached, so the ingredients were matched on this phone."
+                        null
+                    }
+                }
+                val rows = if (results != null) {
                     fun resolve(result: AiProduct): Product? {
                         val product = store.productsById[result.productId]
                         if (product == null || result.storeId != store.id ||
@@ -136,7 +147,7 @@ class RecipeViewModel(
                 }
                 _state.update {
                     it.copy(
-                        isExtracting = false, rows = rows,
+                        isExtracting = false, rows = rows, notice = notice,
                         error = unmapped.takeIf { names -> names.isNotEmpty() }
                             ?.joinToString(prefix = "Store data does not match AI results: "),
                     )
@@ -145,7 +156,10 @@ class RecipeViewModel(
                 throw e
             } catch (e: Exception) {
                 Log.w("RecipeViewModel", "Recipe processing failed", e)
-                _state.update { it.copy(isExtracting = false, error = "Could not process recipe. Please try again.") }
+                val message = if (instagramRecipeUrl(text) != null)
+                    "Importing an Instagram recipe needs the online recipe service, which could not be reached. Please try again later."
+                else "Could not process recipe. Please try again."
+                _state.update { it.copy(isExtracting = false, error = message) }
             }
         }
     }

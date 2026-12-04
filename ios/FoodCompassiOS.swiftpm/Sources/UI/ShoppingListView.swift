@@ -37,7 +37,7 @@ struct HomeData {
         allDeals = recommender.allDeals()
         deals = allDeals.filter { !inList.contains($0.product.id) }
         let counts = Dictionary(grouping: store.products, by: \.category).mapValues(\.count)
-        categories = counts.filter { !$0.key.isEmpty && $0.key != ProductCatalog.uncategorized }
+        categories = counts.filter { !$0.key.isEmpty && $0.key != uncategorized }
             .sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }.map(\.key)
         total = rows.reduce(0.0) { $0 + ($1.deal?.discountedPrice ?? $1.product.price) * Double($1.item.quantity) }
     }
@@ -142,7 +142,7 @@ private struct HomeTabView: View {
 
                 if !data.allDeals.isEmpty {
                     SectionHeader(title: "Save food, save money",
-                                  subtitle: "Expires soon, so it's cheaper today" + (store.dealsAreSamples ? " · sample offers" : ""),
+                                  subtitle: "Expires soon, so it's cheaper today",
                                   action: "See all") { tab = .deals }
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 10) {
@@ -372,7 +372,7 @@ struct DealTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack(alignment: .topLeading) {
-                Text(productEmoji(deal.product.name, deal.product.category)).font(.system(size: 44))
+                Text(productIcon(deal.product)).font(.system(size: 44))
                     .frame(maxWidth: .infinity, minHeight: 84)
                     .background(Color(hex: 0xFFF3E0))
                 Text("-\(deal.discountPercent)%")
@@ -414,7 +414,7 @@ private struct ProductPicture: View {
     let product: Product
     var size: CGFloat = 40
     var body: some View {
-        Text(productEmoji(product.name, product.category)).font(.system(size: size / 2))
+        Text(productIcon(product)).font(.system(size: size / 2))
             .frame(width: size, height: size)
             .background(Color(hex: 0xE8F5E9), in: RoundedRectangle(cornerRadius: 12))
     }
@@ -449,12 +449,6 @@ private struct DealsTabView: View {
                 EmptyStateView(title: "No deals right now", message: "Discounted products that expire soon show up here.") { EmptyView() }
             } else {
                 VStack(spacing: 10) {
-                    if store.dealsAreSamples {
-                        Text("Sample offers: the store server does not send expiry dates and discounts yet. Real offers replace these as soon as it does.")
-                            .font(.caption).foregroundStyle(Color.dealOnContainer)
-                            .padding(12).frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color.dealOrangeContainer, in: RoundedRectangle(cornerRadius: 12))
-                    }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 10)], spacing: 10) {
                         ForEach(data.allDeals, id: \.batch.id) { deal in
                             DealTile(deal: deal, inList: data.inList.contains(deal.product.id)) { app.add(deal.product.id) }
@@ -558,6 +552,7 @@ private struct ListRowCard: View {
                 Text([row.product.unit.isEmpty ? nil : row.product.unit, euro(row.product.price)].compactMap { $0 }.joined(separator: " · "))
                     .font(.caption).foregroundStyle(.secondary)
                 ZoneLabel(zone: row.zone, shelfName: row.shelfName)
+                if row.product.soldOut { SoldOutLabel() }
                 if let amount = row.item.recipeAmountLabel {
                     Text("Recipe amount: \(amount)").font(.callout).foregroundStyle(Color.fcPrimary)
                 }
@@ -624,6 +619,16 @@ struct StoreMapScreen: View {
         .background(Color.fcBackground)
         .navigationTitle("Store map")
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+// MARK: - Stock
+
+/// Shown when the store server reports no sellable stock (expired deliveries are not counted).
+struct SoldOutLabel: View {
+    var body: some View {
+        Text("Sold out").font(.caption.weight(.semibold)).foregroundStyle(.red)
+            .accessibilityLabel("Sold out in this store")
     }
 }
 

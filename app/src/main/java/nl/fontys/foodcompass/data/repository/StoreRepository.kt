@@ -8,10 +8,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import nl.fontys.foodcompass.data.model.Store
 import nl.fontys.foodcompass.data.source.StoreDataSource
-import nl.fontys.foodcompass.data.source.BackRowLayout
-import nl.fontys.foodcompass.data.source.ProductCatalog
-import nl.fontys.foodcompass.data.source.SampleDeals
-import nl.fontys.foodcompass.domain.navigation.AisleWalkways
 import nl.fontys.foodcompass.domain.navigation.ZoneMap
 import nl.fontys.foodcompass.domain.validation.StoreDataValidator
 
@@ -31,17 +27,12 @@ class StoreRepository(private val source: StoreDataSource) {
         if (!force && _state.value is StoreState.Ready) return@withLock
         _state.value = StoreState.Loading
         _state.value = try {
-            // Server aisles are dead ends without walkways at their ends; add those (see AisleWalkways).
-            // Zone B5 gets its shelf row (BackRowLayout) before the side walkways are added.
-            // Points the server sends without a zone get the zone of their beacon (ZoneMap), before
-            // the walkways are added (they copy the zone of the row they join) and once more after.
-            // Categories and near-expiry offers are only added where the server sends none.
-            val withZones = ZoneMap.assignZones(BackRowLayout.extend(source.loadStore()))
-            val store = SampleDeals.addIfMissing(
-                ProductCatalog.fillCategories(ZoneMap.assignZones(AisleWalkways.complete(withZones))),
-            )
+            // All store data comes from the server. Only points the server sends without a zone get
+            // the zone of the nearest beacon along the walkways (ZoneMap); nothing else is added.
+            val loaded = source.loadStoreWithSource()
+            val store = ZoneMap.assignZones(loaded.store)
             StoreDataValidator.validate(store).forEach { Log.w(TAG, "Data quality: $it") }
-            StoreState.Ready(store)
+            StoreState.Ready(store.copy(offlineNote = loaded.offlineNote))
         } catch (e: Exception) {
             Log.e(TAG, "Could not load store", e)
             StoreState.Failed(e.message ?: "Unknown error")

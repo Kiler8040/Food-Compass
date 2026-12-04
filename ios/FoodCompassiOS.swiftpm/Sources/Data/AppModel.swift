@@ -50,12 +50,9 @@ final class AppModel {
         storeState = .loading
         do {
             let (raw, source) = try await StoreLoader.load()
-            // Zone B5 gets its shelf row before the side walkways are added (see BackRowLayout / AisleWalkways).
-            // Categories and near-expiry offers are only added where the server sends none.
-            // Points the server sends without a zone get the zone of their beacon (ZoneMap), before
-            // the walkways are added (they copy the zone of the row they join) and once more after.
-            let zoned = ZoneMap.assignZones(BackRowLayout.extend(raw))
-            let store = SampleDeals.addIfMissing(ProductCatalog.fillCategories(ZoneMap.assignZones(AisleWalkways.complete(zoned))))
+            // Everything comes from the store server; points it sends without a zone get the zone
+            // of the nearest beacon (ZoneMap). Nothing is added by the app.
+            let store = ZoneMap.assignZones(raw)
             StoreDataValidator.validate(store).forEach { NSLog("Data quality: \($0)") }
             storeState = .ready(store, source)
         } catch {

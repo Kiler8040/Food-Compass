@@ -29,7 +29,7 @@ struct Maneuver: Equatable {
     /// Zone the customer walks into after this manoeuvre, if it changes.
     let towardsZoneId: String?
 
-    /// Spoken / banner text, e.g. "Turn left" or "Head straight towards Zone B2".
+    /// Spoken / banner text, e.g. "Turn left" or "Head straight towards Fresh Produce".
     func instruction(_ zoneName: String?) -> String {
         let towards = zoneName.map { " towards \($0)" } ?? ""
         switch type {

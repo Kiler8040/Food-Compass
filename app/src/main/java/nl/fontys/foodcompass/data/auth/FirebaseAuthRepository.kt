@@ -16,10 +16,11 @@ class FirebaseAuthRepository(
             ?: throw IllegalStateException("Anonymous sign-in failed")
     }
 
-    suspend fun getIdToken(): String {
+    /** [forceRefresh] = true after the server rejected the token (HTTP 401). */
+    suspend fun getIdToken(forceRefresh: Boolean = false): String {
         val user = ensureAuthenticated()
 
-        return user.getIdToken(false).await().token
+        return user.getIdToken(forceRefresh).await().token
             ?: throw IllegalStateException("Could not obtain Firebase ID token")
     }
 }

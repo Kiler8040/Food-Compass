@@ -133,6 +133,9 @@ private fun SearchResultRow(row: SearchRow, onAdd: () -> Unit, onRemove: () -> U
                 Text("Recipe amount: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
             }
             ZoneLabel(row.zone, row.shelfName)
+            if (row.product.soldOut) {
+                Text("Sold out", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.error)
+            }
             if (row.deal != null) {
                 Spacer(Modifier.height(2.dp))
                 DealBadge(row.deal)

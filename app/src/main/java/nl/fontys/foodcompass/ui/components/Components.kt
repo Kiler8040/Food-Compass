@@ -1,5 +1,7 @@
 package nl.fontys.foodcompass.ui.components
 
+import nl.fontys.foodcompass.data.model.Product
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -145,6 +147,10 @@ fun EmptyState(title: String, message: String, modifier: Modifier = Modifier, ac
         actions()
     }
 }
+
+/** Picture of a product, chosen by the app from the product's name and category (the server sends none). */
+fun productIcon(product: Product): String = productEmoji(product.name, product.category)
+
 
 /**
  * Picture for a product without photos: a food emoji by product name, else by category.

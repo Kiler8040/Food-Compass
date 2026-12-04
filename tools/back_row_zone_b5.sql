@@ -1,6 +1,6 @@
--- Fifth shelf row in Zone B5 (back of the store, next to the exit) for store 1.
+-- Fifth shelf row in the Drinks & Frozen zone (zone 15, formerly "Zone B5") (back of the store, next to the exit) for store 1.
 --
--- Zone B5 has a beacon but no shelves. This row holds the categories that have no product in
+-- This zone has a beacon but no shelves. This row holds the categories that have no product in
 -- the database yet: Drinks, Fish and Frozen. Same pattern as the other rows: four pickup points
 -- 1.5 m apart, 1 m in front of the zone's beacon point (id 7), linked to it at x = 4.8.
 -- Frozen food is closest to the exit so it stays cold.

@@ -153,7 +153,11 @@ fun FoodCompassNavHost(sharedUrl: String? = null, onSharedConsumed: () -> Unit =
     }
 }
 
-/** Loads the store data once; shows a spinner or an error with retry until it is ready. */
+/**
+ * Signs in anonymously, then loads the store data once; shows a spinner or an error with retry
+ * until it is ready. Without internet the sign-in can fail; the store is then loaded from the
+ * copy saved on the phone, so the app keeps working offline.
+ */
 @Composable
 private fun StoreGate(content: @Composable (Store) -> Unit) {
     val container = appContainer()
@@ -163,33 +167,24 @@ private fun StoreGate(content: @Composable (Store) -> Unit) {
     val state by repository.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 
-    var isAuthenticated by remember { mutableStateOf(false) }
-    var authError by remember { mutableStateOf<String?>(null) }
     var isAuthenticating by remember { mutableStateOf(true) }
-    LaunchedEffect(Unit) {
-        try {
-            authRepository.ensureAuthenticated()
-            authRepository.getIdToken()
 
+    suspend fun signIn() {
+        try {
             val user = authRepository.ensureAuthenticated()
             Log.d("FirebaseAuth", "Authenticated UID: ${user.uid}")
-
             authRepository.getIdToken()
             Log.d("FirebaseAuth", "ID token obtained")
-
-            isAuthenticated = true
-            authError = null
         } catch (e: Exception) {
-            authError = e.message ?: "Unknown authentication error"
+            // Not fatal: the store server is then skipped and the saved copy of the store is used.
             Log.e("FirebaseAuth", "Authentication failed", e)
-        } finally {
-            isAuthenticating = false
         }
     }
-    LaunchedEffect(isAuthenticated) {
-        if (isAuthenticated) {
-            repository.load()
-        }
+
+    LaunchedEffect(Unit) {
+        signIn()
+        isAuthenticating = false
+        repository.load()
     }
 
     when {
@@ -202,38 +197,6 @@ private fun StoreGate(content: @Composable (Store) -> Unit) {
                 CircularProgressIndicator()
                 Spacer(Modifier.height(8.dp))
                 Text("Signing in...")
-            }
-        }
-
-        !isAuthenticated -> Surface(Modifier.fillMaxSize()) {
-            Column(
-                Modifier.fillMaxSize().padding(32.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text("Authentication failed", style = MaterialTheme.typography.titleLarge)
-                Spacer(Modifier.height(8.dp))
-                Text(authError ?: "Could not sign in.", textAlign = TextAlign.Center)
-                Spacer(Modifier.height(16.dp))
-
-                Button(onClick = {
-                    scope.launch {
-                        isAuthenticating = true
-                        authError = null
-
-                        try {
-                            authRepository.ensureAuthenticated()
-                            authRepository.getIdToken()
-                            isAuthenticated = true
-                        } catch (e: Exception) {
-                            authError = e.message ?: "Unknown authentication error"
-                        } finally {
-                            isAuthenticating = false
-                        }
-                    }
-                }) {
-                    Text("Try again")
-                }
             }
         }
 
@@ -262,6 +225,7 @@ private fun StoreGate(content: @Composable (Store) -> Unit) {
                 Spacer(Modifier.height(16.dp))
                 Button(onClick = {
                     scope.launch {
+                        signIn()
                         repository.load(force = true)
                     }
                 }) {
@@ -269,6 +233,6 @@ private fun StoreGate(content: @Composable (Store) -> Unit) {
                 }
             }
         }
-        }
+    }
 }
 

@@ -8,7 +8,13 @@ import nl.fontys.foodcompass.data.model.Wall
 import nl.fontys.foodcompass.data.model.Zone
 import kotlin.math.abs
 
-/** Cosmetic backdrop only; never used by the route planner, positioning or product lookups. */
+/**
+ * Map layout of the demo store drawn from the server's own points: zone bands between the beacon
+ * anchors, a shelf section next to every pickup point and walls with the entrance/exit openings.
+ * Used only while the server sends no shapes of its own (shelf_units, walls, zone areas); as soon
+ * as it does, those are drawn instead. Cosmetic only; never used by the route planner, positioning
+ * or product lookups.
+ */
 internal data class DemoMapBackdrop(
     val bands: List<Zone>,
     val shelves: List<Rect>,
@@ -27,7 +33,7 @@ internal fun supportsDemoBackdrop(store: Store): Boolean {
     if (!near(entrance.x, 4.5f) || !near(entrance.y, 11.7f) ||
         !near(exit.x, 4.5f) || !near(exit.y, 0.3f)) return false
     val shelves = store.points.filter { it.type == PointType.SHELF }
-    // Four rows from the server, optionally the fifth row in Zone B5 (BackRowLayout / database).
+    // Four or five shelf rows (the fifth row, in the Drinks & Frozen zone, now comes from the server).
     val rowsY = if (shelves.any { near(it.y, 1.8f) }) listOf(1.8f, 3.8f, 5.8f, 7.8f, 9.8f) else listOf(3.8f, 5.8f, 7.8f, 9.8f)
     val expected = listOf(1.8f, 3.3f, 4.8f, 6.3f).flatMap { x -> rowsY.map { y -> x to y } }
     return shelves.size == expected.size && expected.all { (x, y) ->
