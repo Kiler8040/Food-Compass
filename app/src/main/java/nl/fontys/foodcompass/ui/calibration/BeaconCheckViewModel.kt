@@ -64,7 +64,7 @@ data class BeaconCheckUiState(
  * and for the accuracy tests: it records every reading (plus tape marks) to a CSV file.
  */
 class BeaconCheckViewModel(container: AppContainer, private val store: Store) : ViewModel() {
-    private val realScanner = BleBeaconScanner(container.appContext, uuid = null)
+    private val realScanner = BleBeaconScanner(container.appContext, store = store,uuid = null)
     private val simulatedScanner = SimulatedBeaconScanner(store)
     private val tracker = BeaconSignalTracker(store.beacons)
     private val estimator = ZoneEstimator(store.beacons)
