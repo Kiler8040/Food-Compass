@@ -25,6 +25,10 @@ import nl.fontys.foodcompass.positioning.SimulatedBeaconScanner
 import nl.fontys.foodcompass.positioning.ZoneEstimate
 import nl.fontys.foodcompass.positioning.ZoneEstimator
 import nl.fontys.foodcompass.positioning.RssiRecorder
+import nl.fontys.foodcompass.positioning.ZoneProof
+import nl.fontys.foodcompass.positioning.ZoneProofResult
+import nl.fontys.foodcompass.positioning.ZoneTestResult
+import nl.fontys.foodcompass.positioning.ZoneTester
 
 /** 1 m measurement: average RSSI over [MEASURE_MILLIS], to enter as "Measured power" in the Config Tool. */
 data class OneMetreMeasurement(
@@ -55,6 +59,13 @@ data class BeaconCheckUiState(
     val recordLabel: String = "",
     /** A finished recording is waiting to be saved. */
     val hasRecording: Boolean = false,
+    /** Evidence for the decided zone (same as the customer sees in navigation). */
+    val proof: ZoneProofResult? = null,
+    /** Zone the tester stands in during a running zone test; null = no test running. */
+    val zoneTestExpected: String? = null,
+    val zoneTestProgress: Float = 0f,
+    val zoneTestCondition: String = "clear",
+    val zoneTestResults: List<ZoneTestResult> = emptyList(),
 )
 
 /**
@@ -69,6 +80,8 @@ class BeaconCheckViewModel(container: AppContainer, private val store: Store) : 
     private val tracker = BeaconSignalTracker(store.beacons)
     private val estimator = ZoneEstimator(store.beacons)
     private val recorder = RssiRecorder()
+    private val proof = ZoneProof()
+    private val tester = ZoneTester()
     private val zoneByKey = store.beacons.associate { it.key to it.zoneId }
 
     private var scanJob: Job? = null
@@ -89,13 +102,14 @@ class BeaconCheckViewModel(container: AppContainer, private val store: Store) : 
     /** (Re)start scanning; also called after a permission was granted or Bluetooth was turned on. */
     fun start(simulate: Boolean = _state.value.simulated) {
         stop()
-        tracker.clear(); estimator.reset()
+        tracker.clear(); estimator.reset(); proof.reset(); tester.cancel()
         val scanner: BeaconScanner = if (simulate) simulatedScanner else realScanner
         val availability = scanner.availability()
         _state.update {
             it.copy(
                 availability = availability, simulated = simulate, scanError = null,
                 signals = tracker.snapshot(now()), estimate = null, measurement = null,
+                proof = null, zoneTestExpected = null, zoneTestProgress = 0f,
             )
         }
         if (availability != ScannerAvailability.READY) return
@@ -119,10 +133,19 @@ class BeaconCheckViewModel(container: AppContainer, private val store: Store) : 
                 tick++
                 val now = now()
                 val estimate = if (tick % TICKS_PER_WINDOW == 0) estimator.evaluate(now) else null
+                val proofResult = estimate?.let(proof::add)
+                val finished = estimate?.let { tester.add(it, now) }
+                finished?.let {
+                    recorder.note(now, "zone test ${it.number} end · ${if (it.passed) "PASS" else "FAIL"} · ${it.accuracyPercent} %")
+                }
                 _state.update { s ->
                     s.copy(
                         signals = tracker.snapshot(now),
                         estimate = estimate ?: s.estimate,
+                        proof = proofResult ?: s.proof,
+                        zoneTestExpected = if (tester.running) s.zoneTestExpected else null,
+                        zoneTestProgress = tester.progress(now),
+                        zoneTestResults = tester.results.toList(),
                         measurement = s.measurement?.let { updateMeasurement(it, now) },
                         recordedReadings = recorder.readings,
                     )
@@ -164,6 +187,35 @@ class BeaconCheckViewModel(container: AppContainer, private val store: Store) : 
     }
 
     fun csv(): String = recorder.csv()
+
+    // --- Zone test (BLE positioning accuracy) ------------------------------------------------------
+
+    fun setZoneTestCondition(condition: String) = _state.update { it.copy(zoneTestCondition = condition) }
+
+    /** The tester stands on the tape mark of [zoneId]; the next 15 windows are scored. */
+    fun startZoneTest(zoneId: String) {
+        val now = now()
+        val condition = _state.value.zoneTestCondition
+        tester.start(zoneId, condition, now)
+        // Simulation: put the simulated customer on that zone's beacon.
+        if (_state.value.simulated) {
+            store.beaconPointFor(zoneId)?.let(store.pointsById::get)?.let { simulatedScanner.position = it.x to it.y }
+        }
+        recorder.note(now, "zone test ${tester.results.size + 1} start · expected $zoneId · $condition")
+        _state.update { it.copy(zoneTestExpected = zoneId, zoneTestProgress = 0f) }
+    }
+
+    fun cancelZoneTest() {
+        tester.cancel()
+        _state.update { it.copy(zoneTestExpected = null, zoneTestProgress = 0f) }
+    }
+
+    fun clearZoneTests() {
+        tester.clearResults()
+        _state.update { it.copy(zoneTestResults = emptyList()) }
+    }
+
+    fun zoneTestCsv(): String = ZoneTester.csv(tester.results)
 
     private fun updateMeasurement(m: OneMetreMeasurement, now: Long): OneMetreMeasurement {
         if (!m.running) return m

@@ -39,6 +39,15 @@ struct ZoneEstimate: Equatable, Sendable {
     /// Two zones that stayed almost equally strong for [windowsToConfirm] windows in a row: the
     /// customer is between their beacons (e.g. in the pickup row between two zones).
     var between: Set<String>? = nil
+    /// Every zone heard in this window, strongest first (median RSSI of its beacon): the evidence
+    /// behind the decision, which ZoneProof turns into "why the app thinks you are here".
+    var ranking: [ZoneSignal] = []
+}
+
+/// Median RSSI of one zone's beacon in one window.
+struct ZoneSignal: Equatable, Sendable {
+    let zoneId: String
+    let rssi: Int
 }
 
 /// Parses Apple iBeacon manufacturer data (company id 0x004C), the format of the TEL0168 beacons.
@@ -119,8 +128,16 @@ final class ZoneEstimator {
         readings[key] = buffer
     }
 
+    private var lastRanking: [ZoneSignal] = []
+
     /// Close the current window and decide.
     func evaluate(now: Int64) -> ZoneEstimate {
+        var estimate = decide(now: now)
+        estimate.ranking = lastRanking
+        return estimate
+    }
+
+    private func decide(now: Int64) -> ZoneEstimate {
         // Drop old readings: a beacon we walked away from must not keep winning.
         for key in readings.keys { readings[key]?.removeAll { now - $0.timestampMillis > maxReadingAgeMillis } }
 
@@ -129,7 +146,8 @@ final class ZoneEstimator {
             let zone = zoneByBeacon[key]!
             zoneStrength[zone] = max(zoneStrength[zone] ?? .min, median(buffer.map(\.rssi)))
         }
-        let ranked = zoneStrength.sorted { $0.value > $1.value }
+        let ranked = zoneStrength.sorted { $0.value > $1.value || ($0.value == $1.value && $0.key < $1.key) }
+        lastRanking = ranked.map { ZoneSignal(zoneId: $0.key, rssi: $0.value) }
         let strongest = ranked.first
         let margin = strongest.map { s in ranked.count > 1 ? s.value - ranked[1].value : s.value - Self.noiseFloor }
 

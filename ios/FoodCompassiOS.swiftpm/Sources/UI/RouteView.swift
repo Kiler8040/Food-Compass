@@ -124,6 +124,7 @@ struct RouteView: View {
 
 private struct PositioningBanner: View {
     let model: NavigationModel
+    @State private var showProof = false
 
     var body: some View {
         let estimate = model.positioning
@@ -149,6 +150,16 @@ private struct PositioningBanner: View {
                     Text(title).font(.headline)
                     Text(detail).font(.caption).foregroundStyle(.secondary)
                 }
+                Spacer(minLength: 0)
+                if let proof = model.engine.proof { ProofBadge(level: proof.level) }
+            }
+            // "Why here?": the beacon signals behind the zone, so the customer can check it.
+            if estimate.status != .unavailable {
+                Button(showProof ? "Hide signal proof" : "Why here? Show beacon signals") { showProof.toggle() }
+                    .font(.caption.bold())
+            }
+            if showProof {
+                ZoneProofPanel(proof: model.engine.proof, zones: model.store.zonesById, simulated: model.simulate)
             }
             if estimate.status == .unavailable && !model.simulate {
                 HStack {

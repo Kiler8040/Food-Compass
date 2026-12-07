@@ -490,6 +490,8 @@ private struct PositionChip: View {
     let compassOn: Bool
     let compassReliable: Bool
     let stepsOn: Bool
+    /// Tap the chip to see the beacon signals behind the zone ("proof" that the customer is there).
+    @State private var showProof = false
 
     var body: some View {
         let estimate = model.positioning
@@ -507,13 +509,28 @@ private struct PositionChip: View {
         }()
         let withSteps = stepsOn && !controller.previewing ? label + " · \(controller.steps) steps" : label
         let text = !compassOn ? withSteps : withSteps + (compassReliable ? " · compass" : " · compass: move phone in a figure 8")
-        HStack(spacing: 6) {
-            Circle().fill(dot).frame(width: 8, height: 8)
-            Text(text).font(.callout).foregroundStyle(Color(hex: 0x3C4043))
+        let proof = controller.previewing ? nil : model.engine.proof
+        VStack(spacing: 6) {
+            HStack(spacing: 6) {
+                Circle().fill(proof?.level.color ?? dot).frame(width: 8, height: 8)
+                Text(text).font(.callout).foregroundStyle(Color(hex: 0x3C4043))
+                if let proof {
+                    Text("· \(proof.level.label.lowercased())").font(.callout.bold()).foregroundStyle(proof.level.color)
+                }
+            }
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .background(Color.white.opacity(0.94), in: Capsule())
+            .shadow(radius: 2)
+            .onTapGesture { if proof != nil { showProof.toggle() } }
+            if showProof, let proof {
+                ZoneProofPanel(proof: proof, zones: model.store.zonesById, simulated: model.simulate)
+                    .environment(\.colorScheme, .light)
+                    .padding(12)
+                    .frame(maxWidth: 420)
+                    .background(Color.white.opacity(0.97), in: RoundedRectangle(cornerRadius: 16))
+                    .shadow(radius: 3)
+            }
         }
-        .padding(.horizontal, 12).padding(.vertical, 6)
-        .background(Color.white.opacity(0.94), in: Capsule())
-        .shadow(radius: 2)
     }
 }
 

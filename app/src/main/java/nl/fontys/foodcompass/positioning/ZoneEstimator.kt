@@ -42,7 +42,15 @@ data class ZoneEstimate(
      * row: the customer is between their beacons (e.g. in the pickup row between two zones).
      */
     val between: Set<String>? = null,
+    /**
+     * Every zone heard in this window, strongest first (median RSSI of its beacon). This is the
+     * evidence behind the decision; [ZoneProof] turns it into "why the app thinks you are here".
+     */
+    val ranking: List<ZoneSignal> = emptyList(),
 )
+
+/** Median RSSI of one zone's beacon in one window. */
+data class ZoneSignal(val zoneId: String, val rssi: Int)
 
 /**
  * Pure zone estimator (no Android code, fully unit-tested). Every [evaluate] call is one window:
@@ -90,6 +98,13 @@ class ZoneEstimator(
 
     /** Close the current window and decide. */
     fun evaluate(nowMillis: Long): ZoneEstimate {
+        val estimate = decide(nowMillis)
+        return estimate.copy(ranking = lastRanking)
+    }
+
+    private var lastRanking: List<ZoneSignal> = emptyList()
+
+    private fun decide(nowMillis: Long): ZoneEstimate {
         // Drop old readings: a beacon we walked away from must not keep winning.
         readings.values.forEach { buffer ->
             while (buffer.isNotEmpty() && nowMillis - buffer.first().timestampMillis > maxReadingAgeMillis) buffer.removeFirst()
@@ -102,6 +117,7 @@ class ZoneEstimator(
             .mapValues { (_, values) -> values.max() }
 
         val ranked = zoneStrength.entries.sortedByDescending { it.value }
+        lastRanking = ranked.map { ZoneSignal(it.key, it.value) }
         val strongest = ranked.firstOrNull()
         val margin = strongest?.let { s -> ranked.getOrNull(1)?.let { s.value - it.value } ?: (s.value - NOISE_FLOOR) }
 

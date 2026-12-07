@@ -37,6 +37,7 @@ import nl.fontys.foodcompass.positioning.PositioningEngine
 import nl.fontys.foodcompass.positioning.PositioningStatus
 import nl.fontys.foodcompass.positioning.SimulatedBeaconScanner
 import nl.fontys.foodcompass.positioning.ZoneEstimate
+import nl.fontys.foodcompass.positioning.ZoneProofResult
 
 enum class PositionSource {
     ENTRANCE,
@@ -58,6 +59,8 @@ data class NavigationUiState(
     val positionConfident: Boolean = false,
     val positioning: ZoneEstimate = ZoneEstimate(PositioningStatus.NO_SIGNAL, null),
     val positioningZone: Zone? = null,
+    /** Evidence for [positioningZone]: beacon strength, lead over the next zone, stability. */
+    val proof: ZoneProofResult? = null,
     val collected: List<HandledItem> = emptyList(),
     val skipped: List<HandledItem> = emptyList(),
     val totalItems: Int = 0,
@@ -135,9 +138,9 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
         plan,
         lists,
         position,
-        combine(engine.state, simulate, ::Pair),
+        combine(engine.state, engine.proof, simulate, ::Triple),
         combine(walked, checkoutConfirmed, paceRepository.pace, ::Triple),
-    ) { plan, (total, collected, skippedItems), (pointId, source), (estimate, simulating), (walkedMetres, confirmed, pace) ->
+    ) { plan, (total, collected, skippedItems), (pointId, source), (estimate, proof, simulating), (walkedMetres, confirmed, pace) ->
         NavigationUiState(
             store = store,
             plan = plan,
@@ -147,6 +150,7 @@ class NavigationViewModel(container: AppContainer, private val store: Store) : V
                 estimate.status == PositioningStatus.CONFIRMED || estimate.status == PositioningStatus.MANUAL,
             positioning = estimate,
             positioningZone = estimate.zoneId?.let(store.zonesById::get),
+            proof = proof,
             collected = collected,
             skipped = skippedItems,
             totalItems = total,

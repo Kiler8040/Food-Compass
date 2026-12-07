@@ -141,6 +141,9 @@ final class SimulatedBeaconScanner: BeaconScanner {
 @Observable
 final class PositioningEngine {
     private(set) var state = ZoneEstimate(status: .noSignal, zoneId: nil)
+    /// Why the app thinks the customer is in this zone (signal strength, lead, stability).
+    private(set) var proof: ZoneProofResult?
+    @ObservationIgnored private let zoneProof = ZoneProof()
     private(set) var simulate = false
     /// Called for every published estimate (the navigation model snaps the blue dot with it).
     @ObservationIgnored var onEstimate: ((ZoneEstimate) -> Void)?
@@ -174,6 +177,7 @@ final class PositioningEngine {
     func start(simulate: Bool? = nil) {
         stop()
         running = true
+        if let simulate, simulate != self.simulate { zoneProof.reset() }
         if let simulate { self.simulate = simulate }
         let scanner: BeaconScanner = self.simulate ? simulatedScanner : realScanner
         if !self.simulate { realScanner.prepare() }
@@ -240,6 +244,7 @@ final class PositioningEngine {
 
     private func publish(_ estimate: ZoneEstimate) {
         state = estimate
+        proof = zoneProof.add(estimate)
         onEstimate?(estimate)
         ZoneReporter.report(storeId: store.id, estimate: estimate)
     }

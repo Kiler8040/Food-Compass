@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -87,6 +88,9 @@ import nl.fontys.foodcompass.domain.navigation.TargetSide
 import nl.fontys.foodcompass.domain.navigation.instruction
 import nl.fontys.foodcompass.domain.navigation.walkingDistanceLabel
 import nl.fontys.foodcompass.positioning.PositioningStatus
+import nl.fontys.foodcompass.ui.components.ZoneProofPanel
+import nl.fontys.foodcompass.ui.components.color
+import nl.fontys.foodcompass.ui.components.label
 import nl.fontys.foodcompass.ui.components.DealBadge
 import nl.fontys.foodcompass.ui.components.euro
 import nl.fontys.foodcompass.ui.components.formatDuration
@@ -633,11 +637,40 @@ private fun PositionChip(
             else -> "$withSteps · compass: move phone in a figure 8"
         }
     }
-    Surface(color = Color.White.copy(alpha = 0.94f), shape = RoundedCornerShape(50), shadowElevation = 3.dp) {
-        Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Surface(color = dot, shape = CircleShape, modifier = Modifier.size(8.dp)) {}
-            Spacer(Modifier.width(6.dp))
-            Text(label, style = MaterialTheme.typography.labelMedium, color = Color(0xFF3C4043))
+    // Tap the chip to see the beacon signals behind the zone ("proof" that the customer is there).
+    var showProof by remember { mutableStateOf(false) }
+    val proof = state.proof?.takeIf { !controller.previewing }
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Surface(
+            onClick = { if (proof != null) showProof = !showProof },
+            color = Color.White.copy(alpha = 0.94f),
+            shape = RoundedCornerShape(50),
+            shadowElevation = 3.dp,
+        ) {
+            Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Surface(color = proof?.level?.color() ?: dot, shape = CircleShape, modifier = Modifier.size(8.dp)) {}
+                Spacer(Modifier.width(6.dp))
+                Text(label, style = MaterialTheme.typography.labelMedium, color = Color(0xFF3C4043))
+                if (proof != null) {
+                    Text(
+                        " · ${proof.level.label().lowercase()}",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = proof.level.color(),
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
+        }
+        if (showProof && proof != null) {
+            Spacer(Modifier.size(6.dp))
+            Surface(
+                color = Color.White.copy(alpha = 0.97f),
+                shape = RoundedCornerShape(16.dp),
+                shadowElevation = 4.dp,
+                modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth(),
+            ) {
+                ZoneProofPanel(proof, state.store.zonesById, simulated = state.simulate, modifier = Modifier.padding(12.dp))
+            }
         }
     }
 }

@@ -64,6 +64,13 @@ import nl.fontys.foodcompass.positioning.PositioningStatus
 import nl.fontys.foodcompass.positioning.ScannerAvailability
 import nl.fontys.foodcompass.positioning.ZoneEstimate
 import nl.fontys.foodcompass.ui.components.SectionTitle
+import nl.fontys.foodcompass.ui.components.ZoneProofPanel
+import nl.fontys.foodcompass.positioning.ZoneTestResult
+import nl.fontys.foodcompass.positioning.ZoneTester
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
 import java.util.Locale
 
 /** Same thresholds as [nl.fontys.foodcompass.positioning.ZoneEstimator]. */
@@ -81,6 +88,14 @@ fun BeaconCheckScreen(viewModel: BeaconCheckViewModel, onBack: () -> Unit) {
             context.contentResolver.openOutputStream(uri)?.use { it.write(viewModel.csv().toByteArray(Charsets.UTF_8)) }
                 ?: error("Could not open the file")
             "Saved ${state.recordedReadings} readings and ${state.marks} marks."
+        }.getOrElse { "Could not save: ${it.message}" }
+    }
+    val saveTestsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        saveResult = runCatching {
+            context.contentResolver.openOutputStream(uri)?.use { it.write(viewModel.zoneTestCsv().toByteArray(Charsets.UTF_8)) }
+                ?: error("Could not open the file")
+            "Saved ${state.zoneTestResults.size} zone tests."
         }.getOrElse { "Could not save: ${it.message}" }
     }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
@@ -133,6 +148,27 @@ fun BeaconCheckScreen(viewModel: BeaconCheckViewModel, onBack: () -> Unit) {
                 )
             }
             item { ZoneDecisionCard(state.estimate, state.zones.mapValues { it.value.name }) }
+            item {
+                Card {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Signal proof (what the customer sees)", fontWeight = FontWeight.SemiBold)
+                        ZoneProofPanel(state.proof, state.zones, simulated = state.simulated)
+                    }
+                }
+            }
+            item {
+                ZoneTestCard(
+                    state = state,
+                    onCondition = viewModel::setZoneTestCondition,
+                    onStart = viewModel::startZoneTest,
+                    onCancel = viewModel::cancelZoneTest,
+                    onClear = viewModel::clearZoneTests,
+                    onSave = {
+                        val stamp = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())
+                        saveTestsLauncher.launch("zone-tests-$stamp.csv")
+                    },
+                )
+            }
             item {
                 RecorderCard(
                     state = state,
@@ -282,7 +318,8 @@ private fun ScannerBanner(
         simulated -> "Showing simulated beacons. These do not test the real hardware." to ("Use Bluetooth" to { onSimulate(false) })
         availability == ScannerAvailability.MISSING_PERMISSION ->
             "Allow nearby devices to scan for beacons." to ("Allow" to onAllow)
-        availability == ScannerAvailability.BLUETOOTH_OFF -> "Bluetooth is off. Turn it on, then retry." to ("Retry" to onRetry)
+        availability == ScannerAvailability.BLUETOOTH_OFF ->
+            "Bluetooth is off. Turn it on and tap ↻, or simulate." to ("Simulate" to { onSimulate(true) })
         availability == ScannerAvailability.UNSUPPORTED ->
             "This device has no Bluetooth LE (e.g. the emulator)." to ("Simulate" to { onSimulate(true) })
         else -> "Scanning for all iBeacons nearby…" to ("Simulate" to { onSimulate(true) })
@@ -451,6 +488,102 @@ private fun CalibrationTips() {
             "Save a recording after each test and keep the CSV files for the realisation report.",
         ).forEach {
             Text("• $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/**
+ * Zone test (#155 / #191): stand on the tape mark of a zone, tap the zone, stay 15 s.
+ * PASS = the app confirmed that zone in ≥ 80 % of the 1 s windows with a median lead ≥ 4 dB.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ZoneTestCard(
+    state: BeaconCheckUiState,
+    onCondition: (String) -> Unit,
+    onStart: (String) -> Unit,
+    onCancel: () -> Unit,
+    onClear: () -> Unit,
+    onSave: () -> Unit,
+) {
+    val conditions = listOf("clear", "person in between", "behind shelf", "phone in pocket", "walking")
+    val zoneIds = state.zones.keys.sorted()
+    Card {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Zone test", fontWeight = FontWeight.SemiBold)
+            Text(
+                "Stand on a zone's tape mark, pick the condition, tap the zone and stay 15 s. " +
+                    "PASS: that zone confirmed in ≥ 80 % of the seconds and ≥ 4 dB ahead.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            val expected = state.zoneTestExpected
+            if (expected != null) {
+                Text("Testing ${state.zones[expected]?.name ?: expected} · ${state.zoneTestCondition} – stay still")
+                LinearProgressIndicator(progress = { state.zoneTestProgress }, modifier = Modifier.fillMaxWidth())
+                OutlinedButton(onClick = onCancel) { Text("Cancel") }
+            } else {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    conditions.forEach { c ->
+                        FilterChip(selected = state.zoneTestCondition == c, onClick = { onCondition(c) }, label = { Text(c) })
+                    }
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    zoneIds.forEach { id ->
+                        Button(
+                            onClick = { onStart(id) },
+                            enabled = state.availability == ScannerAvailability.READY || state.simulated,
+                        ) { Text("I'm in ${state.zones[id]?.name ?: id}") }
+                    }
+                }
+            }
+            val results = state.zoneTestResults
+            if (results.isNotEmpty()) {
+                Text(
+                    "${results.count { it.passed }} of ${results.size} passed · overall ${ZoneTester.overallAccuracy(results)} % of seconds correct",
+                    fontWeight = FontWeight.SemiBold,
+                )
+                results.asReversed().forEach { ZoneTestRow(it, state.zones.mapValues { z -> z.value.name }) }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = onSave) { Text("Save CSV") }
+                    TextButton(onClick = onClear) { Text("Clear") }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ZoneTestRow(r: ZoneTestResult, zoneNames: Map<String, String>) {
+    val color = if (r.passed) Color(0xFF1E8E3E) else Color(0xFFD93025)
+    val wrong = r.answers.filterKeys { it != r.expectedZone }.entries.sortedByDescending { it.value }
+        .joinToString(", ") { (k, v) -> "${zoneNames[k] ?: k} $v s" }
+    Row(verticalAlignment = Alignment.Top) {
+        Surface(color = color, shape = RoundedCornerShape(6.dp)) {
+            Text(
+                if (r.passed) "PASS" else "FAIL",
+                color = Color.White,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+            )
+        }
+        Spacer(Modifier.width(8.dp))
+        Column {
+            Text(
+                "#${r.number} ${zoneNames[r.expectedZone] ?: r.expectedZone} · ${r.condition} · ${r.accuracyPercent} %",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Text(
+                listOfNotNull(
+                    r.medianOwnRssi?.let { "$it dBm" },
+                    r.medianMarginDb?.let { "lead ${it} dB" },
+                    r.firstCorrectAfterMillis?.let { String.format(Locale.US, "found after %.1f s", it / 1000.0) } ?: "never found",
+                    wrong.takeIf { it.isNotEmpty() }?.let { "other: $it" },
+                ).joinToString(" · "),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

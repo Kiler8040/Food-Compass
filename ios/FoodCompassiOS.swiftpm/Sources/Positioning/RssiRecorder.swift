@@ -7,7 +7,7 @@ import Foundation
  *    and record about 30 s per distance;
  *  - walk test: put tape marks on the floor every metre, start recording at the first mark and
  *    tap "Mark" at every mark you pass – the marks give the true position over time.
- * CSV columns: `time_ms,elapsed_s,event,uuid,major,minor,zone,rssi,label` (event = reading or mark).
+ * CSV columns: `time_ms,elapsed_s,event,uuid,major,minor,zone,rssi,label` (event = reading, mark or note).
  * Note: iOS delivers one value per beacon per second, already averaged by the system.
  */
 struct RssiRecorder {
@@ -50,6 +50,12 @@ struct RssiRecorder {
         marks += 1
         rows.append(line(now, "mark", "", "", "", "", "", extra: "mark \(marks)"))
         return marks
+    }
+
+    /// Free-text event, e.g. "zone test 3 start · expected Z2 · person in between".
+    mutating func note(now: Int64, _ text: String) {
+        guard recording, !full else { return }
+        rows.append(line(now, "note", "", "", "", "", "", extra: text))
     }
 
     func csv() -> String { ([Self.header] + rows).joined(separator: "\n") + "\n" }

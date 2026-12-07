@@ -9,7 +9,7 @@ import java.util.Locale
  *  - walk test: put tape marks on the floor every metre, start recording at the first mark and
  *    tap "Mark" at every mark you pass – the marks give the true position over time.
  * The result is a CSV file that opens in Excel / Google Sheets:
- * `time_ms,elapsed_s,event,uuid,major,minor,zone,rssi,label` (event = reading or mark).
+ * `time_ms,elapsed_s,event,uuid,major,minor,zone,rssi,label` (event = reading, mark or note).
  */
 class RssiRecorder(private val maxRows: Int = 200_000) {
     private val rows = ArrayList<String>()
@@ -50,6 +50,12 @@ class RssiRecorder(private val maxRows: Int = 200_000) {
         marks++
         rows += line(nowMillis, "mark", "", "", "", "", "", extra = "mark $marks")
         return marks
+    }
+
+    /** Free-text event, e.g. "zone test 3 start · expected Z2 · person in between". */
+    fun note(nowMillis: Long, text: String) {
+        if (!recording || full) return
+        rows += line(nowMillis, "note", "", "", "", "", "", extra = text)
     }
 
     fun csv(): String = buildString {

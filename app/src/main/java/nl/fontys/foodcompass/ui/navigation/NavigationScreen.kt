@@ -77,6 +77,8 @@ import nl.fontys.foodcompass.ui.components.DealPrice
 import nl.fontys.foodcompass.ui.components.EmptyState
 import nl.fontys.foodcompass.ui.components.SectionTitle
 import nl.fontys.foodcompass.ui.components.StoreMap
+import nl.fontys.foodcompass.ui.components.ProofBadge
+import nl.fontys.foodcompass.ui.components.ZoneProofPanel
 import nl.fontys.foodcompass.ui.components.ZoneLabel
 import nl.fontys.foodcompass.ui.components.euro
 import nl.fontys.foodcompass.ui.components.formatMinutes
@@ -333,6 +335,17 @@ private fun PositioningBanner(
                     Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                state.proof?.let { ProofBadge(it.level) }
+            }
+            // "Why here?": the beacon signals behind the zone, so the customer can check it.
+            var showProof by remember { mutableStateOf(false) }
+            if (estimate.status != PositioningStatus.UNAVAILABLE) {
+                TextButton(onClick = { showProof = !showProof }, contentPadding = PaddingValues(horizontal = 0.dp)) {
+                    Text(if (showProof) "Hide signal proof" else "Why here? Show beacon signals")
+                }
+            }
+            if (showProof) {
+                ZoneProofPanel(state.proof, state.store.zonesById, simulated = state.simulate)
             }
             if (estimate.status == PositioningStatus.UNAVAILABLE && !state.simulate) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {

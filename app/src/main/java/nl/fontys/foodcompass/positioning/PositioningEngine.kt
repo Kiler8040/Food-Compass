@@ -34,6 +34,11 @@ class PositioningEngine(
     private val _state = MutableStateFlow(ZoneEstimate(PositioningStatus.NO_SIGNAL, zoneId = null))
     val state: StateFlow<ZoneEstimate> = _state.asStateFlow()
 
+    private val zoneProof = ZoneProof()
+    private val _proof = MutableStateFlow<ZoneProofResult?>(null)
+    /** Why the app thinks the customer is in this zone (signal strength, lead, stability). */
+    val proof: StateFlow<ZoneProofResult?> = _proof.asStateFlow()
+
     private val proximity = BeaconProximity(store.beacons)
     private val _nearBeacon = MutableSharedFlow<BeaconPass>(extraBufferCapacity = 8)
     /** The customer just walked past this beacon (about 1 m), used to correct the step tracking. */
@@ -49,6 +54,7 @@ class PositioningEngine(
     /** (Re)start scanning. Safe to call repeatedly, e.g. after a permission was granted. */
     fun start(simulate: Boolean = this.simulate) {
         stop()
+        if (simulate != this.simulate) zoneProof.reset()
         this.simulate = simulate
         val scanner: BeaconScanner = if (simulate) simulatedScanner else realScanner
 
@@ -117,6 +123,7 @@ class PositioningEngine(
 
     private fun publish(estimate: ZoneEstimate) {
         _state.value = estimate
+        _proof.value = zoneProof.add(estimate)
         scope.launch {
             runCatching { reporter.report(store.id, estimate) }
                 .onFailure { Log.w(TAG, "Zone report failed", it) }
