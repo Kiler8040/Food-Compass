@@ -77,7 +77,7 @@ data class StoreSelectionUiState(
  */
 class StoreSelectionViewModel(container: AppContainer, store: Store) : ViewModel() {
     private val stores = listOf(store)
-    private val scanner = BleBeaconScanner(container.appContext, store.beacons.firstOrNull()?.uuid ?: "")
+    private val scanner = BleBeaconScanner(container.appContext, store)
     private var scanJob: Job? = null
 
     private val _state = MutableStateFlow(StoreSelectionUiState(stores, selectedStoreId = stores.singleOrNull()?.id))
