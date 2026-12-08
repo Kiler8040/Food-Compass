@@ -1,0 +1,21 @@
+# Food Compass demo: install page + Android APK + web version for iPhone.
+#   web    – nginx on http://localhost:8080 (site/ is copied into the image; start.sh rebuilds it)
+#   tunnel – optional public HTTPS address (Cloudflare quick tunnel, no account needed);
+#            start it with the "public" profile, see start.sh
+services:
+  web:
+    build: .
+    image: foodcompass-web
+    container_name: foodcompass-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: foodcompass-tunnel
+    command: tunnel --no-autoupdate --url http://web:80
+    depends_on:
+      - web
+    restart: unless-stopped
+    profiles: ["public"]

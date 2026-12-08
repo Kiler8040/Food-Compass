@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Compass for iPhone – scan</title>
+  <link rel="icon" href="app/icon-192.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #1B5E20; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { display: grid; place-items: center; text-align: center; }
+    .wrap { display: grid; justify-items: center; gap: 2.2vh; padding: 3vh; }
+    .title { display: flex; align-items: center; gap: 2vh; }
+    .title img { width: 9vh; height: 9vh; border-radius: 2vh; }
+    h1 { margin: 0; font-size: 7vh; }
+    #qr svg { width: 58vh; height: 58vh; max-width: 90vw; max-height: 90vw; background: #fff; border-radius: 3vh; padding: 2.5vh; box-sizing: border-box; }
+    p { margin: 0; font-size: 3.2vh; opacity: .95; }
+    .url { font-size: 2.4vh; opacity: .75; word-break: break-all; }
+    .os { display: flex; gap: 4vh; font-size: 2.8vh; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="title"><img src="app/icon-192.png" alt=""><h1>Food Compass</h1></div>
+    <div id="qr"></div>
+    <p>Scan with your phone camera</p>
+    <div class="os"><span>🍎 iPhone: opens in Safari · add it to your Home Screen</span></div>
+    <p class="url" id="url"></p>
+  </div>
+  <script src="vendor/qrcode.js"></script>
+  <script>
+    var target = new URLSearchParams(location.search).get("u") || (location.origin + "/");
+    var qr = qrcode(0, "M"); qr.addData(target); qr.make();
+    document.getElementById("qr").innerHTML = qr.createSvgTag({ cellSize: 8, margin: 1, scalable: true });
+    document.getElementById("url").textContent = target;
+  </script>
+</body>
+</html>
