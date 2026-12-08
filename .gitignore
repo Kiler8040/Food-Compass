@@ -26,3 +26,6 @@ backend/.venv/
 xcuserdata/
 .build/
 DerivedData/
+*.pyc
+.venv/
+.env

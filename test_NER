@@ -1,0 +1,39 @@
+from run_NER import RecipeToIngrediants
+
+
+recipe = """
+Comment “SEND” and I’ll DM you a link to my 300+ Recipe eBooks & Fat Loss Meal Plans with calorie tracking done for you!🔥📕
+
+Makes 3 servings
+
+Calories & Macros 📊
+Per serving: 371 cals 
+34g P | 15g C | 19g F
+
+Ingredients
+- 6 hard boiled eggs
+- 250g cooked king prawns/shrimp
+- 100g 0% Greek yoghurt
+- 60g light mayo
+- 6 seafood sticks (imitation crab)
+- 2 mini cucumbers diced
+- 2 tbsp green onion (green parts)
+- 20g crispy onions
+- 40ml sriracha
+- 2 tsp black sesame seeds
+- 2 tbsp chopped green onion (green parts)
+- 1/2 tsp cracked black pepper
+- Salt to taste (optional)
+
+Comment “SEND” and I’ll DM you a link to my 300+ Recipe eBooks & Fat Loss Meal Plans with calorie tracking done for you!🔥📕
+
+🏷️ #mealprep #highprotein #dynamiteroll
+ #easysnack
+"""
+
+extraction_ai = RecipeToIngrediants(
+    recipe,
+    save_output=True
+)
+
+print("Done test")

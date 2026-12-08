@@ -1,0 +1,5131 @@
+
+soy milk|Cheese|-1
+buutter|Butter|1
+tomaato sauce|Potatoes|-1
+ccarrots|Oats|-1
+virgin olive oil|Milk|-1
+abcon|Coffee|-1
+berad|Butter|-1
+beef steak|Rice|-1
+aslt|Flour|-1
+bananna|Apples|-1
+iceberg lettuce|Cereal|-1
+white flour|Rolls|-1
+bream|Onions|-1
+yogut|Milk|-1
+rolis|Sugar|-1
+wea|Cereal|-1
+olive il|Olive oil|1
+mini cucumbers|Tomato sauce|-1
+suar|Bread|-1
+chese|Salt|-1
+apgles|Potatoes|-1
+poqatoes|Milk|-1
+bread loaf|Potatoes|-1
+egg|Olive oil|-1
+chopped onions|Olive oil|-1
+tet|Coffee|-1
+penne|Cereal|-1
+baananas|Apples|-1
+rrolls|Rolls|1
+quick oats|Rolls|-1
+tga|Coffee|-1
+ground pork|Tomatoes|-1
+coffve|Tea|-1
+chopped cucumbers|Cheese|-1
+egss|Eggs|1
+salmon|Bacon|-1
+apples|Potatoes|-1
+cowfee|Cereal|-1
+cookie|Olive oil|-1
+floru|Yogurt|-1
+cucumbers|Cucumbers|1
+cilk|Cheese|-1
+minced beef|Yogurt|-1
+eggss|Cookies|-1
+tomato spaghetti sauce|Lettuce|-1
+cofffee|Cereal|-1
+cofee|Tea|-1
+rgce|Chicken|-1
+peanut butter|Flour|-1
+cdokies|Carrots|-1
+sliced bread|Bread|1
+breakfast cereal|Oats|-1
+long grain rice|Oats|-1
+lentils|Flour|-1
+wheat flakes|Apples|-1
+salb|Salt|1
+chiqken|Beef|-1
+apsta|Chicken|-1
+kosher salt|Yogurt|-1
+potattoes|Onions|-1
+tea bags|Tea|1
+ccookies|Potatoes|-1
+oniosn|Carrots|-1
+oniosn|Bananas|-1
+potateos|Potatoes|1
+cookeis|Cookies|1
+sugaar|Cucumbers|-1
+rlols|Rolls|1
+egls|Rolls|-1
+peper|Pepper|1
+lentils|Yogurt|-1
+coconut oil|Cucumbers|-1
+natural yogurt|Butter|-1
+dark chocolate|Pasta|-1
+hicken|Bacon|-1
+roll|Bread|-1
+rolsl|Coffee|-1
+ihicken|Olive oil|-1
+chocolat|Chocolate|1
+porridge oats|Oats|1
+lour|Yogurt|-1
+acon|Chicken|-1
+ananas|Bananas|1
+slt|Pasta|-1
+ygourt|Chicken|-1
+appples|Apples|1
+peppee|Apples|-1
+cuucumbers|Butter|-1
+flsur|Sugar|-1
+varrots|Cookies|-1
+crrots|Oats|-1
+shredded cheese|Cheese|1
+breadd|Eggs|-1
+ppepper|Apples|-1
+elttuce|Bread|-1
+milkk|Yogurt|-1
+lentils|Bacon|-1
+romaine lettuce|Rice|-1
+poqatoes|Onions|-1
+pbpper|Salt|-1
+passa|Tea|-1
+bahon|Carrots|-1
+aples|Potatoes|-1
+betf|Bacon|-1
+olls|Pepper|-1
+ricee|Cereal|-1
+egg|Beef|-1
+irce|Rice|1
+baon|Rolls|-1
+oalt|Sugar|-1
+cookie|Salt|-1
+chocolat|Sugar|-1
+tuna|Chicken|-1
+baco|Chocolate|-1
+soy milk|Apples|-1
+cerenl|Rice|-1
+cohcolate|Chicken|-1
+coconut oil|Beef|-1
+white rice|Pasta|-1
+plain yoghurt|Cheese|-1
+tmatoes|Oats|-1
+sall|Oats|-1
+basmati rice|Oats|-1
+ceese|Onions|-1
+rolgs|Tomato sauce|-1
+ceereal|Bacon|-1
+uomato sauce|Carrots|-1
+almond milk|Rolls|-1
+suggar|Pepper|-1
+pottoes|Potatoes|1
+ripe banana|Rolls|-1
+gegs|Eggs|1
+rgce|Cereal|-1
+rrice|Rice|1
+abcon|Cucumbers|-1
+light olive oil|Butter|-1
+pasta|Pasta|1
+soft butter|Olive oil|-1
+passta|Pepper|-1
+saalt|Salt|1
+patsa|Cereal|-1
+flsur|Rolls|-1
+coogies|Sugar|-1
+chopped onions|Bananas|-1
+cinnamon|Butter|-1
+almond milk|Pasta|-1
+otas|Potatoes|-1
+yogurtt|Butter|-1
+rlls|Coffee|-1
+cheesw|Tomatoes|-1
+elttuce|Tomato sauce|-1
+carrots|Carrots|1
+cane sugar|Lettuce|-1
+coconut oil|Tomato sauce|-1
+butyer|Cheese|-1
+chopped carrot|Pepper|-1
+roll|Rolls|1
+oniions|Pepper|-1
+cheesw|Coffee|-1
+coogies|Chocolate|-1
+pasna|Rice|-1
+olqve oil|Cheese|-1
+toomatoes|Cereal|-1
+granny smith apple|Cucumbers|-1
+carrrots|Sugar|-1
+ccumbers|Milk|-1
+beef strips|Salt|-1
+olie oil|Rice|-1
+psata|Rolls|-1
+leettuce|Tomato sauce|-1
+tomtaoes|Eggs|-1
+hutter|Cheese|-1
+sliced bread|Milk|-1
+cedeal|Tomato sauce|-1
+chiken|Cucumbers|-1
+cricken|Rice|-1
+porridge oats|Olive oil|-1
+cucumbesr|Tomatoes|-1
+oilve oil|Lettuce|-1
+fluor|Salt|-1
+tomato sauec|Rice|-1
+carrot|Oats|-1
+rice|Cereal|-1
+ptoatoes|Potatoes|1
+sugaar|Sugar|1
+cucumbero|Carrots|-1
+black tea|Tea|1
+bzef|Butter|-1
+burger buns|Flour|-1
+roll|Chocolate|-1
+beeef|Bacon|-1
+letuce|Cucumbers|-1
+potato|Potatoes|1
+lentils|Pasta|-1
+omato sauce|Eggs|-1
+pastaa|Lettuce|-1
+oive oil|Onions|-1
+cteese|Rolls|-1
+bacon|Beef|-1
+wheat flour|Rolls|-1
+cornflakes|Tomatoes|-1
+olqve oil|Pepper|-1
+oams|Olive oil|-1
+tomatoes|Oats|-1
+lentils|Rice|-1
+banans|Pasta|-1
+gouda|Cheese|1
+yogurt|Bananas|-1
+qacon|Chicken|-1
+cocolate|Bananas|-1
+cooffee|Apples|-1
+oast|Cereal|-1
+breadd|Flour|-1
+ccheese|Butter|-1
+ssugar|Sugar|1
+chocoalte|Chocolate|1
+rihe|Cereal|-1
+chocolaate|Tea|-1
+asta|Oats|-1
+aslt|Salt|1
+carros|Rolls|-1
+cucumbers|Cheese|-1
+bell pepper|Sugar|-1
+cofffe|Potatoes|-1
+peppper|Sugar|-1
+bdef|Apples|-1
+potatoess|Onions|-1
+rhce|Pepper|-1
+cracked pepper|Sugar|-1
+tuna|Bread|-1
+cheeese|Cheese|1
+cucumber|Chicken|-1
+letttuce|Flour|-1
+toatoes|Bread|-1
+roolls|Bread|-1
+eef|Beef|1
+bread buns|Rolls|1
+tats|Oats|1
+carots|Lettuce|-1
+carots|Onions|-1
+flur|Chicken|-1
+flouur|Olive oil|-1
+sea salt|Rolls|-1
+almond milk|Cucumbers|-1
+appoes|Bananas|-1
+bell pepper|Cheese|-1
+cucumbrs|Cucumbers|1
+coffee|Milk|-1
+coffve|Rolls|-1
+ceereal|Salt|-1
+buter|Cheese|-1
+bell pepper|Cookies|-1
+cucumbbers|Cheese|-1
+peanut butter|Milk|-1
+coconut oil|Bananas|-1
+tet|Cheese|-1
+plain yogurt|Yogurt|1
+cookies|Chicken|-1
+butter|Cheese|-1
+suggar|Onions|-1
+tomatos|Beef|-1
+rrice|Oats|-1
+sliced apples|Potatoes|-1
+rlls|Apples|-1
+ribe|Pasta|-1
+appes|Yogurt|-1
+ygourt|Cheese|-1
+white flour|Carrots|-1
+shredded cheese|Pasta|-1
+bezf|Bread|-1
+tomato ssauce|Apples|-1
+apsta|Flour|-1
+sliced cheese|Cheese|1
+olive il|Cucumbers|-1
+cucumbero|Cucumbers|1
+lettuye|Beef|-1
+rdce|Cereal|-1
+bbananas|Bacon|-1
+rolls|Pasta|-1
+whole milk|Cheese|-1
+chiccken|Rice|-1
+coarse salt|Tomatoes|-1
+olour|Bananas|-1
+mini cucumbers|Butter|-1
+buter|Milk|-1
+almond milk|Butter|-1
+chickne|Yogurt|-1
+bananas|Bananas|1
+rhce|Rice|1
+peanut butter|Eggs|-1
+cookibs|Yogurt|-1
+bacop|Bacon|1
+paples|Pasta|-1
+smoked bacon|Salt|-1
+baocn|Sugar|-1
+cold pressed olive oil|Chicken|-1
+peanut butter|Olive oil|-1
+cooffee|Olive oil|-1
+tats|Pasta|-1
+coffee beans|Carrots|-1
+ats|Pasta|-1
+tomato sauec|Oats|-1
+bbananas|Olive oil|-1
+ronls|Sugar|-1
+appls|Oats|-1
+tomato sauch|Bread|-1
+salad lettuce|Salt|-1
+carkots|Cereal|-1
+bgef|Chicken|-1
+coicken|Cookies|-1
+fllour|Rolls|-1
+diced beef|Bacon|-1
+crrots|Coffee|-1
+carroots|Cookies|-1
+olivve oil|Cheese|-1
+cucumlers|Chocolate|-1
+kosher salt|Sugar|-1
+almond milk|Bacon|-1
+ptoatoes|Butter|-1
+tomaato sauce|Tomato sauce|1
+bacon|Onions|-1
+appoes|Chocolate|-1
+bbacon|Yogurt|-1
+baannas|Bacon|-1
+ats|Apples|-1
+ptatoes|Tomatoes|-1
+garlic|Tomatoes|-1
+ccookies|Chicken|-1
+chicken thighs|Flour|-1
+dinner rolls|Oats|-1
+cinnamon|Bananas|-1
+oygurt|Butter|-1
+passa|Bacon|-1
+ssalt|Beef|-1
+tomajo sauce|Tomato sauce|1
+teaa|Tea|1
+ground pork|Bacon|-1
+tomatoees|Tomatoes|1
+coarse salt|Sugar|-1
+cilk|Coffee|-1
+caryots|Carrots|1
+green apples|Apples|1
+sugr|Sugar|1
+jasmine rice|Cereal|-1
+baccon|Bacon|1
+olie oil|Olive oil|1
+chcoolate|Chicken|-1
+white potatoes|Onions|-1
+bytter|Carrots|-1
+baby carrots|Cheese|-1
+ground pork|Salt|-1
+rhlls|Cheese|-1
+buutter|Yogurt|-1
+coxfee|Tea|-1
+cchicken|Bread|-1
+tomattoes|Tomatoes|1
+ssalt|Olive oil|-1
+full fat milk|Chocolate|-1
+bannaas|Onions|-1
+millk|Yogurt|-1
+potattoes|Tomatoes|-1
+lettuec|Bananas|-1
+butyer|Bacon|-1
+ground pork|Beef|-1
+tread|Yogurt|-1
+saltt|Pepper|-1
+potaoes|Bacon|-1
+sall|Pasta|-1
+fresh apples|Oats|-1
+tomates|Chicken|-1
+poqatoes|Carrots|-1
+egxs|Cheese|-1
+quick oats|Bacon|-1
+romaine lettuce|Onions|-1
+beeef|Salt|-1
+betf|Bread|-1
+baking flour|Rolls|-1
+egggs|Carrots|-1
+oive oil|Rolls|-1
+all purpose flour|Tomato sauce|-1
+kasta|Rice|-1
+riice|Oats|-1
+cohcolate|Apples|-1
+ricce|Rolls|-1
+baon|Coffee|-1
+coconut oil|Cookies|-1
+chiqken|Cheese|-1
+breaad|Lettuce|-1
+basmati rice|Tomatoes|-1
+bell pepper|Pepper|-1
+sugjr|Pepper|-1
+bell pepper|Oats|-1
+cookeis|Rolls|-1
+breakfast cereal|Pasta|-1
+coarse salt|Chocolate|-1
+soy milk|Bacon|-1
+imlk|Yogurt|-1
+penne|Butter|-1
+ground pork|Potatoes|-1
+yeef|Eggs|-1
+basmati rice|Rice|1
+chicken fillet|Bacon|-1
+lyttuce|Lettuce|1
+coarse salt|Apples|-1
+cheese|Tomato sauce|-1
+braed|Beef|-1
+cucumebrs|Cereal|-1
+bell pepper|Apples|-1
+bezf|Carrots|-1
+lettace|Onions|-1
+fresh tomatoes|Pepper|-1
+ugar|Rice|-1
+oams|Rice|-1
+toomatoes|Tomato sauce|-1
+onipns|Carrots|-1
+chocoolate|Cookies|-1
+cuucumbers|Olive oil|-1
+diced beef|Rice|-1
+applzs|Tomato sauce|-1
+almond milk|Yogurt|-1
+paasta|Cookies|-1
+befe|Oats|-1
+breod|Onions|-1
+ptatoes|Cheese|-1
+salted butter|Beef|-1
+ceeal|Oats|-1
+cheee|Yogurt|-1
+cookibs|Cookies|1
+cowfee|Bananas|-1
+sallt|Chicken|-1
+tomaatoes|Onions|-1
+eef|Chicken|-1
+bananas|Cookies|-1
+bea|Bread|-1
+filter coffee|Butter|-1
+ttomatoes|Apples|-1
+abcon|Bacon|1
+sliced bread|Flour|-1
+mik|Bread|-1
+bnaanas|Onions|-1
+ground pork|Rice|-1
+bacop|Chicken|-1
+cchicken|Bacon|-1
+tommato sauce|Butter|-1
+poattoes|Sugar|-1
+satl|Salt|1
+oatq|Beef|-1
+baon|Bananas|-1
+irce|Cereal|-1
+sugra|Tomatoes|-1
+cocolate|Potatoes|-1
+tomtao sauce|Tomatoes|-1
+pastaa|Oats|-1
+letttuce|Pasta|-1
+roasted coffee|Coffee|1
+rolgs|Apples|-1
+yogrut|Flour|-1
+ccheese|Milk|-1
+lour|Chocolate|-1
+cereal|Oats|-1
+ppper|Pepper|1
+pples|Pepper|-1
+extra virgin olive oil|Bacon|-1
+banans|Apples|-1
+peanut butter|Pepper|-1
+table salt|Cereal|-1
+ugar|Potatoes|-1
+sliced bacon|Beef|-1
+bea|Sugar|-1
+cweese|Tomato sauce|-1
+ppeper|Sugar|-1
+pejper|Olive oil|-1
+salted butter|Butter|1
+ground pork|Sugar|-1
+cookise|Chocolate|-1
+mlik|Butter|-1
+bacon strips|Carrots|-1
+coconut oil|Cereal|-1
+cucumbres|Potatoes|-1
+bacoy|Onions|-1
+oluve oil|Sugar|-1
+olls|Pasta|-1
+potateos|Sugar|-1
+psata|Cereal|-1
+banana|Coffee|-1
+elttuce|Lettuce|1
+salb|Butter|-1
+chicken meat|Beef|-1
+baby potatoes|Cereal|-1
+cookise|Tomatoes|-1
+ground pork|Chocolate|-1
+mmilk|Milk|1
+fresh lettuce|Pepper|-1
+cereal flakes|Apples|-1
+ejgs|Cheese|-1
+buter|Butter|1
+cane sugar|Beef|-1
+tomato suace|Potatoes|-1
+chopped cucumbers|Chicken|-1
+ground coffee|Rice|-1
+yogurt|Cheese|-1
+rolled oats|Pasta|-1
+onios|Lettuce|-1
+ralt|Salt|1
+linguine|Pasta|1
+pepepr|Flour|-1
+breakfast cereal|Cheese|-1
+usgar|Flour|-1
+bacon strips|Chicken|-1
+lettue|Salt|-1
+baon|Bacon|1
+rgce|Pasta|-1
+dea|Tea|1
+cucumbero|Cereal|-1
+unsalted butter|Pepper|-1
+cookigs|Cookies|1
+chiccken|Beef|-1
+tuna|Onions|-1
+yogrut|Cereal|-1
+cheee|Cereal|-1
+hutter|Milk|-1
+bran flakes|Cereal|1
+unsalted butter|Apples|-1
+bannaas|Sugar|-1
+plain yoghurt|Flour|-1
+bef|Bananas|-1
+oatu|Olive oil|-1
+rols|Rolls|1
+ripe banana|Tomato sauce|-1
+choctlate|Salt|-1
+applees|Rolls|-1
+ymgurt|Butter|-1
+olive oill|Onions|-1
+cokies|Salt|-1
+varrots|Yogurt|-1
+sallt|Bacon|-1
+okts|Sugar|-1
+cheesw|Milk|-1
+tomato cooking sauce|Lettuce|-1
+pastp|Cereal|-1
+mik|Cheese|-1
+bacon strips|Bacon|1
+ccumbers|Cereal|-1
+chocolatd|Rolls|-1
+uomato sauce|Oats|-1
+satl|Potatoes|-1
+chicke|Chicken|1
+olive il|Rice|-1
+lettuye|Salt|-1
+oams|Cereal|-1
+butyer|Butter|1
+soy milk|Lettuce|-1
+burger buns|Sugar|-1
+fresh lettuce|Onions|-1
+pepperr|Apples|-1
+aapples|Bananas|-1
+onxons|Bacon|-1
+chopped cucumbers|Coffee|-1
+cucumbesr|Cheese|-1
+yyogurt|Cheese|-1
+chreal|Oats|-1
+roolls|Onions|-1
+rrice|Cereal|-1
+onnions|Onions|1
+chicken eggs|Yogurt|-1
+tomatoex|Tomato sauce|-1
+sliced apples|Olive oil|-1
+sugarr|Milk|-1
+ongons|Coffee|-1
+oea|Rice|-1
+ooats|Rice|-1
+tomato suace|Lettuce|-1
+salmon|Oats|-1
+skimmed milk|Tomatoes|-1
+chocolate chip cookies|Potatoes|-1
+suagr|Flour|-1
+bell pepper|Eggs|-1
+potatows|Lettuce|-1
+tomaatoes|Oats|-1
+olive oil|Pasta|-1
+oinons|Carrots|-1
+bonanas|Apples|-1
+lettcue|Beef|-1
+oatmeal cookies|Cookies|1
+carrrots|Bread|-1
+mmilk|Cheese|-1
+bahon|Tomato sauce|-1
+satl|Chocolate|-1
+flsur|Tomatoes|-1
+adples|Chocolate|-1
+toatoes|Olive oil|-1
+apeles|Cheese|-1
+table salt|Salt|1
+lettuuce|Tomato sauce|-1
+yyogurt|Butter|-1
+oniosn|Chicken|-1
+chocolate chips|Tomatoes|-1
+macaroni|Chicken|-1
+cereall|Eggs|-1
+ptoatoes|Onions|-1
+buns|Carrots|-1
+fresh bananas|Oats|-1
+yogut|Apples|-1
+cold pressed olive oil|Cucumbers|-1
+paples|Bananas|-1
+lettue|Chocolate|-1
+floour|Yogurt|-1
+ceral|Bread|-1
+tomato cooking sauce|Tomato sauce|1
+green tea|Cereal|-1
+chicken breast|Butter|-1
+tuna|Salt|-1
+ggs|Tomatoes|-1
+chiccken|Chicken|1
+ats|Cereal|-1
+diced bacon|Beef|-1
+greek yogurt|Bananas|-1
+applus|Pepper|-1
+ejgs|Rolls|-1
+tea|Tea|1
+cooffee|Cereal|-1
+bell pepper|Flour|-1
+brown rice|Pasta|-1
+onoins|Cookies|-1
+peppercorns|Chicken|-1
+tga|Tea|1
+green tea|Bread|-1
+lentils|Butter|-1
+ric|Oats|-1
+cffee|Cereal|-1
+prpper|Sugar|-1
+tomato auce|Lettuce|-1
+bjef|Bacon|-1
+eggs|Cookies|-1
+bananna|Bananas|1
+cucumlers|Butter|-1
+sugaar|Salt|-1
+cinnamon|Coffee|-1
+ground pork|Cookies|-1
+mushrooms|Pepper|-1
+pepwer|Salt|-1
+flur|Bacon|-1
+aapples|Tea|-1
+apgles|Carrots|-1
+sliced bread|Rolls|-1
+bacon strips|Beef|-1
+plum tomatoes|Lettuce|-1
+slt|Pepper|-1
+chocolate|Chocolate|1
+pafta|Cereal|-1
+sutar|Bread|-1
+tomato auce|Bread|-1
+cookies|Cookies|1
+rice|Pasta|-1
+cookeis|Chocolate|-1
+cucumbrs|Bread|-1
+onins|Pasta|-1
+aple|Onions|-1
+extra virgin olive oil|Lettuce|-1
+loose leaf tea|Lettuce|-1
+paples|Salt|-1
+tomtoes|Tomatoes|1
+onxons|Rolls|-1
+pbpper|Pepper|1
+cepeal|Oats|-1
+cucumberss|Cucumbers|1
+oive oil|Butter|-1
+plain flour|Flour|1
+large eggs|Cheese|-1
+ebef|Bacon|-1
+lentils|Olive oil|-1
+banans|Tomatoes|-1
+oazs|Beef|-1
+rhce|Oats|-1
+olour|Coffee|-1
+yourt|Butter|-1
+pastp|Pasta|1
+rlols|Carrots|-1
+ground pork|Tomato sauce|-1
+tomato based sauce|Chicken|-1
+chocolate bar|Eggs|-1
+cofffee|Butter|-1
+oliv oil|Onions|-1
+rlols|Bread|-1
+heese|Yogurt|-1
+wheat flakes|Potatoes|-1
+diced tomatoes|Bananas|-1
+tomaatoes|Tomato sauce|-1
+chocolate chips|Tea|-1
+beef mince|Bread|-1
+lour|Flour|1
+baananas|Bananas|1
+oygurt|Yogurt|1
+tea|Pasta|-1
+tef|Bread|-1
+cofffee|Cheese|-1
+chocolate chips|Cookies|-1
+tomates|Tomatoes|1
+bread|Potatoes|-1
+bacop|Oats|-1
+sat|Bacon|-1
+butetr|Milk|-1
+sugr|Flour|-1
+fusilli|Cereal|-1
+cucumbrs|Flour|-1
+cookise|Milk|-1
+caarrots|Olive oil|-1
+wea|Pepper|-1
+lentils|Pepper|-1
+yeef|Flour|-1
+cchocolate|Potatoes|-1
+olivve oil|Cookies|-1
+brea|Cereal|-1
+rdce|Oats|-1
+sugwr|Eggs|-1
+ground pork|Onions|-1
+lour|Bread|-1
+lettuuce|Butter|-1
+lpples|Apples|1
+ptatoes|Milk|-1
+banansa|Chocolate|-1
+chocolate pieces|Cookies|-1
+loose leaf tea|Coffee|-1
+rlls|Tea|-1
+wheat flakes|Pasta|-1
+sugar|Rice|-1
+bannaas|Cookies|-1
+tomajo sauce|Eggs|-1
+chocolte|Cheese|-1
+ttea|Rolls|-1
+cchocolate|Chocolate|1
+ptoatoes|Rice|-1
+rcie|Rice|1
+mlik|Milk|1
+toa|Tea|1
+fresh eggs|Olive oil|-1
+cinnamon|Tea|-1
+cookies|Potatoes|-1
+cerenl|Oats|-1
+cheeese|Butter|-1
+poattoes|Potatoes|1
+unsalted butter|Cheese|-1
+egg|Rice|-1
+tomato|Flour|-1
+applss|Flour|-1
+tommato sauce|Salt|-1
+ananas|Coffee|-1
+oilve oil|Cookies|-1
+coffeee|Cereal|-1
+chickne|Beef|-1
+olive oel|Rolls|-1
+ground black pepper|Lettuce|-1
+creal|Cereal|1
+olive oill|Tea|-1
+lentils|Cookies|-1
+oliv oil|Bananas|-1
+acrrots|Oats|-1
+fresh milk|Rolls|-1
+apple|Cheese|-1
+ceral|Cereal|1
+cweese|Yogurt|-1
+buttr|Eggs|-1
+orlls|Cucumbers|-1
+ice|Eggs|-1
+pltatoes|Oats|-1
+ssugar|Flour|-1
+mushrooms|Potatoes|-1
+salad lettuce|Tea|-1
+appls|Bananas|-1
+potateos|Carrots|-1
+cucumbrs|Oats|-1
+fine salt|Coffee|-1
+ocffee|Yogurt|-1
+choctlate|Chocolate|1
+oajs|Rolls|-1
+greek yogurt|Tomatoes|-1
+diced beef|Lettuce|-1
+baby carrots|Bacon|-1
+caryots|Cheese|-1
+tomato spaghetti sauce|Tomato sauce|1
+peppercorns|Salt|-1
+white rice|Rice|1
+pples|Bananas|-1
+tlmatoes|Tomatoes|1
+pejper|Pepper|1
+oatf|Chocolate|-1
+cookirs|Carrots|-1
+soy milk|Cookies|-1
+cteese|Eggs|-1
+tra|Tea|1
+ygourt|Cereal|-1
+oatmeal|Cereal|-1
+cchocolate|Chicken|-1
+tomato pasta sauce|Beef|-1
+sugar|Salt|-1
+fresh cucumber|Butter|-1
+almond milk|Lettuce|-1
+bbananas|Apples|-1
+ewgs|Chocolate|-1
+geef|Bacon|-1
+baannas|Chocolate|-1
+oatmeal|Rice|-1
+milk chocolate|Chocolate|1
+butetr|Butter|1
+soy milk|Cucumbers|-1
+garlic|Eggs|-1
+milk|Chicken|-1
+granny smith apple|Beef|-1
+slat|Bacon|-1
+soy milk|Yogurt|-1
+omato sauce|Potatoes|-1
+tomato sauco|Oats|-1
+lettuye|Lettuce|1
+miilk|Cheese|-1
+oygurt|Flour|-1
+tlmatoes|Pepper|-1
+cocolate|Oats|-1
+yogrut|Yogurt|1
+onipns|Potatoes|-1
+tuna|Lettuce|-1
+ccookies|Cookies|1
+ricee|Milk|-1
+bacop|Beef|-1
+mlik|Apples|-1
+tra|Bacon|-1
+bananas|Onions|-1
+diced beef|Chicken|-1
+virgin olive oil|Chocolate|-1
+cowfee|Cheese|-1
+white potatoes|Potatoes|1
+cohcolate|Cookies|-1
+white onions|Carrots|-1
+rollls|Rolls|1
+appes|Bananas|-1
+sal|Pasta|-1
+ground beef|Beef|1
+extra virgin olive oil|Cereal|-1
+carrocs|Potatoes|-1
+apeles|Milk|-1
+rihe|Oats|-1
+hicken|Chicken|1
+sea salt|Cheese|-1
+tomatoe|Potatoes|-1
+bbananas|Butter|-1
+flor|Bread|-1
+butyer|Carrots|-1
+tomato spaghetti sauce|Potatoes|-1
+ground black pepper|Flour|-1
+egls|Oats|-1
+black tea|Sugar|-1
+cofffee|Coffee|1
+pastz|Bananas|-1
+ttea|Coffee|-1
+lettce|Beef|-1
+carrotss|Cereal|-1
+pottoes|Cookies|-1
+ssugar|Chocolate|-1
+grated cheese|Rice|-1
+ebef|Beef|1
+light olive oil|Bananas|-1
+sliced apples|Apples|1
+cncumbers|Cucumbers|1
+acon|Cucumbers|-1
+coffve|Coffee|1
+garlic|Tea|-1
+olls|Flour|-1
+cheesee|Pepper|-1
+ongons|Onions|1
+wheat flour|Bread|-1
+almond milk|Rice|-1
+plain flour|Olive oil|-1
+cuucmbers|Milk|-1
+tomato sauce|Oats|-1
+potatoes|Onions|-1
+peanut butter|Rice|-1
+cookiies|Oats|-1
+potato|Coffee|-1
+tomatoees|Tomato sauce|-1
+instant coffee|Tea|-1
+baccon|Coffee|-1
+poqatoes|Bacon|-1
+salmon|Olive oil|-1
+coconut oil|Bacon|-1
+yogrt|Bananas|-1
+tomatos|Sugar|-1
+onnions|Bananas|-1
+chocoolate|Rice|-1
+cane sugar|Pepper|-1
+bacn|Chicken|-1
+rlls|Chocolate|-1
+cucmubers|Cheese|-1
+rdce|Olive oil|-1
+rolis|Onions|-1
+ronls|Flour|-1
+tea|Onions|-1
+sugar|Pepper|-1
+passa|Cereal|-1
+chicken fillet|Onions|-1
+rcie|Oats|-1
+bbeef|Bacon|-1
+cffee|Cheese|-1
+onioons|Carrots|-1
+flouu|Bread|-1
+almond milk|Eggs|-1
+sliced cheese|Milk|-1
+cedeal|Pasta|-1
+abcon|Butter|-1
+unsalted butter|Butter|1
+white bread|Cereal|-1
+nggs|Yogurt|-1
+salad lettuce|Tomato sauce|-1
+paasta|Cheese|-1
+coconut oil|Apples|-1
+salmon|Salt|-1
+ccumbers|Chocolate|-1
+usgar|Sugar|1
+bell pepper|Chocolate|-1
+lettace|Butter|-1
+soft butter|Yogurt|-1
+tomato pasta sauce|Rice|-1
+mushrooms|Olive oil|-1
+sall|Bananas|-1
+bacon|Milk|-1
+granulated sugar|Oats|-1
+oniions|Carrots|-1
+aslt|Cereal|-1
+flour|Rolls|-1
+ananas|Bread|-1
+baananas|Onions|-1
+caster sugar|Coffee|-1
+aslt|Pepper|-1
+ocffee|Cheese|-1
+cedeal|Milk|-1
+mushrooms|Salt|-1
+cheeso|Butter|-1
+potatoes|Carrots|-1
+coffee beans|Tomato sauce|-1
+bee|Eggs|-1
+kasta|Cereal|-1
+cherry tomatoes|Tomato sauce|-1
+pafta|Rice|-1
+toomatoes|Potatoes|-1
+suar|Sugar|1
+salmon|Tomatoes|-1
+sweet biscuits|Flour|-1
+ceese|Milk|-1
+oatmeal|Pasta|-1
+long grain rice|Tea|-1
+ptatoes|Onions|-1
+soy milk|Bananas|-1
+bea|Beef|-1
+salmon|Cereal|-1
+pepepr|Sugar|-1
+chocolate cookies|Chocolate|-1
+light olive oil|Tea|-1
+pples|Tea|-1
+banznas|Butter|-1
+bukter|Milk|-1
+salt|Beef|-1
+bacon|Bananas|-1
+chocolate bar|Tea|-1
+peppr|Butter|-1
+floru|Tomato sauce|-1
+braed|Rolls|-1
+bread loaf|Cereal|-1
+soft butter|Butter|1
+elttuce|Butter|-1
+cookiies|Cucumbers|-1
+heese|Pepper|-1
+rrolls|Bread|-1
+ocokies|Potatoes|-1
+lentils|Oats|-1
+epper|Onions|-1
+onion|Cucumbers|-1
+beeef|Yogurt|-1
+egg|Milk|-1
+almond milk|Coffee|-1
+ongons|Pasta|-1
+eggs|Eggs|1
+flouu|Rolls|-1
+cohcolate|Potatoes|-1
+chese|Olive oil|-1
+ssalt|Chocolate|-1
+fresh bananas|Bread|-1
+tomatoees|Tea|-1
+eeggs|Cookies|-1
+tomatos|Oats|-1
+chocolae|Chicken|-1
+salmon|Cucumbers|-1
+cinnamon|Cookies|-1
+oniobs|Flour|-1
+chicken meat|Chicken|1
+chicekn|Rice|-1
+ceieal|Flour|-1
+oatq|Rolls|-1
+creal|Pasta|-1
+brgad|Rolls|-1
+salmon|Rolls|-1
+brea|Flour|-1
+smoked bacon|Rice|-1
+chicke|Flour|-1
+kasta|Sugar|-1
+ccereal|Butter|-1
+floour|Carrots|-1
+oggs|Onions|-1
+olive oi|Olive oil|1
+berad|Bacon|-1
+fresh lettuce|Tomato sauce|-1
+flxur|Chocolate|-1
+chocolatte|Lettuce|-1
+okts|Yogurt|-1
+oads|Butter|-1
+free range eggs|Bread|-1
+cteese|Apples|-1
+cow milk|Milk|1
+oajs|Cereal|-1
+slat|Cereal|-1
+potato|Carrots|-1
+wheat flakes|Rice|-1
+tomato sauch|Potatoes|-1
+eta|Tea|1
+eggb|Beef|-1
+riice|Rolls|-1
+cucumbrs|Salt|-1
+berad|Flour|-1
+carroots|Bread|-1
+chocolate bar|Chocolate|1
+tga|Sugar|-1
+free range eggs|Cereal|-1
+chocolate|Potatoes|-1
+leettuce|Bread|-1
+eta|Bread|-1
+rlive oil|Tomatoes|-1
+salmon|Apples|-1
+mushrooms|Rice|-1
+cooffee|Chocolate|-1
+bananzs|Cookies|-1
+garlic|Lettuce|-1
+sliced cheese|Beef|-1
+ewgs|Cheese|-1
+olive il|Cheese|-1
+chicken thighs|Beef|-1
+sal|Onions|-1
+cheesw|Yogurt|-1
+oats|Cheese|-1
+cereall|Rice|-1
+breaad|Rolls|-1
+onoins|Yogurt|-1
+potaoes|Tomatoes|-1
+lentils|Cucumbers|-1
+ground pork|Pasta|-1
+toamto sauce|Tomatoes|-1
+aple|Apples|1
+baby potatoes|Salt|-1
+minced chicken|Beef|-1
+burger buns|Bacon|-1
+ground pork|Milk|-1
+mushrooms|Cheese|-1
+ats|Pepper|-1
+cedeal|Cereal|1
+bfef|Bread|-1
+tomajo sauce|Tomatoes|-1
+coffve|Butter|-1
+egss|Milk|-1
+dairy butter|Onions|-1
+cncumbers|Tomato sauce|-1
+appoes|Potatoes|-1
+minced beef|Bacon|-1
+tomaatoes|Potatoes|-1
+usgar|Pepper|-1
+fine salt|Lettuce|-1
+tomatoex|Tomatoes|1
+filter coffee|Flour|-1
+chocolatte|Cookies|-1
+pepwer|Carrots|-1
+caryots|Oats|-1
+vggs|Oats|-1
+applse|Carrots|-1
+sliced cucumber|Bacon|-1
+buttey|Yogurt|-1
+garlic|Rolls|-1
+gegs|Cookies|-1
+romaine lettuce|Tomato sauce|-1
+ooats|Pasta|-1
+fresh potatoes|Tomatoes|-1
+beef steak|Cheese|-1
+almond milk|Olive oil|-1
+poattoes|Pepper|-1
+cooikes|Chicken|-1
+betf|Milk|-1
+olqve oil|Olive oil|1
+chcoolate|Potatoes|-1
+bannas|Bacon|-1
+ssugar|Pepper|-1
+coconut oil|Salt|-1
+iceberg lettuce|Carrots|-1
+cucumbbers|Cereal|-1
+banansa|Apples|-1
+soy milk|Cereal|-1
+natural yogurt|Milk|-1
+romaine lettuce|Cheese|-1
+ananas|Onions|-1
+rdce|Rice|1
+sugar|Sugar|1
+fresh eggs|Coffee|-1
+oluve oil|Lettuce|-1
+ymgurt|Milk|-1
+olie oil|Bread|-1
+cereel|Tomato sauce|-1
+riec|Rice|1
+apeles|Pepper|-1
+soy milk|Butter|-1
+cinnamon|Tomatoes|-1
+cheddar|Cheese|1
+ttea|Onions|-1
+lettuec|Tomato sauce|-1
+brvad|Cheese|-1
+mlk|Yogurt|-1
+carrot|Rice|-1
+white sugar|Cereal|-1
+salmon|Flour|-1
+quick oats|Cheese|-1
+cucumlers|Cucumbers|1
+whole milk|Yogurt|-1
+mushrooms|Bacon|-1
+psata|Rice|-1
+aots|Cheese|-1
+chicknn|Tomato sauce|-1
+tuna|Eggs|-1
+cookibs|Chocolate|-1
+dilk|Yogurt|-1
+jlour|Rolls|-1
+mushrooms|Sugar|-1
+oqions|Cookies|-1
+ubtter|Pasta|-1
+beef|Chicken|-1
+ground pepper|Flour|-1
+slat|Tomato sauce|-1
+hereal|Cereal|1
+onions|Potatoes|-1
+banansa|Bacon|-1
+hereal|Pasta|-1
+tomato ssauce|Beef|-1
+buttey|Salt|-1
+cherry tomatoes|Apples|-1
+buttr|Butter|1
+mil|Yogurt|-1
+cookie|Cheese|-1
+chicknn|Chocolate|-1
+ccarrots|Bacon|-1
+bread rolls|Bread|-1
+olive oli|Rolls|-1
+ground pork|Chicken|-1
+lyttuce|Potatoes|-1
+tuna|Cookies|-1
+coconut oil|Potatoes|-1
+pastp|Eggs|-1
+pure olive oil|Onions|-1
+ground pepper|Olive oil|-1
+wholemeal bread|Tomatoes|-1
+ground beef|Coffee|-1
+dinner rolls|Lettuce|-1
+cucumbers|Cookies|-1
+tomaatoes|Cheese|-1
+breead|Beef|-1
+mushrooms|Bread|-1
+jlour|Salt|-1
+omato sauce|Oats|-1
+sguar|Salt|-1
+hicken|Yogurt|-1
+onions|Carrots|-1
+chheese|Cheese|1
+diced bacon|Bread|-1
+bnanas|Tea|-1
+chocolaate|Cookies|-1
+ricce|Tomatoes|-1
+gegs|Oats|-1
+fine sugar|Carrots|-1
+cokies|Coffee|-1
+roolls|Pasta|-1
+all purpose flour|Flour|1
+bremd|Olive oil|-1
+paasta|Chocolate|-1
+okts|Pasta|-1
+tomatoe|Oats|-1
+tet|Oats|-1
+peppr|Apples|-1
+hereal|Oats|-1
+apple|Pepper|-1
+garlic|Bacon|-1
+jasmine rice|Oats|-1
+seef|Beef|1
+applef|Butter|-1
+cdokies|Cookies|1
+cticken|Tomato sauce|-1
+salmon|Onions|-1
+ground pork|Bread|-1
+beef|Oats|-1
+ubtter|Milk|-1
+buutter|Carrots|-1
+chheese|Yogurt|-1
+soy milk|Rolls|-1
+cucmber|Bananas|-1
+long grain rice|Cucumbers|-1
+oggs|Eggs|1
+eeggs|Cheese|-1
+cinnamon|Cucumbers|-1
+befe|Beef|1
+coffe|Tomatoes|-1
+yellow bananas|Oats|-1
+ggs|Salt|-1
+apple|Potatoes|-1
+riice|Cereal|-1
+carrrots|Oats|-1
+kosher salt|Cereal|-1
+coconut oil|Yogurt|-1
+virgin olive oil|Potatoes|-1
+sliced bacon|Chicken|-1
+mmilk|Olive oil|-1
+applse|Bread|-1
+ric|Beef|-1
+beef mince|Bacon|-1
+potattoes|Cookies|-1
+sugarr|Tea|-1
+sguar|Eggs|-1
+mil|Oats|-1
+banana|Apples|-1
+ewgs|Butter|-1
+cheee|Milk|-1
+cookis|Carrots|-1
+sliced cheese|Butter|-1
+gegs|Rolls|-1
+bread loaf|Flour|-1
+instant coffee|Carrots|-1
+tea bags|Bananas|-1
+floru|Rolls|-1
+saalt|Pasta|-1
+prpper|Beef|-1
+coffee|Cereal|-1
+bell pepper|Onions|-1
+cereall|Pasta|-1
+bacoy|Chicken|-1
+egxs|Apples|-1
+soft butter|Rice|-1
+bread buns|Lettuce|-1
+suga|Milk|-1
+cheesse|Cheese|1
+cucumbres|Rice|-1
+ananas|Oats|-1
+cheese|Cheese|1
+oats|Tomatoes|-1
+bacn|Beef|-1
+minced chicken|Rolls|-1
+pure olive oil|Cereal|-1
+tuna|Tea|-1
+rlls|Rolls|1
+rolls|Carrots|-1
+red onion|Onions|1
+fresh potatoes|Carrots|-1
+salb|Sugar|-1
+floru|Apples|-1
+fresh bananas|Bacon|-1
+brown rice|Onions|-1
+bcaon|Chicken|-1
+beef mince|Beef|1
+potawoes|Pepper|-1
+onnions|Potatoes|-1
+oniions|Chicken|-1
+eggb|Eggs|1
+olive oill|Pasta|-1
+pafta|Beef|-1
+black pepper|Tomatoes|-1
+bannanas|Apples|-1
+lyttuce|Butter|-1
+coffeee|Chicken|-1
+cornflakes|Lettuce|-1
+baby potatoes|Apples|-1
+oams|Pasta|-1
+baananas|Flour|-1
+acon|Chocolate|-1
+plain yoghurt|Sugar|-1
+oat flakes|Rice|-1
+cricken|Bacon|-1
+applzs|Oats|-1
+black pepper|Cucumbers|-1
+olour|Butter|-1
+oninos|Potatoes|-1
+buutter|Milk|-1
+lettue|Pasta|-1
+mili|Rice|-1
+coxfee|Eggs|-1
+ground coffee|Chocolate|-1
+ots|Pasta|-1
+yogut|Cucumbers|-1
+carkots|Carrots|1
+mik|Butter|-1
+slat|Salt|1
+tet|Olive oil|-1
+yogurtt|Cheese|-1
+appples|Potatoes|-1
+bcon|Onions|-1
+bnaanas|Oats|-1
+olls|Rolls|1
+burger buns|Rolls|1
+tra|Coffee|-1
+tomatoe|Tomatoes|1
+extra virgin olive oil|Milk|-1
+orlls|Oats|-1
+bacon rashers|Beef|-1
+cookiies|Potatoes|-1
+leettuce|Butter|-1
+rlls|Flour|-1
+ocffee|Bacon|-1
+applse|Oats|-1
+ceral|Rice|-1
+peppper|Salt|-1
+bannaas|Bacon|-1
+white onions|Yogurt|-1
+lentils|Chicken|-1
+tomattoes|Olive oil|-1
+caster sugar|Cookies|-1
+cornflakes|Rice|-1
+sugjr|Carrots|-1
+xoffee|Beef|-1
+chesee|Tea|-1
+applzs|Bananas|-1
+cookies|Milk|-1
+seef|Chocolate|-1
+yea|Pepper|-1
+cofee|Cheese|-1
+tomato sauec|Chocolate|-1
+cozfee|Tea|-1
+tea|Coffee|-1
+letttuce|Tomato sauce|-1
+sugra|Cereal|-1
+riec|Cereal|-1
+cooies|Carrots|-1
+wheat flakes|Cereal|1
+tuna|Olive oil|-1
+tomtao sauce|Chocolate|-1
+butterr|Pasta|-1
+black pepper|Salt|-1
+carkots|Oats|-1
+passta|Cereal|-1
+apple|Apples|1
+tomattoes|Butter|-1
+passa|Lettuce|-1
+sliced bread|Cereal|-1
+tuna|Butter|-1
+beeef|Tea|-1
+plum tomatoes|Cookies|-1
+oniions|Bananas|-1
+cowfee|Coffee|1
+cheeese|Milk|-1
+cteese|Cheese|1
+bacop|Bread|-1
+tats|Tea|-1
+tomato suace|Tomatoes|-1
+chicke|Onions|-1
+ground beef|Chicken|-1
+creal|Rice|-1
+lpples|Salt|-1
+appes|Pepper|-1
+appples|Bananas|-1
+lettuec|Olive oil|-1
+beef strips|Carrots|-1
+letttuce|Chicken|-1
+lettuce|Butter|-1
+cheesse|Butter|-1
+shredded cheese|Chicken|-1
+rdce|Pasta|-1
+bytter|Yogurt|-1
+mlik|Olive oil|-1
+coffee beans|Cereal|-1
+coxfee|Coffee|1
+white onions|Olive oil|-1
+miilk|Apples|-1
+yogurtt|Milk|-1
+ribe|Oats|-1
+choctlate|Potatoes|-1
+cucumbers|Cereal|-1
+carkots|Pasta|-1
+tea leaves|Potatoes|-1
+kasta|Pasta|1
+yellow bananas|Bananas|1
+beeef|Cheese|-1
+cookise|Cookies|1
+apeles|Sugar|-1
+nions|Potatoes|-1
+rollr|Flour|-1
+tae|Rolls|-1
+peanut butter|Apples|-1
+tomato spaghetti sauce|Tomatoes|-1
+appes|Eggs|-1
+abcon|Beef|-1
+beef strips|Chicken|-1
+ppepper|Milk|-1
+tomato cooking sauce|Cookies|-1
+buttre|Olive oil|-1
+ground pork|Cucumbers|-1
+pltatoes|Carrots|-1
+pbpper|Rice|-1
+sallt|Pasta|-1
+roll|Tea|-1
+uomato sauce|Tea|-1
+chocolatd|Oats|-1
+tmatoes|Tomatoes|1
+bananna|Yogurt|-1
+diced bacon|Olive oil|-1
+banans|Bananas|1
+onion|Cheese|-1
+cncumbers|Potatoes|-1
+oat flakes|Bananas|-1
+flxur|Flour|1
+cookibs|Carrots|-1
+pepwer|Pasta|-1
+tuna|Bananas|-1
+pepper|Pepper|1
+bacoy|Flour|-1
+ccheese|Rice|-1
+pepperr|Salt|-1
+rhce|Potatoes|-1
+milk|Milk|1
+cerreal|Lettuce|-1
+applzs|Butter|-1
+apgles|Milk|-1
+almond milk|Tomatoes|-1
+suga|Pasta|-1
+fine salt|Olive oil|-1
+tuna|Tomatoes|-1
+otas|Tomatoes|-1
+ocokies|Chocolate|-1
+ananas|Apples|-1
+tomato saue|Tomato sauce|1
+tomato cooking sauce|Tomatoes|-1
+jlour|Yogurt|-1
+smoked bacon|Beef|-1
+cucumbrs|Bananas|-1
+egs|Eggs|1
+ssalt|Sugar|-1
+chicekn|Onions|-1
+paples|Beef|-1
+loose leaf tea|Beef|-1
+chicken breast|Pasta|-1
+prpper|Salt|-1
+flxur|Rolls|-1
+yogrut|Butter|-1
+cocolate|Chicken|-1
+bread rolls|Rolls|1
+chicken thighs|Bacon|-1
+bread loaf|Chocolate|-1
+ppeper|Salt|-1
+abnanas|Bananas|1
+ejgs|Salt|-1
+roll|Cookies|-1
+minced beef|Pasta|-1
+kasta|Oats|-1
+soy milk|Sugar|-1
+butter|Milk|-1
+ceereal|Bananas|-1
+cteese|Milk|-1
+tomatoe|Apples|-1
+rcie|Apples|-1
+bjef|Beef|1
+floru|Flour|1
+white onions|Chicken|-1
+sall|Pepper|-1
+heese|Flour|-1
+gouda|Carrots|-1
+filter coffee|Cereal|-1
+brad|Bacon|-1
+choclate|Oats|-1
+coffeee|Cheese|-1
+cooffee|Tea|-1
+pples|Apples|1
+cncumbers|Cereal|-1
+milk|Cheese|-1
+yourt|Tomatoes|-1
+qlour|Olive oil|-1
+bell pepper|Rolls|-1
+buutter|Cheese|-1
+ebef|Cereal|-1
+sal|Salt|1
+baby potatoes|Carrots|-1
+sugra|Pepper|-1
+satl|Sugar|-1
+olive il|Chocolate|-1
+oniosn|Cheese|-1
+sliced cucumber|Flour|-1
+brown rice|Rice|1
+suar|Flour|-1
+ugar|Flour|-1
+cuucumbers|Flour|-1
+nions|Bananas|-1
+pure olive oil|Cucumbers|-1
+ooats|Flour|-1
+crrots|Onions|-1
+salted butter|Flour|-1
+grated carrots|Chocolate|-1
+lettuuce|Lettuce|1
+wea|Tea|1
+chopped cucumbers|Apples|-1
+potatows|Carrots|-1
+pastaa|Tea|-1
+applees|Pasta|-1
+breadd|Cucumbers|-1
+macaroni|Bread|-1
+chocoolate|Chocolate|1
+soy milk|Olive oil|-1
+bananas|Milk|-1
+olive oill|Rolls|-1
+toatoes|Tomatoes|1
+hutter|Cereal|-1
+coffeee|Oats|-1
+ppper|Lettuce|-1
+yogurtt|Chicken|-1
+ubtter|Bananas|-1
+caarrots|Carrots|1
+ground coffee|Chicken|-1
+cheese|Butter|-1
+table salt|Sugar|-1
+oatf|Tea|-1
+ymgurt|Tomatoes|-1
+potaoes|Butter|-1
+breakfast cereal|Rice|-1
+orlls|Bread|-1
+crarots|Beef|-1
+cofffe|Chocolate|-1
+potato|Oats|-1
+bef|Bread|-1
+skimmed milk|Yogurt|-1
+ewgs|Cookies|-1
+irce|Carrots|-1
+cucumber|Yogurt|-1
+salmon|Chocolate|-1
+aslt|Pasta|-1
+rolled oats|Tomatoes|-1
+ripe banana|Bananas|1
+skimmed milk|Cheese|-1
+diced bacon|Eggs|-1
+peanut butter|Salt|-1
+oliv oil|Tomato sauce|-1
+beef strips|Bacon|-1
+ice|Oats|-1
+bgef|Bacon|-1
+onioons|Coffee|-1
+mini cucumbers|Carrots|-1
+ground beef|Salt|-1
+rice|Eggs|-1
+peppee|Potatoes|-1
+rollls|Flour|-1
+mili|Cheese|-1
+leettuce|Salt|-1
+diced tomatoes|Potatoes|-1
+befe|Olive oil|-1
+aple|Cookies|-1
+oajs|Oats|1
+chiccken|Flour|-1
+bell pepper|Tea|-1
+dinner rolls|Tomatoes|-1
+applees|Apples|1
+psta|Bread|-1
+banana|Bread|-1
+ceeal|Rice|-1
+carots|Oats|-1
+chesee|Cheese|1
+xoffee|Cereal|-1
+white potatoes|Bread|-1
+cepeal|Flour|-1
+cchicken|Rolls|-1
+flxur|Bread|-1
+dark chocolate|Cookies|-1
+okts|Rice|-1
+ugar|Pepper|-1
+tomattoes|Oats|-1
+long grain rice|Rice|1
+olive oil|Rolls|-1
+garlic|Cereal|-1
+brad|Flour|-1
+olvie oil|Onions|-1
+ice|Rice|1
+chicknn|Rolls|-1
+olive oill|Olive oil|1
+tomatose|Tomatoes|1
+oats|Oats|1
+carrots|Butter|-1
+rolgs|Rolls|1
+sugjr|Sugar|1
+onion|Potatoes|-1
+breadd|Cereal|-1
+lettuec|Lettuce|1
+psata|Butter|-1
+cooikes|Cookies|1
+salt|Pasta|-1
+bran flakes|Tea|-1
+otas|Cereal|-1
+ooats|Oats|1
+coffqe|Cucumbers|-1
+lettce|Coffee|-1
+lettuce leaves|Potatoes|-1
+peper|Cheese|-1
+pastz|Cereal|-1
+onins|Cereal|-1
+beef mince|Coffee|-1
+applef|Bread|-1
+romaine lettuce|Lettuce|1
+cereal|Cereal|1
+cookeis|Chicken|-1
+varrots|Potatoes|-1
+pbpper|Tomato sauce|-1
+betf|Flour|-1
+eggb|Yogurt|-1
+dark chocolate|Olive oil|-1
+rolled oats|Cereal|-1
+oygurt|Chicken|-1
+onios|Coffee|-1
+ilk|Tea|-1
+rce|Oats|-1
+ihicken|Chicken|1
+acrrots|Tea|-1
+ceeal|Rolls|-1
+mushrooms|Eggs|-1
+fllour|Chocolate|-1
+cdokies|Oats|-1
+tea leaves|Flour|-1
+lettuce|Carrots|-1
+applse|Apples|1
+hpples|Chocolate|-1
+berad|Rolls|-1
+cereall|Coffee|-1
+cereel|Chicken|-1
+peppe|Chocolate|-1
+large eggs|Apples|-1
+saalt|Yogurt|-1
+linguine|Sugar|-1
+sal|Pepper|-1
+lettcue|Tomatoes|-1
+caarrots|Bacon|-1
+pbpper|Sugar|-1
+fresh apples|Bananas|-1
+potaatoes|Potatoes|1
+whole milk|Tomato sauce|-1
+patsa|Pasta|1
+aots|Apples|-1
+brad|Bananas|-1
+cofee|Flour|-1
+bell pepper|Olive oil|-1
+tomato sauco|Tomatoes|-1
+buttre|Butter|1
+cinnamon|Rice|-1
+peanut butter|Rolls|-1
+lyttuce|Onions|-1
+ots|Tomatoes|-1
+ricee|Pasta|-1
+tomaatoes|Chicken|-1
+pltatoes|Onions|-1
+cokies|Cookies|1
+cooies|Cookies|1
+peanut butter|Coffee|-1
+coconut oil|Sugar|-1
+cheeese|Olive oil|-1
+ppasta|Bacon|-1
+flour|Yogurt|-1
+qacon|Cereal|-1
+tomatoex|Beef|-1
+cheeso|Milk|-1
+coconut oil|Cheese|-1
+yoggurt|Yogurt|1
+rolled oats|Oats|1
+green apples|Olive oil|-1
+oliev oil|Chicken|-1
+peppr|Rice|-1
+salmon|Chicken|-1
+ronls|Milk|-1
+suggar|Salt|-1
+lyttuce|Yogurt|-1
+fine sugar|Beef|-1
+ucumbers|Cereal|-1
+ilk|Cheese|-1
+potaatoes|Tomatoes|-1
+pure olive oil|Pepper|-1
+ceral|Pasta|-1
+bnaanas|Bananas|1
+ejgs|Olive oil|-1
+teea|Beef|-1
+almond milk|Flour|-1
+cinnamon|Tomato sauce|-1
+cinnamon|Lettuce|-1
+cereel|Pasta|-1
+mushrooms|Cookies|-1
+brgad|Tea|-1
+rgce|Oats|-1
+brgad|Coffee|-1
+ralt|Sugar|-1
+bread|Bread|1
+chheese|Rice|-1
+unsalted butter|Yogurt|-1
+olls|Lettuce|-1
+onoins|Carrots|-1
+white onions|Beef|-1
+ggs|Yogurt|-1
+hpples|Apples|1
+bgef|Bread|-1
+ttomatoes|Tomato sauce|-1
+bremd|Bread|1
+peanut butter|Chocolate|-1
+olive oel|Onions|-1
+chickne|Milk|-1
+tef|Coffee|-1
+applees|Pepper|-1
+cracked pepper|Apples|-1
+fflour|Salt|-1
+cucumberss|Cheese|-1
+bfef|Beef|1
+slt|Salt|1
+olive oli|Olive oil|1
+carrotss|Onions|-1
+yogut|Yogurt|1
+fresh apples|Cereal|-1
+onion|Olive oil|-1
+apgles|Apples|1
+breadd|Tomato sauce|-1
+chickeen|Chicken|1
+sea salt|Pepper|-1
+olive oil|Cookies|-1
+apsta|Tea|-1
+ssugar|Salt|-1
+rols|Cucumbers|-1
+tga|Pasta|-1
+bzef|Onions|-1
+minced chicken|Bacon|-1
+peper|Sugar|-1
+potatoes|Tomatoes|-1
+buttr|Apples|-1
+ceeal|Cereal|1
+cucumlers|Apples|-1
+teaa|Coffee|-1
+potaoes|Potatoes|1
+mikl|Pepper|-1
+carrots|Oats|-1
+cookis|Yogurt|-1
+cucumebrs|Bananas|-1
+sallt|Sugar|-1
+basmati rice|Lettuce|-1
+cow milk|Cheese|-1
+yogut|Cheese|-1
+toomatoes|Lettuce|-1
+milk chocolate|Pasta|-1
+poqatoes|Olive oil|-1
+yourt|Cheese|-1
+all purpose flour|Bread|-1
+rolls|Rolls|1
+apgles|Tomatoes|-1
+apeles|Chocolate|-1
+ots|Oats|1
+cheesse|Tomato sauce|-1
+teea|Cereal|-1
+cucmber|Oats|-1
+dilk|Flour|-1
+egls|Yogurt|-1
+tomtoes|Potatoes|-1
+plain tomato sauce|Tomato sauce|1
+asta|Pasta|1
+pottoes|Carrots|-1
+rlls|Bread|-1
+baby potatoes|Onions|-1
+lpples|Rolls|-1
+dairy butter|Cucumbers|-1
+rdce|Yogurt|-1
+ronls|Rolls|1
+flsur|Cookies|-1
+pastaa|Pasta|1
+cucumbesr|Flour|-1
+ceral|Oats|-1
+brown bread|Rolls|-1
+ground pepper|Sugar|-1
+cdokies|Coffee|-1
+cerreal|Rice|-1
+roolls|Flour|-1
+pastz|Oats|-1
+cowfee|Onions|-1
+oatu|Pepper|-1
+coicken|Bacon|-1
+oygurt|Cheese|-1
+red potatoes|Bananas|-1
+chicken|Milk|-1
+hceese|Onions|-1
+rollr|Salt|-1
+eggs|Apples|-1
+cracked pepper|Salt|-1
+tomato based sauce|Tomatoes|-1
+breadd|Bread|1
+pasta|Cereal|-1
+potatows|Pasta|-1
+butterr|Cheese|-1
+choctlate|Chicken|-1
+nions|Rice|-1
+coconut oil|Onions|-1
+chcken|Chicken|1
+coffee beans|Coffee|1
+millk|Sugar|-1
+iceberg lettuce|Lettuce|1
+paples|Potatoes|-1
+breod|Flour|-1
+crarots|Carrots|1
+egls|Apples|-1
+ccereal|Oats|-1
+peppr|Salt|-1
+cheee|Tomatoes|-1
+suagr|Sugar|1
+flouu|Flour|1
+chreal|Cookies|-1
+pastaa|Rice|-1
+chocolate cookies|Potatoes|-1
+coconut oil|Tomatoes|-1
+seef|Bacon|-1
+cncumbers|Butter|-1
+coogies|Lettuce|-1
+white flour|Cheese|-1
+ceral|Onions|-1
+brown bread|Flour|-1
+bacon rashers|Chicken|-1
+table salt|Tomatoes|-1
+rolgs|Milk|-1
+cookigs|Cheese|-1
+ggs|Pasta|-1
+egggs|Coffee|-1
+cow milk|Pasta|-1
+baocn|Chicken|-1
+plum tomatoes|Potatoes|-1
+cheddar|Flour|-1
+braed|Bacon|-1
+cchocolate|Eggs|-1
+fresh tomatoes|Rolls|-1
+sutar|Bacon|-1
+coffhe|Chicken|-1
+fresh carrots|Sugar|-1
+acrrots|Carrots|1
+cucumebrs|Onions|-1
+mushrooms|Cucumbers|-1
+crrots|Carrots|1
+rollr|Olive oil|-1
+all purpose flour|Rolls|-1
+potateos|Butter|-1
+lttuce|Yogurt|-1
+brown bread|Bread|1
+cookies|Chocolate|-1
+cffee|Milk|-1
+lyttuce|Tomato sauce|-1
+sliced bread|Pasta|-1
+garlic|Onions|-1
+cucmubers|Butter|-1
+loose leaf tea|Tea|1
+ric|Pasta|-1
+ptoatoes|Tomatoes|-1
+almond milk|Cereal|-1
+chese|Yogurt|-1
+toa|Bacon|-1
+olive oill|Cookies|-1
+bycon|Bacon|1
+tuna|Tomato sauce|-1
+banansa|Cookies|-1
+chopped carrot|Apples|-1
+red potatoes|Beef|-1
+fresh cucumber|Cucumbers|1
+soy milk|Bread|-1
+miilk|Yogurt|-1
+chicken fillet|Beef|-1
+cucumbero|Butter|-1
+tomato saue|Oats|-1
+bacon strips|Bananas|-1
+chopped carrot|Carrots|1
+chicke|Bacon|-1
+soy milk|Beef|-1
+coffee|Bacon|-1
+rce|Pasta|-1
+bcaon|Bananas|-1
+ceieal|Cereal|1
+egg|Tea|-1
+yogrt|Butter|-1
+oat flakes|Cereal|-1
+leftuce|Lettuce|1
+ssugar|Coffee|-1
+red onion|Butter|-1
+chicken breast|Beef|-1
+lentils|Sugar|-1
+coicken|Bread|-1
+soy milk|Pepper|-1
+peppe|Salt|-1
+wholemeal bread|Rolls|-1
+cucumber|Cucumbers|1
+brvad|Bread|1
+oast|Rice|-1
+buttr|Milk|-1
+rolsl|Carrots|-1
+white rice|Cucumbers|-1
+cowfee|Cucumbers|-1
+fresh milk|Yogurt|-1
+cerreal|Oats|-1
+peper|Beef|-1
+olls|Bread|-1
+imlk|Milk|1
+lettuee|Salt|-1
+butter|Flour|-1
+yogur|Oats|-1
+potateos|Oats|-1
+applees|Eggs|-1
+salmon|Butter|-1
+smoked bacon|Sugar|-1
+cookibs|Olive oil|-1
+chicken meat|Onions|-1
+millk|Butter|-1
+tomato saue|Carrots|-1
+appls|Salt|-1
+bcaon|Bacon|1
+aples|Tea|-1
+cucumbesr|Cereal|-1
+wheat flakes|Oats|-1
+letuce|Eggs|-1
+cucumbers|Onions|-1
+shredded cheese|Yogurt|-1
+olivve oil|Chicken|-1
+tra|Pasta|-1
+fresh bananas|Bananas|1
+beef mince|Cereal|-1
+creal|Chicken|-1
+bgef|Yogurt|-1
+cocolate|Cookies|-1
+tuna|Potatoes|-1
+tomatos|Potatoes|-1
+garlic|Tomato sauce|-1
+ice|Beef|-1
+ricee|Tea|-1
+green tea|Coffee|-1
+loose leaf tea|Chocolate|-1
+bananzs|Onions|-1
+sliced bacon|Cookies|-1
+ccarrots|Onions|-1
+tomates|Flour|-1
+chheese|Butter|-1
+ygourt|Milk|-1
+bacn|Bananas|-1
+bbeef|Beef|1
+mushrooms|Cereal|-1
+suagr|Tea|-1
+granulated sugar|Onions|-1
+mushrooms|Coffee|-1
+chicken breast|Bacon|-1
+ronls|Bread|-1
+chocolae|Chocolate|1
+bread|Rolls|-1
+tomato ssauce|Tomatoes|-1
+saltt|Sugar|-1
+befe|Sugar|-1
+ymgurt|Cheese|-1
+ppepper|Rice|-1
+bread|Yogurt|-1
+baananas|Bacon|-1
+roolls|Rolls|1
+ccheese|Salt|-1
+cucumber|Rice|-1
+chocolate pieces|Bread|-1
+suagr|Cheese|-1
+penne|Oats|-1
+soy milk|Chocolate|-1
+chocolate chips|Chocolate|1
+cheeso|Bacon|-1
+cchocolate|Cookies|-1
+carrocs|Onions|-1
+smoked bacon|Chicken|-1
+olive oi|Cookies|-1
+tomatos|Tomatoes|1
+salad lettuce|Potatoes|-1
+wholemeal bread|Cereal|-1
+apsta|Oats|-1
+toamto sauce|Cucumbers|-1
+toa|Tomatoes|-1
+cinnamon|Sugar|-1
+red onion|Carrots|-1
+olive oil|Olive oil|1
+cookirs|Eggs|-1
+white sugar|Salt|-1
+apple|Bananas|-1
+tomtoes|Carrots|-1
+asta|Cereal|-1
+cooffee|Coffee|1
+wea|Eggs|-1
+breda|Rolls|-1
+fresh carrots|Onions|-1
+appples|Lettuce|-1
+green tea|Butter|-1
+bananzs|Bananas|1
+quick oats|Pasta|-1
+chicken meat|Carrots|-1
+potaatoes|Yogurt|-1
+peppee|Pepper|1
+potateos|Salt|-1
+ground pork|Tea|-1
+cofffe|Coffee|1
+chocolatd|Chocolate|1
+peppper|Lettuce|-1
+all purpose flour|Beef|-1
+chocolae|Rolls|-1
+geef|Yogurt|-1
+cereal|Rice|-1
+cofffe|Bread|-1
+hilk|Milk|1
+crarots|Oats|-1
+cooikes|Chocolate|-1
+bred|Beef|-1
+bnaanas|Pasta|-1
+rice|Rice|1
+leettuce|Onions|-1
+cow milk|Potatoes|-1
+crarots|Potatoes|-1
+tef|Tea|1
+oatu|Pasta|-1
+tra|Bread|-1
+oads|Flour|-1
+bacon|Bacon|1
+cinnamon|Yogurt|-1
+bannaas|Bananas|1
+chocolaate|Potatoes|-1
+red potatoes|Tomatoes|-1
+oqions|Salt|-1
+wea|Tomatoes|-1
+tmatoes|Coffee|-1
+sallt|Pepper|-1
+ccumbers|Butter|-1
+lettace|Bacon|-1
+tomatoes|Cereal|-1
+seef|Cereal|-1
+hookies|Chocolate|-1
+poattoes|Tomatoes|-1
+dea|Onions|-1
+oams|Coffee|-1
+beef|Bread|-1
+oat flakes|Lettuce|-1
+caarrots|Onions|-1
+fresh potatoes|Apples|-1
+btuter|Butter|1
+cucmubers|Olive oil|-1
+hpples|Bananas|-1
+coconut oil|Rice|-1
+pepper|Cookies|-1
+xoffee|Carrots|-1
+cticken|Beef|-1
+chese|Milk|-1
+bannanas|Bacon|-1
+bream|Chocolate|-1
+tomatoex|Potatoes|-1
+sugaar|Pepper|-1
+onoins|Potatoes|-1
+chicken thighs|Cheese|-1
+rhce|Pasta|-1
+cepeal|Cereal|1
+bell pepper|Butter|-1
+bcaon|Cereal|-1
+pafta|Tea|-1
+bread rolls|Cereal|-1
+oajs|Rice|-1
+oats|Pasta|-1
+flouur|Bread|-1
+grated cheese|Yogurt|-1
+potatos|Onions|-1
+cuucmbers|Onions|-1
+cooikes|Rice|-1
+patsa|Bananas|-1
+cookigs|Carrots|-1
+oilve oil|Olive oil|1
+rlive oil|Olive oil|1
+bdef|Bread|-1
+teea|Coffee|-1
+cookis|Coffee|-1
+potatoess|Salt|-1
+tomaato sauce|Rice|-1
+sugr|Salt|-1
+yogur|Onions|-1
+rgce|Milk|-1
+apeles|Apples|1
+chocoalte|Lettuce|-1
+minced chicken|Salt|-1
+chicken|Chicken|1
+banznas|Pasta|-1
+red apple|Butter|-1
+cheesee|Yogurt|-1
+cucumebrs|Cheese|-1
+grated cheese|Pasta|-1
+chese|Cheese|1
+salt|Pepper|-1
+potatoes|Potatoes|1
+rollr|Bacon|-1
+soft butter|Beef|-1
+lttuce|Cheese|-1
+buttre|Yogurt|-1
+sat|Cookies|-1
+chicken|Beef|-1
+teaa|Eggs|-1
+flxur|Coffee|-1
+potatoec|Eggs|-1
+ogurt|Sugar|-1
+beef|Beef|1
+lettuce|Tomato sauce|-1
+aples|Apples|1
+omato sauce|Tomatoes|-1
+apples|Sugar|-1
+yogurt|Butter|-1
+ceeal|Tomatoes|-1
+otas|Rice|-1
+almond milk|Bananas|-1
+eta|Coffee|-1
+oatmeal|Oats|1
+diced tomatoes|Oats|-1
+mmilk|Bacon|-1
+cricken|Chicken|1
+ongons|Bananas|-1
+cweese|Butter|-1
+millk|Pepper|-1
+patsa|Oats|-1
+epper|Sugar|-1
+egs|Apples|-1
+full fat milk|Milk|1
+mikl|Olive oil|-1
+hilk|Yogurt|-1
+tomato saue|Bananas|-1
+lettuee|Butter|-1
+jasmine rice|Pasta|-1
+lentils|Bananas|-1
+salmon|Yogurt|-1
+oat flakes|Oats|1
+ocokies|Tomatoes|-1
+sguar|Cheese|-1
+cinnamon|Oats|-1
+xoffee|Coffee|1
+floour|Bread|-1
+oats|Rice|-1
+chiccken|Eggs|-1
+cheesse|Carrots|-1
+ogurt|Butter|-1
+red potatoes|Potatoes|1
+tomato sauco|Bread|-1
+yogur|Yogurt|1
+extra virgin olive oil|Cheese|-1
+yogrut|Cheese|-1
+tuna|Cucumbers|-1
+potatoess|Carrots|-1
+brvad|Rolls|-1
+cofee|Eggs|-1
+ygourt|Oats|-1
+ewgs|Bananas|-1
+poattoes|Onions|-1
+oalt|Oats|-1
+cheese|Lettuce|-1
+whole milk|Rolls|-1
+peppper|Rolls|-1
+ricee|Oats|-1
+chicke|Beef|-1
+diced bacon|Chicken|-1
+garlic|Apples|-1
+breaad|Flour|-1
+bacon strips|Apples|-1
+btuter|Milk|-1
+ceral|Tomato sauce|-1
+carkots|Potatoes|-1
+skimmed milk|Milk|1
+lentils|Lettuce|-1
+oliev oil|Cookies|-1
+ground coffee|Rolls|-1
+mushrooms|Milk|-1
+hookies|Potatoes|-1
+bytter|Cookies|-1
+crrots|Potatoes|-1
+oniobs|Onions|1
+sugr|Pepper|-1
+onnions|Bacon|-1
+tomato sauco|Pasta|-1
+millk|Eggs|-1
+aple|Bananas|-1
+carrts|Carrots|1
+cinnamon|Pepper|-1
+dea|Rolls|-1
+mushrooms|Chocolate|-1
+red potatoes|Carrots|-1
+ttomatoes|Oats|-1
+cereall|Bananas|-1
+ice|Chicken|-1
+tomato ssauce|Tomato sauce|1
+oliev oil|Onions|-1
+coffe|Rice|-1
+bell pepper|Bananas|-1
+vggs|Olive oil|-1
+ebef|Apples|-1
+white bread|Sugar|-1
+tomato cooking sauce|Bread|-1
+chicken breast|Chicken|1
+bred|Cheese|-1
+mmilk|Onions|-1
+plain flour|Cookies|-1
+chocolate pieces|Bacon|-1
+bread|Cereal|-1
+tomaato sauce|Tomatoes|-1
+cchocolate|Olive oil|-1
+oninos|Cheese|-1
+yogrut|Milk|-1
+cchicken|Beef|-1
+ppper|Olive oil|-1
+banznas|Oats|-1
+prpper|Pepper|1
+beef steak|Chicken|-1
+yoggurt|Rice|-1
+rce|Rice|1
+peppee|Salt|-1
+ooats|Apples|-1
+potattoes|Potatoes|1
+onins|Bananas|-1
+cookise|Coffee|-1
+garlic|Beef|-1
+aples|Bread|-1
+onios|Cookies|-1
+toamto sauce|Tomato sauce|1
+toatoes|Tomato sauce|-1
+chocolte|Chocolate|1
+bdef|Bacon|-1
+onios|Carrots|-1
+tomato auce|Rolls|-1
+lour|Rolls|-1
+rrice|Sugar|-1
+cokies|Cheese|-1
+cdokies|Chocolate|-1
+befe|Bacon|-1
+rolis|Eggs|-1
+salad lettuce|Lettuce|1
+natural yogurt|Yogurt|1
+tomato sauch|Oats|-1
+potaatoes|Cookies|-1
+rrolls|Tomatoes|-1
+peppercorns|Sugar|-1
+gouda|Yogurt|-1
+pepperr|Sugar|-1
+ocffee|Tea|-1
+ceereal|Oats|-1
+cilk|Tomatoes|-1
+coconut oil|Flour|-1
+chicken eggs|Eggs|1
+chocolae|Tomato sauce|-1
+poattoes|Carrots|-1
+chocoalte|Oats|-1
+rols|Flour|-1
+fresh eggs|Rice|-1
+carkots|Beef|-1
+fusilli|Pasta|1
+yogrt|Tomato sauce|-1
+cokies|Chocolate|-1
+tet|Butter|-1
+sugwr|Salt|-1
+applus|Salt|-1
+egs|Cheese|-1
+oads|Oats|1
+cane sugar|Pasta|-1
+ceese|Cheese|1
+choclate|Tomato sauce|-1
+tmatoes|Potatoes|-1
+chocolatte|Onions|-1
+xoffee|Tea|-1
+carros|Onions|-1
+cooies|Flour|-1
+heese|Cheese|1
+coarse salt|Salt|1
+ocffee|Coffee|1
+oive oil|Olive oil|1
+tomatose|Rice|-1
+buter|Eggs|-1
+psta|Oats|-1
+buttr|Yogurt|-1
+peppee|Sugar|-1
+green tea|Tea|1
+oazs|Bread|-1
+ppeper|Rolls|-1
+adples|Lettuce|-1
+pasna|Cereal|-1
+okts|Lettuce|-1
+brown bread|Apples|-1
+bbeef|Bread|-1
+cookis|Chocolate|-1
+toa|Olive oil|-1
+potattoes|Tomato sauce|-1
+olive oi|Chocolate|-1
+salad lettuce|Cookies|-1
+coogies|Potatoes|-1
+leettuce|Lettuce|1
+bjef|Bread|-1
+hookies|Lettuce|-1
+baco|Bread|-1
+chickeen|Beef|-1
+tomato|Potatoes|-1
+fflour|Bread|-1
+grated carrots|Lettuce|-1
+sugwr|Butter|-1
+bell pepper|Potatoes|-1
+olive oel|Olive oil|1
+breaad|Bread|1
+bef|Sugar|-1
+bonanas|Oats|-1
+cinnamon|Cereal|-1
+seef|Bread|-1
+ccereal|Rice|-1
+tomatoo sauce|Potatoes|-1
+sliced cheese|Yogurt|-1
+instant coffee|Cucumbers|-1
+olive oi|Tea|-1
+oea|Butter|-1
+qlour|Flour|1
+yeef|Chicken|-1
+ice|Pasta|-1
+berad|Eggs|-1
+ptatoes|Carrots|-1
+tuna|Yogurt|-1
+baking flour|Flour|1
+qacon|Onions|-1
+cweese|Bread|-1
+imlk|Sugar|-1
+bell pepper|Salt|-1
+coconut oil|Eggs|-1
+sugr|Rice|-1
+skimmed milk|Butter|-1
+egss|Cookies|-1
+chese|Flour|-1
+peanut butter|Pasta|-1
+potaoes|Cereal|-1
+fusilli|Oats|-1
+betf|Beef|1
+sugjr|Salt|-1
+beeef|Beef|1
+eggb|Tea|-1
+ric|Tomato sauce|-1
+cheeso|Tomatoes|-1
+chheese|Olive oil|-1
+coffve|Chocolate|-1
+bezf|Chicken|-1
+saltt|Milk|-1
+cowfee|Tea|-1
+carrot|Carrots|1
+white sugar|Bacon|-1
+chcoolate|Bananas|-1
+peanut butter|Bacon|-1
+bbeef|Chicken|-1
+tae|Coffee|-1
+yogur|Butter|-1
+seef|Olive oil|-1
+buutter|Beef|-1
+penne|Rice|-1
+rlols|Oats|-1
+apeles|Bananas|-1
+chocolae|Cheese|-1
+jasmine rice|Bread|-1
+salmon|Pepper|-1
+cereeal|Oats|-1
+cucumberss|Cereal|-1
+carots|Potatoes|-1
+yougrt|Butter|-1
+cinnamon|Potatoes|-1
+chickne|Apples|-1
+ihicken|Pasta|-1
+basmati rice|Cereal|-1
+bee|Cereal|-1
+chocolte|Cookies|-1
+sguar|Pepper|-1
+tomato based sauce|Potatoes|-1
+oatf|Cereal|-1
+egls|Flour|-1
+oluve oil|Rolls|-1
+applss|Bananas|-1
+fresh milk|Butter|-1
+ralt|Rice|-1
+cooies|Bananas|-1
+cuucumbers|Yogurt|-1
+buns|Pepper|-1
+bream|Bread|1
+ripe banana|Bacon|-1
+almond milk|Sugar|-1
+chopped cucumbers|Rice|-1
+oniobs|Potatoes|-1
+baannas|Apples|-1
+ppepper|Salt|-1
+choclate|Cheese|-1
+rlive oil|Yogurt|-1
+chocolae|Cookies|-1
+cedeal|Rice|-1
+peanut butter|Lettuce|-1
+bannas|Bananas|1
+oinons|Bananas|-1
+pejper|Salt|-1
+roll|Flour|-1
+bcaon|Oats|-1
+olie oil|Onions|-1
+cookirs|Cookies|1
+bacon rashers|Bacon|1
+onions|Tomatoes|-1
+soft butter|Milk|-1
+rgce|Rice|1
+bacoy|Beef|-1
+bred|Sugar|-1
+carrotss|Oats|-1
+almond milk|Cheese|-1
+tomato sauec|Potatoes|-1
+slt|Butter|-1
+lentils|Cereal|-1
+appples|Cucumbers|-1
+bgef|Tomato sauce|-1
+sliced cucumber|Butter|-1
+flour|Flour|1
+kosher salt|Tomato sauce|-1
+miilk|Milk|1
+black tea|Rolls|-1
+pepwer|Oats|-1
+rolis|Rolls|1
+passta|Rice|-1
+buttey|Cheese|-1
+oalt|Pasta|-1
+cinnamon|Bacon|-1
+ocokies|Tomato sauce|-1
+oatmeal cookies|Potatoes|-1
+gouda|Milk|-1
+bbananas|Bananas|1
+chicken fillet|Potatoes|-1
+appls|Apples|1
+natural yogurt|Cheese|-1
+bfef|Chicken|-1
+oazs|Oats|1
+bacon rashers|Apples|-1
+fresh tomatoes|Tomato sauce|-1
+potatows|Pepper|-1
+cracked pepper|Onions|-1
+chocolate chips|Onions|-1
+sutar|Salt|-1
+baby carrots|Lettuce|-1
+apgles|Bananas|-1
+ocffee|Olive oil|-1
+salmon|Tomato sauce|-1
+cookies|Pepper|-1
+chicke|Potatoes|-1
+bred|Bread|1
+tomato auce|Potatoes|-1
+aples|Bananas|-1
+salad lettuce|Apples|-1
+chiken|Pepper|-1
+rolgs|Bread|-1
+toa|Oats|-1
+chcken|Sugar|-1
+bread rolls|Flour|-1
+pepepr|Cereal|-1
+ttea|Bread|-1
+toomatoes|Olive oil|-1
+cinnamon|Beef|-1
+potatoes|Yogurt|-1
+oniions|Onions|1
+ground pork|Coffee|-1
+cereal flakes|Salt|-1
+tae|Cereal|-1
+crarots|Coffee|-1
+bread buns|Flour|-1
+bell pepper|Tomatoes|-1
+fflour|Rolls|-1
+rrolls|Cucumbers|-1
+onoins|Onions|1
+roll|Olive oil|-1
+otas|Yogurt|-1
+unsalted butter|Olive oil|-1
+ppasta|Pasta|1
+fresh cucumber|Tomato sauce|-1
+bjef|Oats|-1
+tomato auce|Tomatoes|-1
+coffqe|Tea|-1
+rice|Pepper|-1
+chhocolate|Cookies|-1
+rolsl|Bread|-1
+oilve oil|Onions|-1
+yogur|Eggs|-1
+ppasta|Sugar|-1
+hilk|Cheese|-1
+onios|Potatoes|-1
+potatos|Carrots|-1
+bananas|Bacon|-1
+lentils|Tomato sauce|-1
+potawoes|Onions|-1
+bfef|Cereal|-1
+chocolte|Potatoes|-1
+virgin olive oil|Rolls|-1
+coxfee|Yogurt|-1
+ptoatoes|Sugar|-1
+yellow bananas|Olive oil|-1
+imlk|Rolls|-1
+sugjr|Cookies|-1
+letuce|Tomato sauce|-1
+slat|Oats|-1
+choctlate|Lettuce|-1
+sliced bacon|Olive oil|-1
+bezf|Lettuce|-1
+cold pressed olive oil|Coffee|-1
+cucumberss|Bacon|-1
+cteese|Butter|-1
+tomaato sauce|Lettuce|-1
+fllour|Yogurt|-1
+toamto sauce|Lettuce|-1
+mushrooms|Beef|-1
+appoes|Apples|1
+egss|Cucumbers|-1
+rolsl|Rolls|1
+spaghetti|Cereal|-1
+chcoolate|Pasta|-1
+sliced apples|Eggs|-1
+lettuec|Salt|-1
+carrots|Eggs|-1
+oniobs|Lettuce|-1
+cofee|Chocolate|-1
+aots|Pasta|-1
+pasna|Bacon|-1
+yyogurt|Yogurt|1
+penne|Tea|-1
+yellow onion|Salt|-1
+irce|Pasta|-1
+saltt|Flour|-1
+appes|Pasta|-1
+rols|Milk|-1
+letuce|Beef|-1
+bnaanas|Flour|-1
+olour|Rolls|-1
+cucmber|Salt|-1
+braed|Flour|-1
+sall|Salt|1
+suagr|Pepper|-1
+bbacon|Chicken|-1
+butterr|Yogurt|-1
+floru|Beef|-1
+suar|Bacon|-1
+flouu|Cheese|-1
+sugar|Flour|-1
+pltatoes|Lettuce|-1
+carrotss|Tea|-1
+baby carrots|Onions|-1
+cold pressed olive oil|Potatoes|-1
+flouur|Apples|-1
+rolled oats|Rice|-1
+oea|Onions|-1
+bbeef|Cheese|-1
+bee|Chicken|-1
+oads|Rice|-1
+cookigs|Onions|-1
+peper|Salt|-1
+bnaanas|Apples|-1
+pejper|Cheese|-1
+bread rolls|Lettuce|-1
+flouu|Cereal|-1
+yea|Potatoes|-1
+cuucmbers|Butter|-1
+rlols|Potatoes|-1
+oazs|Cookies|-1
+pples|Onions|-1
+chesee|Butter|-1
+butyer|Eggs|-1
+peper|Rice|-1
+grated cheese|Salt|-1
+red apple|Tomatoes|-1
+cheddar|Chicken|-1
+oive oil|Milk|-1
+pastaa|Cereal|-1
+hpples|Pepper|-1
+letuce|Coffee|-1
+chopped onions|Eggs|-1
+lpples|Bananas|-1
+olivve oil|Onions|-1
+oilve oil|Butter|-1
+sweet biscuits|Bacon|-1
+tomato sauco|Potatoes|-1
+chickeen|Oats|-1
+carrts|Tomatoes|-1
+milkk|Beef|-1
+peppr|Pepper|1
+tea bags|Eggs|-1
+gegs|Apples|-1
+pastz|Eggs|-1
+salmon|Bananas|-1
+ground pork|Eggs|-1
+cheesee|Butter|-1
+olqve oil|Milk|-1
+oliev oil|Olive oil|1
+chocolate bar|Potatoes|-1
+potatoec|Potatoes|1
+tomato cooking sauce|Oats|-1
+peanut butter|Tea|-1
+cticken|Bacon|-1
+tats|Chicken|-1
+lettue|Lettuce|1
+rlive oil|Milk|-1
+bzef|Bread|-1
+chicken meat|Chocolate|-1
+tlmatoes|Apples|-1
+tomtoes|Tomato sauce|-1
+lentils|Milk|-1
+bremd|Beef|-1
+sutar|Sugar|1
+bananzs|Eggs|-1
+coffve|Cucumbers|-1
+cookeis|Potatoes|-1
+tuna|Chocolate|-1
+olour|Bread|-1
+baananas|Cucumbers|-1
+ground pork|Pepper|-1
+baking flour|Rice|-1
+otas|Pasta|-1
+epper|Chocolate|-1
+light olive oil|Lettuce|-1
+flouu|Yogurt|-1
+rolgs|Flour|-1
+egs|Cereal|-1
+breda|Bread|1
+brea|Eggs|-1
+potawoes|Carrots|-1
+ggs|Eggs|1
+yoggurt|Eggs|-1
+tomatose|Potatoes|-1
+black tea|Bacon|-1
+fresh eggs|Rolls|-1
+bytter|Cheese|-1
+bbacon|Tea|-1
+sliced cheese|Sugar|-1
+yourt|Tea|-1
+usgar|Carrots|-1
+egls|Cereal|-1
+cereal flakes|Pasta|-1
+rollls|Apples|-1
+acon|Bacon|1
+chiccken|Salt|-1
+white sugar|Sugar|1
+coarse salt|Cereal|-1
+oinons|Cheese|-1
+bacoy|Bread|-1
+cinnamon|Carrots|-1
+cookibs|Cucumbers|-1
+olvie oil|Cookies|-1
+ucumbers|Cheese|-1
+buttey|Butter|1
+aple|Oats|-1
+baccon|Bananas|-1
+leftuce|Beef|-1
+fresh tomatoes|Oats|-1
+chicknn|Beef|-1
+bacon strips|Milk|-1
+plum tomatoes|Oats|-1
+mushrooms|Onions|-1
+fresh milk|Milk|1
+spaghetti|Rice|-1
+cucumbero|Pepper|-1
+chocolaate|Chicken|-1
+yogrt|Milk|-1
+flor|Flour|1
+adples|Milk|-1
+abnanas|Tea|-1
+breod|Bread|1
+mini cucumbers|Cucumbers|1
+salmon|Milk|-1
+toamto sauce|Rice|-1
+adples|Potatoes|-1
+passa|Pasta|1
+beef strips|Bananas|-1
+black tea|Coffee|-1
+mushrooms|Butter|-1
+lentils|Onions|-1
+nions|Carrots|-1
+virgin olive oil|Olive oil|1
+cheesse|Yogurt|-1
+mikl|Milk|1
+ground coffee|Pepper|-1
+fine sugar|Sugar|1
+cerenl|Flour|-1
+light olive oil|Olive oil|1
+geef|Chicken|-1
+plain flour|Tomatoes|-1
+cucumbbers|Cucumbers|1
+oilve oil|Cucumbers|-1
+ricce|Oats|-1
+chocolae|Bread|-1
+yoghurt|Cheese|-1
+yoggurt|Pasta|-1
+dinner rolls|Rolls|1
+ricce|Cereal|-1
+elttuce|Milk|-1
+cinnamon|Milk|-1
+elttuce|Bananas|-1
+pltatoes|Bananas|-1
+breaad|Cereal|-1
+chocolate pieces|Cereal|-1
+cucumebrs|Cucumbers|1
+dilk|Cheese|-1
+apples|Pepper|-1
+cookise|Bananas|-1
+chicknn|Tea|-1
+vggs|Apples|-1
+patsa|Rice|-1
+gogurt|Pasta|-1
+chocolate cookies|Onions|-1
+oatf|Pasta|-1
+eeggs|Bread|-1
+bcon|Beef|-1
+bread|Cucumbers|-1
+pepper|Apples|-1
+lettuee|Beef|-1
+cereeal|Cereal|1
+coogies|Cookies|1
+cheesee|Milk|-1
+ground pork|Apples|-1
+rrice|Tomato sauce|-1
+bream|Flour|-1
+tomatoo sauce|Oats|-1
+brgad|Bread|1
+cucumbero|Salt|-1
+eggb|Cookies|-1
+yyogurt|Pasta|-1
+flur|Flour|1
+rollr|Bread|-1
+peanut butter|Yogurt|-1
+omato sauce|Onions|-1
+ronls|Tomato sauce|-1
+salmon|Pasta|-1
+hicken|Tea|-1
+chocolate pieces|Chocolate|1
+pples|Potatoes|-1
+breod|Bacon|-1
+cozfee|Flour|-1
+rlive oil|Rice|-1
+alt|Pepper|-1
+baking flour|Lettuce|-1
+onion|Sugar|-1
+ooats|Pepper|-1
+cucmber|Chicken|-1
+ground beef|Cookies|-1
+fresh tomatoes|Tomatoes|1
+egxs|Sugar|-1
+geef|Beef|1
+onions|Apples|-1
+sugra|Salt|-1
+acon|Rice|-1
+tomatoex|Olive oil|-1
+fresh milk|Chicken|-1
+granulated sugar|Sugar|1
+linguine|Rolls|-1
+tomato auce|Tomato sauce|1
+cuucumbers|Cheese|-1
+eta|Rice|-1
+caarrots|Oats|-1
+onion|Carrots|-1
+olie oil|Rolls|-1
+fine sugar|Lettuce|-1
+tomato ssauce|Flour|-1
+sugjr|Eggs|-1
+tga|Cookies|-1
+ats|Rice|-1
+tomatoo sauce|Tomato sauce|1
+carrrots|Potatoes|-1
+chocoalte|Rice|-1
+peanut butter|Butter|-1
+lettuce|Lettuce|1
+peppee|Beef|-1
+rihe|Pasta|-1
+appls|Rolls|-1
+cheesee|Pasta|-1
+coffqe|Coffee|1
+imlk|Cheese|-1
+carots|Carrots|1
+banznas|Bananas|1
+bell pepper|Bacon|-1
+otas|Oats|1
+prpper|Tomato sauce|-1
+chickeen|Carrots|-1
+salted butter|Cheese|-1
+cheese|Rice|-1
+dilk|Oats|-1
+fresh cucumber|Bananas|-1
+carrts|Potatoes|-1
+beef mince|Rice|-1
+onions|Onions|1
+ppasta|Rice|-1
+appoes|Bread|-1
+full fat milk|Butter|-1
+bzef|Lettuce|-1
+cheesee|Cheese|1
+chheese|Pasta|-1
+prpper|Chocolate|-1
+ccookies|Coffee|-1
+btuter|Pasta|-1
+oat flakes|Olive oil|-1
+tomatos|Carrots|-1
+sugjr|Flour|-1
+apsta|Cereal|-1
+salted butter|Yogurt|-1
+peppercorns|Pepper|1
+uomato sauce|Salt|-1
+cookie|Chocolate|-1
+chocolatd|Cookies|-1
+caarrots|Yogurt|-1
+ymgurt|Yogurt|1
+aple|Salt|-1
+yoggurt|Butter|-1
+caster sugar|Pasta|-1
+breod|Beef|-1
+breead|Flour|-1
+soy milk|Potatoes|-1
+tuna|Carrots|-1
+red onion|Lettuce|-1
+irce|Chocolate|-1
+cereal flakes|Bananas|-1
+potaatoes|Tea|-1
+tommato sauce|Tomato sauce|1
+baco|Potatoes|-1
+potatoec|Yogurt|-1
+adples|Tomatoes|-1
+yellow onion|Carrots|-1
+chocolate bar|Chicken|-1
+mushrooms|Tomatoes|-1
+chheese|Milk|-1
+coffe|Apples|-1
+passa|Rice|-1
+butterr|Butter|1
+cucumbesr|Tomato sauce|-1
+tomtaoes|Beef|-1
+seef|Chicken|-1
+tga|Milk|-1
+baby carrots|Potatoes|-1
+tomato sauco|Carrots|-1
+cozfee|Cheese|-1
+tomattoes|Coffee|-1
+pafta|Oats|-1
+cerenl|Cereal|1
+bannaas|Flour|-1
+tef|Chicken|-1
+pples|Tomatoes|-1
+olie oil|Cookies|-1
+sliced bacon|Bacon|1
+bezf|Beef|1
+tra|Carrots|-1
+tomato spaghetti sauce|Oats|-1
+bream|Bacon|-1
+ucumbers|Chocolate|-1
+whole milk|Butter|-1
+cereel|Rice|-1
+cokies|Olive oil|-1
+lettuuce|Cucumbers|-1
+cookiies|Tomatoes|-1
+mil|Tomato sauce|-1
+ananas|Flour|-1
+ceeal|Pasta|-1
+bdef|Pepper|-1
+ground pork|Cheese|-1
+bcon|Bacon|1
+brea|Bread|1
+roasted coffee|Beef|-1
+bran flakes|Rice|-1
+ggs|Oats|-1
+rce|Cereal|-1
+peanut butter|Bread|-1
+cereel|Cereal|1
+oatu|Eggs|-1
+extra virgin olive oil|Olive oil|1
+oniosn|Cookies|-1
+potaatoes|Carrots|-1
+tomato|Oats|-1
+peanut butter|Sugar|-1
+coffhe|Coffee|1
+red onion|Olive oil|-1
+peppper|Pepper|1
+bukter|Butter|1
+potawoes|Tomatoes|-1
+tomato|Tomatoes|1
+rhlls|Lettuce|-1
+brown bread|Bacon|-1
+carroots|Onions|-1
+chocolte|Cereal|-1
+cofffe|Cheese|-1
+plain yogurt|Cheese|-1
+onoins|Tomatoes|-1
+brea|Rolls|-1
+chocolate chips|Olive oil|-1
+eggss|Pepper|-1
+peppr|Sugar|-1
+grated carrots|Onions|-1
+yogut|Beef|-1
+suar|Salt|-1
+cffee|Sugar|-1
+granny smith apple|Pasta|-1
+grated cheese|Butter|-1
+basmati rice|Pasta|-1
+ucumbers|Rolls|-1
+peppe|Lettuce|-1
+onipns|Beef|-1
+egxs|Eggs|1
+plain tomato sauce|Sugar|-1
+creal|Salt|-1
+yogurtt|Yogurt|1
+orlls|Sugar|-1
+dea|Coffee|-1
+apples|Apples|1
+tae|Lettuce|-1
+sliced cheese|Pepper|-1
+cinnamon|Chicken|-1
+oinons|Chicken|-1
+roasted coffee|Tea|-1
+pastz|Pasta|1
+chese|Butter|-1
+cinnamon|Flour|-1
+yellow bananas|Onions|-1
+carrots|Cereal|-1
+oea|Coffee|-1
+potatows|Potatoes|1
+pasta|Rice|-1
+cheee|Butter|-1
+egggs|Cheese|-1
+gogurt|Milk|-1
+soy milk|Salt|-1
+egss|Cheese|-1
+coffqe|Chocolate|-1
+fllour|Flour|1
+yogurt|Milk|-1
+milkk|Butter|-1
+cooies|Chocolate|-1
+ground black pepper|Pepper|1
+lettuce leaves|Bread|-1
+brad|Onions|-1
+garlic|Oats|-1
+fresh potatoes|Tomato sauce|-1
+bdef|Beef|1
+onions|Bananas|-1
+olive oel|Coffee|-1
+bell pepper|Beef|-1
+lentils|Potatoes|-1
+bell pepper|Carrots|-1
+hookies|Cereal|-1
+ongons|Tomatoes|-1
+coicken|Olive oil|-1
+fusilli|Tea|-1
+lpples|Pepper|-1
+applzs|Cookies|-1
+potattoes|Pepper|-1
+yougrt|Rolls|-1
+onios|Onions|1
+ground beef|Rice|-1
+rihe|Milk|-1
+cookie|Coffee|-1
+ceieal|Rice|-1
+carros|Cucumbers|-1
+peanut butter|Cereal|-1
+cheee|Cheese|1
+cohcolate|Chocolate|1
+soy milk|Eggs|-1
+banana|Bacon|-1
+geef|Olive oil|-1
+tuna|Cheese|-1
+cereal|Pepper|-1
+mushrooms|Rolls|-1
+bananas|Bread|-1
+egss|Coffee|-1
+olvie oil|Olive oil|1
+applees|Cheese|-1
+bacon rashers|Bananas|-1
+ongons|Potatoes|-1
+ccookies|Tea|-1
+baocn|Beef|-1
+bnaanas|Yogurt|-1
+bananzs|Apples|-1
+chocolat|Oats|-1
+wholemeal bread|Cucumbers|-1
+onnions|Salt|-1
+white rice|Bananas|-1
+sea salt|Salt|1
+oea|Tea|1
+caster sugar|Bananas|-1
+paasta|Pasta|1
+ground beef|Bacon|-1
+aapples|Potatoes|-1
+riec|Oats|-1
+tomatoe|Bacon|-1
+yogur|Cheese|-1
+toatoes|Potatoes|-1
+large eggs|Chicken|-1
+iceberg lettuce|Cucumbers|-1
+cchicken|Rice|-1
+chocolate chip cookies|Chicken|-1
+tomtoes|Pasta|-1
+almond milk|Carrots|-1
+rrolls|Carrots|-1
+leftuce|Tomato sauce|-1
+cornflakes|Pasta|-1
+loose leaf tea|Salt|-1
+ceereal|Pasta|-1
+cilk|Milk|1
+lentils|Tea|-1
+ceese|Yogurt|-1
+teaa|Bread|-1
+chiken|Chicken|1
+white bread|Onions|-1
+baco|Chicken|-1
+baccon|Lettuce|-1
+chocolatte|Salt|-1
+flor|Yogurt|-1
+lttuce|Butter|-1
+milkk|Cheese|-1
+cofffee|Salt|-1
+peanut butter|Oats|-1
+mlk|Rolls|-1
+pottoes|Chicken|-1
+ebef|Cheese|-1
+rhce|Sugar|-1
+cdokies|Cheese|-1
+ground black pepper|Salt|-1
+saltt|Lettuce|-1
+onxons|Beef|-1
+linguine|Rice|-1
+sweet biscuits|Carrots|-1
+peanut butter|Tomato sauce|-1
+cucmber|Butter|-1
+teea|Milk|-1
+uomato sauce|Potatoes|-1
+heese|Butter|-1
+tomatoex|Oats|-1
+ppasta|Cereal|-1
+tread|Bread|1
+nggs|Eggs|1
+mik|Sugar|-1
+mmilk|Butter|-1
+oqions|Rice|-1
+spaghetti|Bread|-1
+salted butter|Milk|-1
+potatos|Flour|-1
+bread rolls|Coffee|-1
+tuna|Cereal|-1
+minced beef|Salt|-1
+instant coffee|Milk|-1
+applse|Rolls|-1
+chiken|Beef|-1
+passta|Cucumbers|-1
+pepwer|Pepper|1
+flur|Milk|-1
+chickeen|Onions|-1
+chicekn|Bacon|-1
+carrocs|Carrots|1
+chicken|Bananas|-1
+oatmeal cookies|Chocolate|-1
+potatos|Tomato sauce|-1
+full fat milk|Cheese|-1
+pafta|Yogurt|-1
+carrts|Rice|-1
+green tea|Eggs|-1
+bacoy|Bacon|1
+brown bread|Rice|-1
+bell pepper|Rice|-1
+abnanas|Chocolate|-1
+tomatose|Tomato sauce|-1
+peanut butter|Onions|-1
+floru|Bread|-1
+fflour|Bacon|-1
+carroots|Rice|-1
+lentils|Cheese|-1
+wea|Coffee|-1
+pastp|Rice|-1
+oluve oil|Bacon|-1
+suar|Yogurt|-1
+satl|Oats|-1
+milkk|Milk|1
+bread rolls|Sugar|-1
+almond milk|Salt|-1
+cofffee|Olive oil|-1
+brad|Rolls|-1
+patsa|Beef|-1
+tuna|Pepper|-1
+tlmatoes|Tomato sauce|-1
+onins|Carrots|-1
+yeef|Bacon|-1
+butter|Tomato sauce|-1
+choclate|Beef|-1
+coxfee|Potatoes|-1
+wheat flour|Eggs|-1
+chopped carrot|Cereal|-1
+bran flakes|Flour|-1
+tomatose|Oats|-1
+rols|Beef|-1
+carrot|Milk|-1
+salt|Sugar|-1
+qlour|Bacon|-1
+toomatoes|Oats|-1
+flor|Rolls|-1
+bremd|Flour|-1
+oatmeal cookies|Bacon|-1
+almond milk|Pepper|-1
+rlols|Yogurt|-1
+chiqken|Tomato sauce|-1
+chocolate bar|Carrots|-1
+alt|Butter|-1
+patsa|Eggs|-1
+coffe|Tea|-1
+butetr|Yogurt|-1
+coffeee|Coffee|1
+cucumbbers|Olive oil|-1
+peanut butter|Tomatoes|-1
+irce|Tomato sauce|-1
+chicken fillet|Flour|-1
+lttuce|Chocolate|-1
+potatows|Onions|-1
+bran flakes|Yogurt|-1
+carots|Eggs|-1
+cereal|Bread|-1
+eggss|Chicken|-1
+bream|Cereal|-1
+varrots|Butter|-1
+lttuce|Tea|-1
+chicekn|Eggs|-1
+garlic|Chicken|-1
+yea|Cereal|-1
+lour|Bananas|-1
+choclate|Chocolate|1
+potatoess|Flour|-1
+oazs|Rice|-1
+sliced apples|Flour|-1
+green apples|Pasta|-1
+ooats|Cereal|-1
+chesee|Onions|-1
+cookigs|Chocolate|-1
+peppercorns|Apples|-1
+natural yogurt|Oats|-1
+minced beef|Rice|-1
+cooies|Tomatoes|-1
+tread|Flour|-1
+tomatos|Tomato sauce|-1
+chocolte|Chicken|-1
+tea|Flour|-1
+suggar|Eggs|-1
+paples|Apples|1
+vggs|Salt|-1
+cucumbers|Tomato sauce|-1
+coffhe|Tomato sauce|-1
+egs|Rolls|-1
+bacon rashers|Pasta|-1
+rolgs|Carrots|-1
+olour|Yogurt|-1
+oniions|Beef|-1
+bukter|Tomatoes|-1
+chocolat|Cucumbers|-1
+hereal|Cucumbers|-1
+cuucmbers|Cucumbers|1
+bea|Lettuce|-1
+berad|Bread|1
+ucumbers|Butter|-1
+tomatoes|Potatoes|-1
+qlour|Bread|-1
+cucumbesr|Cucumbers|1
+ground pork|Flour|-1
+milk|Butter|-1
+chocolate bar|Cookies|-1
+white potatoes|Butter|-1
+appoes|Cookies|-1
+vggs|Bread|-1
+pasta|Oats|-1
+rice|Cheese|-1
+ground black pepper|Butter|-1
+cucumbesr|Butter|-1
+oalt|Rolls|-1
+tea leaves|Tea|1
+bbacon|Rolls|-1
+minced beef|Chicken|-1
+white rice|Oats|-1
+soy milk|Rice|-1
+coicken|Beef|-1
+lettuuce|Coffee|-1
+carroots|Carrots|1
+garlic|Cucumbers|-1
+fresh carrots|Carrots|1
+rdce|Bananas|-1
+cereal flakes|Rice|-1
+crarots|Yogurt|-1
+yellow onion|Potatoes|-1
+chopped carrot|Onions|-1
+tomato pasta sauce|Pasta|-1
+chopped onions|Potatoes|-1
+tomatose|Cucumbers|-1
+tomato sauce|Tomatoes|-1
+tats|Rolls|-1
+omato sauce|Pasta|-1
+breead|Apples|-1
+black tea|Salt|-1
+potateos|Onions|-1
+butterr|Oats|-1
+tomajo sauce|Carrots|-1
+tet|Tea|1
+peanut butter|Cheese|-1
+cherry tomatoes|Coffee|-1
+wheat flour|Cereal|-1
+bahon|Bananas|-1
+chicken fillet|Chicken|1
+oniions|Potatoes|-1
+oazs|Pasta|-1
+chhocolate|Potatoes|-1
+green tea|Flour|-1
+cereall|Cereal|1
+caarrots|Potatoes|-1
+jasmine rice|Pepper|-1
+table salt|Apples|-1
+granny smith apple|Eggs|-1
+egxs|Cookies|-1
+brown rice|Oats|-1
+pepper|Sugar|-1
+roasted coffee|Chocolate|-1
+peppe|Sugar|-1
+ppper|Salt|-1
+cold pressed olive oil|Cheese|-1
+okts|Oats|1
+hutter|Eggs|-1
+long grain rice|Pasta|-1
+chcoolate|Lettuce|-1
+qacon|Coffee|-1
+tomato sauco|Tomato sauce|1
+bannanas|Bananas|1
+ogurt|Rolls|-1
+applzs|Apples|1
+iceberg lettuce|Cheese|-1
+cookigs|Butter|-1
+coconut oil|Rolls|-1
+cookeis|Tomatoes|-1
+psta|Beef|-1
+chicken thighs|Cucumbers|-1
+garlic|Milk|-1
+carrrots|Onions|-1
+macaroni|Cereal|-1
+riice|Pasta|-1
+salmon|Cheese|-1
+milk chocolate|Carrots|-1
+toatoes|Oats|-1
+extra virgin olive oil|Rolls|-1
+carroots|Potatoes|-1
+asta|Flour|-1
+saalt|Pepper|-1
+tommato sauce|Tomatoes|-1
+coconut oil|Olive oil|-1
+mushrooms|Chicken|-1
+diced tomatoes|Tomato sauce|-1
+chreal|Rice|-1
+cucumbres|Cereal|-1
+bycon|Beef|-1
+baking flour|Tomatoes|-1
+ralt|Milk|-1
+cucumebrs|Butter|-1
+coffee beans|Tea|-1
+tread|Rolls|-1
+carrocs|Apples|-1
+bread buns|Tea|-1
+qlour|Rolls|-1
+gogurt|Bread|-1
+rce|Chocolate|-1
+breda|Eggs|-1
+leftuce|Salt|-1
+bea|Tea|1
+cereeal|Cheese|-1
+tomtoes|Cookies|-1
+chcken|Eggs|-1
+fluor|Flour|1
+epper|Apples|-1
+olvie oil|Cheese|-1
+ceieal|Pasta|-1
+rrolls|Flour|-1
+yellow bananas|Flour|-1
+potawoes|Cookies|-1
+rce|Coffee|-1
+chopped onions|Carrots|-1
+appls|Tea|-1
+almond milk|Chocolate|-1
+yogrt|Bread|-1
+lettuce|Cookies|-1
+potaatoes|Onions|-1
+plum tomatoes|Carrots|-1
+oads|Onions|-1
+cticken|Oats|-1
+tomato based sauce|Butter|-1
+passa|Oats|-1
+cereeal|Pasta|-1
+fresh bananas|Tea|-1
+bell pepper|Milk|-1
+tae|Tomatoes|-1
+mili|Butter|-1
+crrots|Tomato sauce|-1
+mushrooms|Lettuce|-1
+appes|Apples|1
+oazs|Cereal|-1
+bred|Flour|-1
+peanut butter|Cookies|-1
+tommato sauce|Lettuce|-1
+pure olive oil|Apples|-1
+gogurt|Oats|-1
+cucumlers|Cereal|-1
+lettuee|Tomato sauce|-1
+peanut butter|Carrots|-1
+paples|Cheese|-1
+breda|Onions|-1
+creal|Oats|-1
+fresh eggs|Cheese|-1
+ground pepper|Salt|-1
+oats|Cereal|-1
+dairy butter|Butter|1
+ricce|Pasta|-1
+cozfee|Olive oil|-1
+cucumbrs|Carrots|-1
+mlk|Cereal|-1
+ygourt|Butter|-1
+tomato sauch|Tomato sauce|1
+bacn|Olive oil|-1
+tomatoees|Bacon|-1
+ground pork|Carrots|-1
+tomatoo sauce|Cheese|-1
+fresh tomatoes|Rice|-1
+mili|Tea|-1
+lettce|Butter|-1
+chocoolate|Potatoes|-1
+cchocolate|Butter|-1
+olive oel|Butter|-1
+applus|Apples|1
+letttuce|Butter|-1
+baco|Butter|-1
+chocolate|Tomatoes|-1
+coconut oil|Milk|-1
+cereal|Apples|-1
+baocn|Bananas|-1
+ripe banana|Flour|-1
+coffqe|Bacon|-1
+lettue|Butter|-1
+ocokies|Milk|-1
+yeef|Beef|1
+bananna|Bacon|-1
+long grain rice|Cereal|-1
+red apple|Apples|1
+mil|Milk|1
+tomato|Cheese|-1
+white bread|Bread|1
+mushrooms|Flour|-1
+olie oil|Flour|-1
+table salt|Pepper|-1
+virgin olive oil|Cheese|-1
+riec|Chocolate|-1
+tlmatoes|Potatoes|-1
+pepper|Beef|-1
+chicken thighs|Chicken|1
+bell pepper|Coffee|-1
+mushrooms|Tomato sauce|-1
+cncumbers|Cheese|-1
+butyer|Milk|-1
+tomato pasta sauce|Lettuce|-1
+tomatoo sauce|Tomatoes|-1
+light olive oil|Chocolate|-1
+cinnamon|Onions|-1
+cherry tomatoes|Chocolate|-1
+potawoes|Flour|-1
+yogurt|Yogurt|1
+coconut oil|Pepper|-1
+white potatoes|Olive oil|-1
+bbeef|Yogurt|-1
+yellow onion|Olive oil|-1
+chocolat|Butter|-1
+olqve oil|Beef|-1
+yogurrt|Coffee|-1
+mushrooms|Pasta|-1
+jlour|Flour|1
+shredded cheese|Milk|-1
+carrts|Oats|-1
+tomaatoes|Tomatoes|1
+wheat flour|Lettuce|-1
+flur|Bread|-1
+chocolate|Milk|-1
+brvad|Carrots|-1
+sliced cucumber|Rice|-1
+baking flour|Bread|-1
+red potatoes|Eggs|-1
+white flour|Flour|1
+roasted coffee|Bread|-1
+almond milk|Potatoes|-1
+sguar|Sugar|1
+tomato based sauce|Bread|-1
+oajs|Pasta|-1
+cereeal|Rice|-1
+lttuce|Lettuce|1
+chiqken|Butter|-1
+soy milk|Coffee|-1
+coffhe|Bacon|-1
+egxs|Chocolate|-1
+wea|Bread|-1
+carrts|Onions|-1
+lettuce|Cucumbers|-1
+sal|Tomato sauce|-1
+coffve|Cookies|-1
+geef|Cereal|-1
+bonanas|Onions|-1
+ptatoes|Pasta|-1
+ground coffee|Tea|-1
+chesee|Chocolate|-1
+ground pepper|Rolls|-1
+ots|Rice|-1
+tomato auce|Sugar|-1
+soy milk|Chicken|-1
+tea leaves|Yogurt|-1
+oea|Oats|-1
+large eggs|Eggs|1
+bannanas|Cucumbers|-1
+free range eggs|Chicken|-1
+jlour|Bread|-1
+green apples|Bananas|-1
+pastz|Yogurt|-1
+nions|Onions|1
+olivve oil|Butter|-1
+plain tomato sauce|Bread|-1
+brea|Olive oil|-1
+almond milk|Bread|-1
+ground coffee|Coffee|1
+bell pepper|Cereal|-1
+lettuee|Lettuce|1
+coconut oil|Oats|-1
+banana|Bananas|1
+baby carrots|Carrots|1
+spaghetti|Pasta|1
+cucumbers|Butter|-1
+carrts|Olive oil|-1
+ric|Butter|-1
+coffeee|Cookies|-1
+abnanas|Apples|-1
+olour|Flour|1
+virgin olive oil|Onions|-1
+onipns|Oats|-1
+rolis|Oats|-1
+ground pepper|Carrots|-1
+ygourt|Yogurt|1
+chickne|Chicken|1
+tea leaves|Coffee|-1
+penne|Onions|-1
+yourt|Milk|-1
+tuna|Oats|-1
+black pepper|Apples|-1
+fresh carrots|Potatoes|-1
+cffee|Coffee|1
+oygurt|Cucumbers|-1
+pure olive oil|Rolls|-1
+applef|Pepper|-1
+chocolate|Rice|-1
+cofffee|Tea|-1
+bell pepper|Cucumbers|-1
+coxfee|Cheese|-1
+alt|Cheese|-1
+ats|Oats|1
+rolls|Cucumbers|-1
+apples|Flour|-1
+pejper|Sugar|-1
+nggs|Oats|-1
+sutar|Pasta|-1
+bef|Bacon|-1
+ice|Cereal|-1
+mushrooms|Apples|-1
+banans|Onions|-1
+bannanas|Chicken|-1
+oqions|Potatoes|-1
+cucumbres|Cheese|-1
+eeggs|Cereal|-1
+pastp|Beef|-1
+mushrooms|Tea|-1
+lettuee|Bread|-1
+lettce|Olive oil|-1
+cinnamon|Cheese|-1
+sugarr|Pepper|-1
+garlic|Rice|-1
+leftuce|Cucumbers|-1
+eef|Cereal|-1
+rhlls|Bacon|-1
+coffe|Pepper|-1
+oatu|Rice|-1
+cucmubers|Cucumbers|1
+free range eggs|Coffee|-1
+dairy butter|Milk|-1
+hpples|Bacon|-1
+ttea|Butter|-1
+beeef|Chicken|-1
+yogrut|Salt|-1
+chocolate pieces|Cheese|-1
+fresh carrots|Oats|-1
+bcon|Chicken|-1
+black tea|Chocolate|-1
+rolsl|Olive oil|-1
+cookise|Cheese|-1
+chicken fillet|Olive oil|-1
+tomatoees|Potatoes|-1
+olive oel|Flour|-1
+bread loaf|Bread|1
+tomattoes|Tomato sauce|-1
+cucumlers|Tea|-1
+rolled oats|Salt|-1
+whole milk|Bananas|-1
+tae|Potatoes|-1
+penne|Pasta|1
+pepperr|Pepper|1
+flouur|Potatoes|-1
+asta|Carrots|-1
+befe|Bread|-1
+yoghurt|Lettuce|-1
+instant coffee|Potatoes|-1
+peppe|Pasta|-1
+hutter|Yogurt|-1
+bred|Olive oil|-1
+potatoec|Onions|-1
+yogurrt|Yogurt|1
+rgce|Sugar|-1
+soy milk|Tomatoes|-1
+bytter|Pasta|-1
+fresh bananas|Apples|-1
+cerenl|Coffee|-1
+pepperr|Lettuce|-1
+yea|Olive oil|-1
+olive oi|Cheese|-1
+oluve oil|Olive oil|1
+garlic|Cheese|-1
+dilk|Milk|1
+flxur|Pasta|-1
+lettuee|Milk|-1
+bell pepper|Bread|-1
+brown rice|Sugar|-1
+tomato cooking sauce|Onions|-1
+varrots|Carrots|1
+wholemeal bread|Flour|-1
+diced bacon|Cheese|-1
+yeef|Tomato sauce|-1
+flor|Cheese|-1
+applus|Carrots|-1
+plain tomato sauce|Tomatoes|-1
+sat|Pepper|-1
+bjef|Butter|-1
+slt|Apples|-1
+romaine lettuce|Bread|-1
+flsur|Tea|-1
+diced beef|Apples|-1
+applef|Bananas|-1
+saltt|Salt|1
+aapples|Apples|1
+uomato sauce|Tomatoes|-1
+ppeper|Flour|-1
+hilk|Onions|-1
+white bread|Rolls|-1
+tomato spaghetti sauce|Chocolate|-1
+sat|Carrots|-1
+cucumber|Cereal|-1
+cucumber|Butter|-1
+aots|Oats|1
+fresh cucumber|Eggs|-1
+slt|Yogurt|-1
+sea salt|Cereal|-1
+hceese|Butter|-1
+peper|Milk|-1
+filter coffee|Pepper|-1
+fresh carrots|Yogurt|-1
+oatmeal|Bananas|-1
+fine salt|Salt|1
+ppepper|Pepper|1
+soy milk|Onions|-1
+lettuec|Butter|-1
+diced tomatoes|Tomatoes|1
+bzef|Beef|1
+suagr|Yogurt|-1
+eef|Cookies|-1
+butetr|Potatoes|-1
+tomato saue|Lettuce|-1
+mlik|Yogurt|-1
+egg|Eggs|1
+bbacon|Bacon|1
+fresh carrots|Tomato sauce|-1
+sliced bread|Yogurt|-1
+ocffee|Cereal|-1
+betf|Chicken|-1
+cucumberss|Flour|-1
+red apple|Cheese|-1
+lettace|Potatoes|-1
+sliced cucumber|Cucumbers|1
+ground pork|Butter|-1
+rolls|Flour|-1
+chiken|Sugar|-1
+potatoec|Olive oil|-1
+ppepper|Sugar|-1
+cticken|Rice|-1
+coffee|Cheese|-1
+chicken eggs|Chicken|-1
+buttr|Cheese|-1
+milk chocolate|Cookies|-1
+caryots|Potatoes|-1
+chicken eggs|Cheese|-1
+bbacon|Bananas|-1
+ssalt|Pasta|-1
+cilk|Butter|-1
+iceberg lettuce|Bacon|-1
+chiqken|Pasta|-1
+chocolate pieces|Tomato sauce|-1
+cilk|Yogurt|-1
+tuna|Coffee|-1
+gogurt|Butter|-1
+ttomatoes|Potatoes|-1
+ejgs|Cookies|-1
+jlour|Olive oil|-1
+saltt|Oats|-1
+oinons|Onions|1
+rollls|Carrots|-1
+ccereal|Cereal|1
+peppe|Apples|-1
+sguar|Coffee|-1
+free range eggs|Eggs|1
+oliv oil|Bacon|-1
+bananzs|Bacon|-1
+cheesee|Potatoes|-1
+mik|Yogurt|-1
+aslt|Chicken|-1
+bacon|Chicken|-1
+dea|Pasta|-1
+cookiies|Cookies|1
+coogies|Yogurt|-1
+kosher salt|Pepper|-1
+chicekn|Beef|-1
+psata|Pasta|1
+fresh eggs|Eggs|1
+ubtter|Cucumbers|-1
+oads|Pasta|-1
+applef|Apples|1
+baby carrots|Flour|-1
+chocolate|Cookies|-1
+tga|Rolls|-1
+baon|Butter|-1
+mushrooms|Yogurt|-1
+cucmber|Cereal|-1
+onipns|Bananas|-1
+hutter|Butter|1
+greek yogurt|Yogurt|1
+ttea|Tea|1
+sliced cucumber|Oats|-1
+red onion|Potatoes|-1
+yellow onion|Cereal|-1
+yeef|Cereal|-1
+rice|Oats|-1
+dinner rolls|Flour|-1
+floour|Flour|1
+floour|Rolls|-1
+brvad|Yogurt|-1
+white sugar|Pepper|-1
+sweet biscuits|Cookies|1
+bgef|Beef|1
+eggs|Butter|-1
+yea|Tea|1
+wholemeal bread|Bread|1
+oatu|Cereal|-1
+cherry tomatoes|Potatoes|-1
+eta|Tomato sauce|-1
+potaoes|Onions|-1
+soy milk|Pasta|-1
+garlic|Flour|-1
+sliced apples|Bananas|-1
+cucumberss|Lettuce|-1
+cchicken|Cheese|-1
+chocolat|Cookies|-1
+yellow bananas|Rolls|-1
+cucumlers|Potatoes|-1
+suar|Pepper|-1
+cdokies|Tomatoes|-1
+gogurt|Cheese|-1
+ceereal|Rice|-1
+potatows|Oats|-1
+diced tomatoes|Bread|-1
+garlic|Butter|-1
+fusilli|Bacon|-1
+yogurtt|Flour|-1
+buttr|Rice|-1
+choctlate|Tea|-1
+tomtoes|Salt|-1
+bfef|Tea|-1
+ralt|Pepper|-1
+cilk|Rolls|-1
+ccookies|Chocolate|-1
+nggs|Cucumbers|-1
+ric|Rice|1
+bea|Eggs|-1
+carrocs|Rolls|-1
+rolls|Bread|-1
+appes|Potatoes|-1
+buttre|Milk|-1
+lettuce leaves|Cereal|-1
+macaroni|Pasta|1
+coffee|Coffee|1
+jlour|Apples|-1
+flouur|Yogurt|-1
+peppper|Apples|-1
+adples|Bananas|-1
+milkk|Tomatoes|-1
+cucumebrs|Bacon|-1
+orlls|Rolls|1
+uomato sauce|Tomato sauce|1
+tomatoex|Chocolate|-1
+bahon|Bacon|1
+olive oi|Flour|-1
+bahon|Cereal|-1
+skimmed milk|Bananas|-1
+rcie|Yogurt|-1
+white onions|Potatoes|-1
+breakfast cereal|Cereal|1
+teea|Tomatoes|-1
+nggs|Onions|-1
+riec|Pasta|-1
+betf|Cereal|-1
+pepepr|Rice|-1
+tomato suace|Coffee|-1
+cepeal|Rice|-1
+toamto sauce|Milk|-1
+abcon|Rolls|-1
+rollr|Tea|-1
+ilk|Apples|-1
+tread|Apples|-1
+bannas|Tomato sauce|-1
+plain flour|Bacon|-1
+mini cucumbers|Bread|-1
+gouda|Eggs|-1
+tea|Bread|-1
+soy milk|Oats|-1
+yea|Coffee|-1
+cooikes|Tomatoes|-1
+cucumber|Olive oil|-1
+basmati rice|Yogurt|-1
+tomato suace|Oats|-1
+red onion|Eggs|-1
+ats|Tomatoes|-1
+bjef|Cereal|-1
+chickeen|Bacon|-1
+fresh potatoes|Rolls|-1
+tra|Onions|-1
+cofffe|Tea|-1
+mlk|Pasta|-1
+onins|Flour|-1
+rlive oil|Coffee|-1
+bukter|Eggs|-1
+tea leaves|Bananas|-1
+tomaato sauce|Pasta|-1
+ceese|Butter|-1
+fresh apples|Bacon|-1
+bread loaf|Bananas|-1
+xoffee|Yogurt|-1
+cinnamon|Pasta|-1
+cracked pepper|Cereal|-1
+chiqken|Bacon|-1
+floour|Eggs|-1
+fllour|Butter|-1
+bezf|Bacon|-1
+sugr|Cheese|-1
+olive oil|Apples|-1
+gouda|Oats|-1
+rolled oats|Milk|-1
+lettuye|Cereal|-1
+tea bags|Butter|-1
+oatmeal cookies|Rice|-1
+mini cucumbers|Rice|-1
+sugarr|Salt|-1
+sugarr|Beef|-1
+ricee|Tomatoes|-1
+bcon|Olive oil|-1
+elttuce|Cucumbers|-1
+ceieal|Potatoes|-1
+baannas|Onions|-1
+chopped carrot|Potatoes|-1
+mili|Yogurt|-1
+plum tomatoes|Tomatoes|1
+beef strips|Beef|1
+coicken|Tea|-1
+hceese|Lettuce|-1
+cucmber|Cucumbers|1
+lour|Beef|-1
+olvie oil|Chocolate|-1
+unsalted butter|Milk|-1
+abnanas|Oats|-1
+carroots|Bananas|-1
+qacon|Beef|-1
+oatf|Oats|1
+suga|Pepper|-1
+bycon|Rice|-1
+flour|Pepper|-1
+sugwr|Tea|-1
+cookigs|Apples|-1
+flour|Bread|-1
+onxons|Bananas|-1
+rhlls|Apples|-1
+sallt|Salt|1
+pottoes|Pasta|-1
+floour|Beef|-1
+pastaa|Chicken|-1
+oast|Flour|-1
+breead|Bread|1
+alt|Oats|-1
+breda|Carrots|-1
+caryots|Apples|-1
+sugwr|Pepper|-1
+yoggurt|Milk|-1
+plain tomato sauce|Lettuce|-1
+white sugar|Onions|-1
+sugr|Butter|-1
+tomato|Bread|-1
+cuucmbers|Oats|-1
+pottoes|Onions|-1
+ilk|Olive oil|-1
+ssugar|Tomato sauce|-1
+roasted coffee|Olive oil|-1
+butetr|Chicken|-1
+chiken|Bacon|-1
+olvie oil|Bacon|-1
+rihe|Rolls|-1
+ralt|Cereal|-1
+tomtaoes|Potatoes|-1
+buttey|Lettuce|-1
+gouda|Butter|-1
+banana|Onions|-1
+eggss|Cheese|-1
+yougrt|Milk|-1
+chocolte|Cucumbers|-1
+lettcue|Lettuce|1
+caster sugar|Pepper|-1
+fresh apples|Tea|-1
+appoes|Tomatoes|-1
+yougrt|Cheese|-1
+bgef|Potatoes|-1
+wheat flour|Pepper|-1
+white rice|Cookies|-1
+white flour|Bacon|-1
+sliced apples|Cereal|-1
+tuna|Sugar|-1
+mik|Milk|1
+onions|Milk|-1
+potatoec|Carrots|-1
+yoggurt|Cheese|-1
+tea leaves|Apples|-1
+riice|Rice|1
+okts|Cereal|-1
+cheese|Milk|-1
+ebef|Chicken|-1
+millk|Milk|1
+chreal|Beef|-1
+gegs|Cheese|-1
+potawoes|Potatoes|1
+ppasta|Salt|-1
+ppasta|Oats|-1
+cohcolate|Sugar|-1
+oninos|Sugar|-1
+bdef|Cookies|-1
+granulated sugar|Salt|-1
+egggs|Apples|-1
+bee|Bread|-1
+cookis|Onions|-1
+adples|Apples|1
+oatmeal|Butter|-1
+satl|Pepper|-1
+chocoalte|Cookies|-1
+plain yoghurt|Milk|-1
+tuna|Bacon|-1
+ground pork|Olive oil|-1
+pasta|Bacon|-1
+cepeal|Pepper|-1
+fresh bananas|Carrots|-1
+leftuce|Yogurt|-1
+cheddar|Yogurt|-1
+oatq|Cereal|-1
+apsta|Rice|-1
+ceeal|Olive oil|-1
+suga|Salt|-1
+cucumbres|Bread|-1
+rhlls|Rolls|1
+hicken|Beef|-1
+bycon|Coffee|-1
+potaoes|Carrots|-1
+cold pressed olive oil|Olive oil|1
+apgles|Beef|-1
+lettuce|Tea|-1
+oninos|Bananas|-1
+onnions|Carrots|-1
+baocn|Bacon|1
+sall|Tomatoes|-1
+tomato sauce|Yogurt|-1
+mikl|Cheese|-1
+red apple|Pepper|-1
+egggs|Flour|-1
+beef|Bacon|-1
+coconut oil|Chicken|-1
+chocolaate|Beef|-1
+tlmatoes|Eggs|-1
+cweese|Cheese|1
+cooffee|Cookies|-1
+chocolatte|Carrots|-1
+full fat milk|Salt|-1
+suggar|Sugar|1
+chocolaate|Chocolate|1
+coffee beans|Cheese|-1
+varrots|Onions|-1
+buns|Rolls|1
+tomato ssauce|Lettuce|-1
+pepperr|Carrots|-1
+qlour|Yogurt|-1
+baccon|Chicken|-1
+baking flour|Bacon|-1
+caryots|Onions|-1
+tomtaoes|Sugar|-1
+plain tomato sauce|Potatoes|-1
+bacon rashers|Milk|-1
+bycon|Bananas|-1
+ripe banana|Apples|-1
+applus|Bananas|-1
+cheesw|Cheese|1
+diced tomatoes|Rolls|-1
+cookeis|Cheese|-1
+almond milk|Onions|-1
+fine sugar|Pepper|-1
+oatq|Rice|-1
+onioons|Onions|1
+bycon|Chicken|-1
+orlls|Tea|-1
+peppee|Milk|-1
+hilk|Butter|-1
+coffqe|Carrots|-1
+psta|Flour|-1
+onoins|Flour|-1
+jasmine rice|Rice|1
+oliv oil|Rolls|-1
+pejper|Lettuce|-1
+oggs|Coffee|-1
+ubtter|Cheese|-1
+bananzs|Cheese|-1
+pbpper|Flour|-1
+coffeee|Tea|-1
+tef|Bacon|-1
+potatoess|Potatoes|1
+tomtao sauce|Butter|-1
+cane sugar|Flour|-1
+full fat milk|Yogurt|-1
+oast|Pasta|-1
+butetr|Cheese|-1
+bcaon|Beef|-1
+tomajo sauce|Flour|-1
+green apples|Cereal|-1
+egggs|Eggs|1
+oggs|Tea|-1
+linguine|Oats|-1
+salb|Pasta|-1
+wholemeal bread|Pasta|-1
+bnanas|Apples|-1
+tomattoes|Potatoes|-1
+bananas|Apples|-1
+suagr|Salt|-1
+cheeese|Yogurt|-1
+breod|Yogurt|-1
+miilk|Butter|-1
+rrice|Chocolate|-1
+cinnamon|Olive oil|-1
+tomato sauch|Tomatoes|-1
+mini cucumbers|Rolls|-1
+alt|Salt|1
+tea bags|Coffee|-1
+black pepper|Cereal|-1
+eggs|Yogurt|-1
+dark chocolate|Carrots|-1
+macaroni|Coffee|-1
+epper|Pepper|1
+chicken eggs|Cookies|-1
+buns|Bread|-1
+toamto sauce|Oats|-1
+cerenl|Pasta|-1
+olive oel|Eggs|-1
+vggs|Eggs|1
+ccarrots|Carrots|1
+chocolatd|Bacon|-1
+banznas|Bacon|-1
+salt|Bacon|-1
+pasna|Coffee|-1
+burger buns|Olive oil|-1
+chcoolate|Cookies|-1
+cheeese|Bread|-1
+rcie|Cereal|-1
+tats|Cereal|-1
+fine sugar|Flour|-1
+garlic|Cookies|-1
+carrrots|Lettuce|-1
+milk|Yogurt|-1
+rols|Carrots|-1
+cinnamon|Salt|-1
+mikl|Tomato sauce|-1
+almond milk|Tomato sauce|-1
+acrrots|Rice|-1
+chocolate chip cookies|Salt|-1
+ihicken|Rice|-1
+oads|Cereal|-1
+banansa|Bananas|1
+granny smith apple|Bananas|-1
+mik|Eggs|-1
+oqions|Onions|1
+epper|Pasta|-1
+fflour|Yogurt|-1
+salmon|Carrots|-1
+cinnamon|Apples|-1
+lettuuce|Salt|-1
+peanut butter|Cucumbers|-1
+greek yogurt|Butter|-1
+butterr|Flour|-1
+cedeal|Cucumbers|-1
+tomatoo sauce|Lettuce|-1
+hceese|Olive oil|-1
+cheesw|Butter|-1
+coconut oil|Tea|-1
+buttre|Onions|-1
+yogurt|Rolls|-1
+bukter|Cheese|-1
+tomato pasta sauce|Tomatoes|-1
+dea|Cereal|-1
+tomato based sauce|Lettuce|-1
+oggs|Oats|-1
+eggb|Salt|-1
+cofee|Cereal|-1
+bread|Flour|-1
+cucmubers|Pasta|-1
+apsta|Pasta|1
+qacon|Apples|-1
+large eggs|Coffee|-1
+almond milk|Beef|-1
+salb|Cereal|-1
+hutter|Sugar|-1
+egs|Cookies|-1
+cweese|Chocolate|-1
+olivve oil|Olive oil|1
+pastp|Butter|-1
+bycon|Yogurt|-1
+hicken|Rice|-1
+flour|Butter|-1
+flsur|Flour|1
+lentils|Salt|-1
+ucumbers|Cucumbers|1
+peanut butter|Potatoes|-1
+porridge oats|Pasta|-1
+white potatoes|Carrots|-1
+lettuye|Butter|-1
+suggar|Rolls|-1
+rolsl|Bacon|-1
+linguine|Coffee|-1
+tomates|Potatoes|-1
+tomatoes|Rice|-1
+cheesse|Chicken|-1
+tomato pasta sauce|Bread|-1
+bezf|Chocolate|-1
+tuna|Apples|-1
+geef|Lettuce|-1
+olls|Oats|-1
+sguar|Yogurt|-1
+cookirs|Salt|-1
+hceese|Milk|-1
+red apple|Cereal|-1
+carrotss|Potatoes|-1
+potatos|Potatoes|1
+fluor|Lettuce|-1
+white bread|Flour|-1
+bef|Beef|1
+breakfast cereal|Yogurt|-1
+all purpose flour|Tomatoes|-1
+hereal|Rice|-1
+almond milk|Tea|-1
+applss|Olive oil|-1
+milk chocolate|Butter|-1
+beef|Salt|-1
+eggs|Beef|-1
+yellow onion|Onions|1
+braed|Cereal|-1
+saalt|Sugar|-1
+bream|Rolls|-1
+bacop|Coffee|-1
+loose leaf tea|Cucumbers|-1
+granulated sugar|Apples|-1
+cinnamon|Bread|-1
+chocolate cookies|Sugar|-1
+chreal|Cereal|1
+yougrt|Yogurt|1
+sal|Sugar|-1
+olvie oil|Rolls|-1
+gogurt|Yogurt|1
+plain yogurt|Butter|-1
+lettace|Lettuce|1
+onins|Onions|1
+gegs|Tomato sauce|-1
+fresh lettuce|Salt|-1
+onios|Rice|-1
+chiccken|Bacon|-1
+hilk|Carrots|-1
+tuna|Rolls|-1
+olqve oil|Chocolate|-1
+imlk|Coffee|-1
+buns|Flour|-1
+garlic|Chocolate|-1
+yoghurt|Bananas|-1
+coffee|Chocolate|-1
+cucumbres|Cucumbers|1
+applees|Bananas|-1
+bonanas|Carrots|-1
+tomato sauce|Chicken|-1
+ppeper|Apples|-1
+oygurt|Milk|-1
+oniobs|Cookies|-1
+banans|Chocolate|-1
+qlour|Tea|-1
+greek yogurt|Chocolate|-1
+pafta|Pasta|1
+yogurrt|Milk|-1
+buter|Chicken|-1
+teaa|Pasta|-1
+olive oli|Chocolate|-1
+baocn|Carrots|-1
+coffee beans|Milk|-1
+lentils|Coffee|-1
+beef steak|Onions|-1
+cedeal|Oats|-1
+cucumberss|Butter|-1
+flsur|Bread|-1
+salmon|Tea|-1
+egggs|Cookies|-1
+chhocolate|Bananas|-1
+banznas|Apples|-1
+bonanas|Bananas|1
+ceereal|Cereal|1
+onipns|Rolls|-1
+sliced bacon|Chocolate|-1
+buttre|Tomato sauce|-1
+plain tomato sauce|Cookies|-1
+red potatoes|Onions|-1
+flor|Butter|-1
+pbpper|Apples|-1
+sat|Sugar|-1
+olqve oil|Rolls|-1
+grated carrots|Carrots|1
+ilk|Butter|-1
+suga|Eggs|-1
+coicken|Chicken|1
+cereal flakes|Oats|-1
+oams|Oats|1
+coconut oil|Lettuce|-1
+garlic|Yogurt|-1
+cocolate|Chocolate|1
+coffqe|Cookies|-1
+cow milk|Yogurt|-1
+yourt|Salt|-1
+pepepr|Pepper|1
+cereeal|Beef|-1
+cornflakes|Cereal|1
+ribe|Cheese|-1
+fresh lettuce|Rice|-1
+oatq|Pasta|-1
+pasna|Salt|-1
+eggss|Apples|-1
+ground pork|Cereal|-1
+yogurrt|Apples|-1
+macaroni|Oats|-1
+suga|Beef|-1
+soy milk|Tomato sauce|-1
+psta|Cereal|-1
+btuter|Cheese|-1
+ccarrots|Potatoes|-1
+chcken|Bacon|-1
+cricken|Beef|-1
+tae|Tea|1
+slat|Sugar|-1
+yogut|Butter|-1
+bnanas|Rolls|-1
+granny smith apple|Apples|1
+lentils|Chocolate|-1
+bran flakes|Pasta|-1
+sugwr|Sugar|1
+burger buns|Bread|-1
+rhce|Cereal|-1
+carros|Potatoes|-1
+banans|Bacon|-1
+tuna|Flour|-1
+bytter|Butter|1
+almond milk|Cookies|-1
+omato sauce|Tomato sauce|1
+bread buns|Beef|-1
+coxfee|Cereal|-1
+salmon|Beef|-1
+ground pork|Rolls|-1
+dark chocolate|Chicken|-1
+choctlate|Cookies|-1
+cncumbers|Lettuce|-1
+butyer|Yogurt|-1
+tomatoo sauce|Milk|-1
+cepeal|Pasta|-1
+caster sugar|Salt|-1
+cheeso|Cheese|1
+tomato sauce|Tomato sauce|1
+tomato saue|Tomatoes|-1
+onioons|Bananas|-1
+fluor|Bananas|-1
+oliev oil|Butter|-1
+tats|Rice|-1
+fresh apples|Pepper|-1
+cookie|Chicken|-1
+butter|Butter|1
+carrot|Chocolate|-1
+ribe|Rolls|-1
+ttea|Lettuce|-1
+plain yoghurt|Butter|-1
+quick oats|Cereal|-1
+rolls|Oats|-1
+chocolate chip cookies|Cucumbers|-1
+bannas|Onions|-1
+olive oi|Onions|-1
+oajs|Tomato sauce|-1
+buns|Eggs|-1
+filter coffee|Coffee|1
+tea|Cereal|-1
+letttuce|Cucumbers|-1
+breead|Rolls|-1
+apples|Bananas|-1
+baccon|Cheese|-1
+pepwer|Beef|-1
+tomato sauec|Tomato sauce|1
+ubtter|Butter|1
+lpples|Pasta|-1
+tomates|Oats|-1
+carots|Butter|-1
+milkk|Lettuce|-1
+ric|Cereal|-1
+sutar|Pepper|-1
+tomtao sauce|Lettuce|-1
+irce|Oats|-1
+riice|Chocolate|-1
+tmatoes|Pasta|-1
+bzef|Bacon|-1
+ocokies|Cookies|1
+peppercorns|Bananas|-1
+oniosn|Onions|1
+chocolate chip cookies|Lettuce|-1
+ugar|Salt|-1
+baannas|Pasta|-1
+all purpose flour|Carrots|-1
+porridge oats|Rice|-1
+fresh cucumber|Milk|-1
+mikl|Butter|-1
+plain yogurt|Milk|-1
+bell pepper|Pasta|-1
+hceese|Yogurt|-1
+usgar|Salt|-1
+orlls|Flour|-1
+sugra|Bacon|-1
+ceese|Salt|-1
+aapples|Bread|-1
+bannas|Potatoes|-1
+lentils|Eggs|-1
+macaroni|Rice|-1
+oams|Tomato sauce|-1
+saalt|Tomatoes|-1
+ccumbers|Yogurt|-1
+potatoess|Tomatoes|-1
+brgad|Bacon|-1
+tet|Lettuce|-1
+aots|Tomato sauce|-1
+chocolate cookies|Cookies|1
+ogurt|Tea|-1
+cow milk|Eggs|-1
+egss|Apples|-1
+diced beef|Beef|1
+soy milk|Flour|-1
+long grain rice|Tomato sauce|-1
+epper|Salt|-1
+carrots|Potatoes|-1
+sall|Sugar|-1
+slat|Pepper|-1
+almond milk|Milk|-1
+bacn|Milk|-1
+olive oli|Sugar|-1
+ongons|Carrots|-1
+cchicken|Chicken|1
+tuna|Pasta|-1
+salmon|Potatoes|-1
+peppr|Bread|-1
+btuter|Yogurt|-1
+ccheese|Yogurt|-1
+bannanas|Pasta|-1
+cereal flakes|Cereal|1
+carrots|Onions|-1
+chicken|Bacon|-1
+white potatoes|Tomatoes|-1
+salb|Yogurt|-1
+fusilli|Rice|-1
+ejgs|Eggs|1
+tomatose|Yogurt|-1
+pepper|Salt|-1
+black pepper|Pepper|1
+carrot|Potatoes|-1
+chicknn|Chicken|1
+tomato sauec|Tea|-1
+oninos|Onions|1
+breaad|Tomatoes|-1
+egxs|Cucumbers|-1
+brown rice|Cereal|-1
+mushrooms|Carrots|-1
+oats|Butter|-1
+minced chicken|Chocolate|-1
+cereeal|Butter|-1
+applse|Pepper|-1
+bananna|Cheese|-1
+brgad|Flour|-1
+grated carrots|Tomato sauce|-1
+pottoes|Tomatoes|-1
+fresh milk|Pepper|-1
+oluve oil|Chocolate|-1
+flouur|Flour|1
+baco|Beef|-1
+chicke|Rice|-1
+salted butter|Cereal|-1
+baannas|Bread|-1
+rhlls|Flour|-1
+plain yoghurt|Cereal|-1
+romaine lettuce|Olive oil|-1
+soy milk|Carrots|-1
+cooikes|Potatoes|-1
+cuucmbers|Cheese|-1
+salmon|Lettuce|-1
+salmon|Sugar|-1
+tea bags|Yogurt|-1
+bremd|Rolls|-1
+cheese|Yogurt|-1
+fine sugar|Salt|-1
+bukter|Yogurt|-1
+brvad|Flour|-1
+aples|Rolls|-1
+red apple|Bananas|-1
+coogies|Tomatoes|-1
+oatmeal|Cheese|-1
+sat|Oats|-1
+cofee|Coffee|1
+usgar|Bacon|-1
+baco|Bacon|1
+cheeese|Potatoes|-1
+lettuce leaves|Onions|-1
+ppper|Apples|-1
+oive oil|Pasta|-1
+chocolatte|Chocolate|1
+bea|Coffee|-1
+egs|Bananas|-1
+chhocolate|Apples|-1
+chocolat|Carrots|-1
+sugarr|Carrots|-1
+buttre|Cheese|-1
+carrot|Onions|-1
+tomtaoes|Tomato sauce|-1
+fresh tomatoes|Potatoes|-1
+tomtaoes|Cookies|-1
+buttey|Pasta|-1
+potato|Onions|-1
+ccereal|Pasta|-1
+nggs|Cereal|-1
+tomato ssauce|Potatoes|-1
+yogrt|Cheese|-1
+baby potatoes|Tomatoes|-1
+lettuec|Beef|-1
+appples|Carrots|-1
+salmon|Eggs|-1
+shredded cheese|Butter|-1
+fine salt|Sugar|-1
+cucmubers|Tomato sauce|-1
+carros|Beef|-1
+onipns|Onions|1
+riice|Salt|-1
+yoghurt|Butter|-1
+grated carrots|Tomatoes|-1
+bnanas|Oats|-1
+applss|Apples|1
+tomatoe|Rolls|-1
+bnanas|Bananas|1
+bnanas|Carrots|-1
+cuucmbers|Cereal|-1
+onxons|Onions|1
+plain yoghurt|Yogurt|1
+white onions|Onions|1
+carros|Carrots|1
+chicken meat|Apples|-1
+sugwr|Flour|-1
+coconut oil|Pasta|-1
+coffhe|Tea|-1
+cereal|Pasta|-1
+chocolate cookies|Tomatoes|-1
+cooies|Potatoes|-1
+applus|Oats|-1
+tomato suace|Tea|-1
+cheeso|Bread|-1
+tomatoees|Chicken|-1
+olive il|Cookies|-1
+sugar|Carrots|-1
+tomatoes|Tomatoes|1
+cornflakes|Tea|-1
+tomtao sauce|Tomato sauce|1
+plain yogurt|Potatoes|-1
+tef|Beef|-1
+toa|Milk|-1
+buns|Bananas|-1
+flouur|Rolls|-1
+letuce|Carrots|-1
+bananna|Bread|-1
+bef|Chicken|-1
+chicken|Rice|-1
+lttuce|Tomato sauce|-1
+suga|Sugar|1
+spaghetti|Beef|-1
+ubtter|Yogurt|-1
+ccarrots|Tomato sauce|-1
+fresh milk|Cheese|-1
+ttomatoes|Beef|-1
+yougrt|Olive oil|-1
+cucumbbers|Butter|-1
+green apples|Coffee|-1
+lpples|Chicken|-1
+chcoolate|Chocolate|1
+tomato saue|Potatoes|-1
+ilk|Milk|1
+applzs|Salt|-1
+oninos|Flour|-1
+lentils|Apples|-1
+tommato sauce|Yogurt|-1
+bahon|Chicken|-1
+tomajo sauce|Lettuce|-1
+spaghetti|Bacon|-1
+sallt|Carrots|-1
+pltatoes|Potatoes|1
+toomatoes|Tomatoes|1
+pltatoes|Tomatoes|-1
+potatoec|Tomatoes|-1
+varrots|Oats|-1
+brad|Bread|1
+oalt|Carrots|-1
+cweese|Milk|-1
+chicken meat|Bacon|-1
+coffe|Coffee|1
+eggss|Eggs|1
+ribe|Rice|1
+granny smith apple|Tomato sauce|-1
+banansa|Pasta|-1
+skimmed milk|Salt|-1
+cticken|Lettuce|-1
+oat flakes|Pasta|-1
+alt|Cookies|-1
+white bread|Potatoes|-1
+chicekn|Chicken|1
+imlk|Butter|-1
+creal|Lettuce|-1
+burger buns|Butter|-1
+salmon|Cookies|-1
+oatq|Oats|1
+chocoolate|Chicken|-1
+ccereal|Lettuce|-1
+cheddar|Milk|-1
+bannas|Apples|-1
+pepepr|Beef|-1
+lettcue|Butter|-1
+peanut butter|Chicken|-1
+oniobs|Eggs|-1
+acrrots|Potatoes|-1
+suggar|Bananas|-1
+chocolaate|Apples|-1
+salt|Rolls|-1
+befe|Chicken|-1
+bonanas|Cucumbers|-1
+roolls|Tomatoes|-1
+chopped carrot|Rice|-1
+rollls|Coffee|-1
+fresh lettuce|Lettuce|1
+large eggs|Cereal|-1
+oinons|Rice|-1
+porridge oats|Pepper|-1
+baby potatoes|Potatoes|1
+lettce|Tomato sauce|-1
+sweet biscuits|Cheese|-1
+oliev oil|Coffee|-1
+almond milk|Oats|-1
+yoghurt|Yogurt|1
+oast|Tea|-1
+chicknn|Bacon|-1
+ttomatoes|Salt|-1
+carrotss|Salt|-1
+roolls|Cookies|-1
+butter|Yogurt|-1
+iceberg lettuce|Yogurt|-1
+chicekn|Yogurt|-1
+chicken thighs|Milk|-1
+lettue|Beef|-1
+ugar|Coffee|-1
+olive oli|Cookies|-1
+kosher salt|Olive oil|-1
+tomaato sauce|Beef|-1
+chocolate chip cookies|Chocolate|-1
+oatq|Flour|-1
+choclate|Cookies|-1
+baccon|Beef|-1
+paasta|Cereal|-1
+ground black pepper|Apples|-1
+potatoes|Chocolate|-1
+fresh eggs|Tomato sauce|-1
+lettuce leaves|Cheese|-1
+sugarr|Sugar|1
+sliced bacon|Butter|-1
+hereal|Tea|-1
+mlk|Milk|1
+cracked pepper|Olive oil|-1
+banznas|Onions|-1
+fresh cucumber|Lettuce|-1
+yea|Bread|-1
+grated cheese|Milk|-1
+milk chocolate|Chicken|-1
+lettcue|Cereal|-1
+garlic|Bananas|-1
+wheat flour|Flour|1
+mmilk|Yogurt|-1
+white flour|Olive oil|-1
+oatf|Rice|-1
+diced beef|Yogurt|-1
+saalt|Eggs|-1
+garlic|Salt|-1
+lettcue|Cucumbers|-1
+fllour|Potatoes|-1
+onioons|Eggs|-1
+tea bags|Rolls|-1
+appls|Chicken|-1
+buter|Tomato sauce|-1
+asta|Milk|-1
+dea|Bread|-1
+lettace|Sugar|-1
+rlols|Flour|-1
+cofffe|Cookies|-1
+cucumbres|Eggs|-1
+rols|Bread|-1
+pure olive oil|Olive oil|1
+oqions|Bacon|-1
+potatos|Salt|-1
+plain flour|Rolls|-1
+leettuce|Cheese|-1
+cucmubers|Cereal|-1
+sweet biscuits|Potatoes|-1
+hpples|Tomato sauce|-1
+ihicken|Chocolate|-1
+breakfast cereal|Beef|-1
+sea salt|Flour|-1
+appples|Pepper|-1
+garlic|Bread|-1
+teaa|Sugar|-1
+ppper|Sugar|-1
+oggs|Potatoes|-1
+roasted coffee|Pepper|-1
+oatmeal cookies|Tomatoes|-1
+cookie|Cookies|1
+xoffee|Olive oil|-1
+heese|Cereal|-1
+salmon|Bread|-1
+linguine|Cereal|-1
+diced bacon|Bacon|1
+flouu|Potatoes|-1
+ground pork|Lettuce|-1
+chicken eggs|Tomato sauce|-1
+cteese|Yogurt|-1
+ots|Cheese|-1
+light olive oil|Rolls|-1
+tomatoe|Tomato sauce|-1
+fine salt|Pepper|-1
+cricken|Sugar|-1
+ricce|Rice|1
+oalt|Salt|1
+greek yogurt|Cheese|-1
+chopped cucumbers|Cucumbers|1
+bacoy|Yogurt|-1
+carros|Cereal|-1
+asta|Rice|-1
+sugra|Sugar|1
+rhlls|Bread|-1
+chopped onions|Onions|1
+eggss|Cucumbers|-1
+chhocolate|Chocolate|1
+oluve oil|Cookies|-1
+lentils|Tomatoes|-1
+bread buns|Bread|-1
+bcaon|Tomatoes|-1
+cucumbbers|Lettuce|-1
+banansa|Onions|-1
+chocoolate|Pasta|-1
+chocolatd|Rice|-1
+tuna|Rice|-1
+bacn|Flour|-1
+tef|Butter|-1
+wheat flakes|Yogurt|-1
+cracked pepper|Pepper|1
+ugar|Sugar|1
+whole milk|Milk|1
+bef|Coffee|-1
+ccheese|Cheese|1
+teea|Tea|1
+tuna|Beef|-1
+onioons|Cereal|-1
+eta|Pasta|-1
+satl|Tea|-1
+prpper|Apples|-1
+coffhe|Cheese|-1
+rce|Milk|-1
+dark chocolate|Salt|-1
+brvad|Bacon|-1
+ppeper|Cucumbers|-1
+nggs|Bananas|-1
+mikl|Yogurt|-1
+rcie|Pasta|-1
+lettue|Cereal|-1
+bran flakes|Oats|-1
+cookiies|Pepper|-1
+butter|Bananas|-1
+granulated sugar|Pepper|-1
+fflour|Flour|1
+milk|Tomatoes|-1
+leftuce|Chocolate|-1
+aots|Cereal|-1
+applss|Coffee|-1
+bell pepper|Tomato sauce|-1
+yougrt|Cucumbers|-1
+kosher salt|Salt|1
+abnanas|Cookies|-1
+hookies|Cookies|1
+porridge oats|Cookies|-1
+psata|Oats|-1
+bbacon|Beef|-1
+ground pepper|Pepper|1
+cereall|Oats|-1
+peppercorns|Lettuce|-1
+plain flour|Bread|-1
+chiken|Cheese|-1
+bacop|Milk|-1
+table salt|Olive oil|-1
+aslt|Sugar|-1
+lentils|Beef|-1
+egls|Eggs|1
+pepperr|Tomatoes|-1
+ymgurt|Chicken|-1
+tomato sauch|Cheese|-1
+flor|Apples|-1
+coconut oil|Chocolate|-1
+yoghurt|Milk|-1
+ground pork|Yogurt|-1
+mushrooms|Bananas|-1
+yogrt|Yogurt|1
+cerreal|Pasta|-1
+grated cheese|Cheese|1
+peppe|Pepper|1
+buutter|Tomato sauce|-1
+garlic|Pasta|-1
+yogurrt|Sugar|-1
+aples|Tomatoes|-1
+dinner rolls|Bread|-1
+bell pepper|Yogurt|-1
+white flour|Bread|-1
+miilk|Pepper|-1
+tomtaoes|Tomatoes|1
+pasna|Pasta|1
+ttomatoes|Tomatoes|1
+paasta|Oats|-1
+braed|Rice|-1
+bjef|Chicken|-1
+mlk|Butter|-1
+egg|Pepper|-1
+cerreal|Cereal|1
+chocolatte|Chicken|-1
+poqatoes|Tomatoes|-1
+bee|Cucumbers|-1
+potatos|Oats|-1
+almond milk|Apples|-1
+caryots|Pepper|-1
+chocolatd|Carrots|-1
+coffhe|Pepper|-1
+chicken|Apples|-1
+ihicken|Beef|-1
+rrice|Pasta|-1
+acrrots|Lettuce|-1
+chreal|Pasta|-1
+yyogurt|Chicken|-1
+eta|Milk|-1
+yyogurt|Milk|-1
+sugaar|Beef|-1
+bcon|Bread|-1
+passta|Pasta|1
+bzef|Chicken|-1
+ground pork|Bananas|-1
+coarse salt|Pepper|-1
+ocokies|Tea|-1
+yogurrt|Butter|-1
+fine salt|Potatoes|-1
+tomato sauch|Cookies|-1
+potatoes|Bacon|-1
+oea|Bread|-1
+psta|Pasta|1
+lentils|Carrots|-1
+tmatoes|Salt|-1
+cookiies|Chocolate|-1
+garlic|Olive oil|-1
+tomtao sauce|Potatoes|-1
+ots|Cereal|-1
+breadd|Rolls|-1
+breda|Flour|-1
+cheddar|Carrots|-1
+beef steak|Beef|1
+greek yogurt|Milk|-1
+oggs|Rolls|-1
+cokies|Onions|-1
+ewgs|Apples|-1
+rolis|Bread|-1
+jasmine rice|Apples|-1
+ewgs|Eggs|1
+yellow bananas|Apples|-1
+riec|Beef|-1
+chocolate chips|Potatoes|-1
+onins|Potatoes|-1
+oniobs|Carrots|-1
+oinons|Potatoes|-1
+chocolate|Chicken|-1
+psta|Rice|-1
+tomatoes|Butter|-1
+breead|Tomatoes|-1
+ground pork|Oats|-1
+oalt|Pepper|-1
+rollr|Rolls|1
+pasna|Oats|-1
+lettuye|Bananas|-1
+grated carrots|Potatoes|-1
+sea salt|Sugar|-1
+brown bread|Tea|-1
+fluor|Sugar|-1
+minced chicken|Yogurt|-1
+filter coffee|Tea|-1
+smoked bacon|Bacon|1
+breda|Cereal|-1
+chhocolate|Tea|-1
+sat|Salt|1
+cinnamon|Rolls|-1
+tread|Tea|-1
+potattoes|Carrots|-1
+green apples|Pepper|-1
+oilve oil|Rolls|-1
+bannas|Rolls|-1
+shredded cheese|Sugar|-1
+white sugar|Tea|-1
+tomates|Tomato sauce|-1
+yourt|Yogurt|1
+kasta|Milk|-1
+baannas|Bananas|1
+breod|Rolls|-1
+cookis|Tomatoes|-1
+letuce|Lettuce|1
+flxur|Sugar|-1
+eeggs|Apples|-1
+tomato suace|Tomato sauce|1
+tlmatoes|Oats|-1
+ppepper|Eggs|-1
+choclate|Chicken|-1
+instant coffee|Lettuce|-1
+cinnamon|Chocolate|-1
+dairy butter|Cheese|-1
+bonanas|Chicken|-1
+ceese|Coffee|-1
+ptatoes|Potatoes|1
+hceese|Cheese|1
+poattoes|Apples|-1
+baon|Beef|-1
+sal|Oats|-1
+aots|Rice|-1
+peanut butter|Bananas|-1
+plum tomatoes|Tomato sauce|-1
+almond milk|Chicken|-1
+cheesse|Milk|-1
+onxons|Carrots|-1
+minced chicken|Chicken|1
+oatu|Oats|1
+bfef|Coffee|-1
+buttey|Milk|-1
+free range eggs|Bananas|-1
+mil|Bacon|-1
+applss|Salt|-1
+lettuce leaves|Lettuce|1
+qacon|Bacon|1
+bfef|Bacon|-1
+rihe|Rice|1
+heese|Milk|-1
+oatmeal cookies|Flour|-1
+yogur|Milk|-1
+ssalt|Salt|1
+dairy butter|Carrots|-1
+onxons|Potatoes|-1
+cherry tomatoes|Tomatoes|1
+oliv oil|Olive oil|1
+oniosn|Potatoes|-1
+cane sugar|Sugar|1
+pejper|Beef|-1
+cheesw|Oats|-1
+fresh potatoes|Potatoes|1
+brown rice|Tomatoes|-1
+fusilli|Tomatoes|-1
+bnanas|Onions|-1
+apple|Salt|-1
+bytter|Milk|-1
+eggs|Cheese|-1
+cold pressed olive oil|Cereal|-1
+bdef|Chicken|-1
+cuucumbers|Cucumbers|1
+coffe|Cookies|-1
+eeggs|Beef|-1
+aapples|Pepper|-1
+ricce|Potatoes|-1
+oast|Sugar|-1
+brad|Lettuce|-1
+chicken breast|Cereal|-1
+dilk|Tea|-1
+olive oil|Bread|-1
+hookies|Tomatoes|-1
+bee|Beef|1
+porridge oats|Cereal|-1
+cepeal|Eggs|-1
+lentils|Rolls|-1
+btuter|Chicken|-1
+natural yogurt|Coffee|-1
+cookies|Tomatoes|-1
+mil|Cheese|-1
+chiqken|Chicken|1
+baocn|Tea|-1
+ogurt|Yogurt|1
+pastp|Oats|-1
+yogurrt|Cheese|-1
+fresh apples|Apples|1
+cricken|Tomatoes|-1
+carrotss|Carrots|1
+fresh lettuce|Pasta|-1
+lettce|Lettuce|1
+onnions|Cereal|-1
+chickne|Bacon|-1
+cinnamon|Eggs|-1
+soy milk|Milk|-1
+olive oill|Cereal|-1
+yogurt|Rice|-1
+chcken|Potatoes|-1
+millk|Cheese|-1
+alt|Sugar|-1
+white rice|Cereal|-1
+chesee|Milk|-1
+cereel|Salt|-1
+ilk|Yogurt|-1
+lettace|Tomato sauce|-1
+oatf|Cucumbers|-1
+dairy butter|Yogurt|-1
+garlic|Pepper|-1
+passta|Rolls|-1
+onioons|Potatoes|-1
+ebef|Lettuce|-1
+onion|Onions|1
+tomato sauce|Coffee|-1
+bukter|Tea|-1
+cerenl|Sugar|-1
+garlic|Sugar|-1
+chreal|Onions|-1
+applef|Rice|-1
+beef|Cookies|-1
+hilk|Cookies|-1
+cricken|Cucumbers|-1
+oajs|Bread|-1
+carrocs|Yogurt|-1
+cocolate|Cereal|-1
+quick oats|Rice|-1
+apples|Carrots|-1
+salb|Pepper|-1
+tomato pasta sauce|Tomato sauce|1
+applss|Oats|-1
+cozfee|Coffee|1
+cookirs|Chocolate|-1
+bbananas|Eggs|-1
+bremd|Lettuce|-1
+bahon|Beef|-1
+sugar|Oats|-1
+chickne|Rice|-1
+lettuuce|Milk|-1
+tomajo sauce|Onions|-1
+caster sugar|Sugar|1
+milk chocolate|Milk|-1
+yoghurt|Tomato sauce|-1
+ceieal|Oats|-1
+plain yogurt|Chocolate|-1
+ogurt|Cheese|-1
+oliv oil|Milk|-1
+bacn|Bacon|1
+coconut oil|Bread|-1
+olive oli|Apples|-1
+bell pepper|Chicken|-1
+coconut oil|Coffee|-1
+ccookies|Lettuce|-1
+cticken|Chicken|1
+chcken|Beef|-1
+oliev oil|Rolls|-1
+mushrooms|Oats|-1
+yogurtt|Potatoes|-1
+cozfee|Bacon|-1
+bbananas|Onions|-1
+tommato sauce|Potatoes|-1
+ggs|Pepper|-1
+sliced cucumber|Olive oil|-1
+ccumbers|Cucumbers|1
+soft butter|Cheese|-1
+ccheese|Chocolate|-1
+cookirs|Onions|-1
+garlic|Carrots|-1
+oive oil|Cookies|-1
+tomato spaghetti sauce|Milk|-1
+salt|Salt|1
+bannanas|Onions|-1
+fflour|Oats|-1
+acon|Beef|-1
+cozfee|Cereal|-1
+tuna|Milk|-1
+dilk|Butter|-1
+smoked bacon|Olive oil|-1
+chickeen|Cheese|-1
+vggs|Pasta|-1
+paasta|Rice|-1
+mlik|Cheese|-1
+sugaar|Cheese|-1
+natural yogurt|Bananas|-1
+ots|Olive oil|-1
+slt|Sugar|-1
+tomato|Tomato sauce|-1
+ssalt|Pepper|-1
+olive il|Rolls|-1
+pasta|Pepper|-1
+applus|Yogurt|-1
+tomatoes|Tomato sauce|-1
+cucumbbers|Eggs|-1
+tomato sauce|Lettuce|-1
+chhocolate|Chicken|-1
+potato|Yogurt|-1
+ccereal|Olive oil|-1
+spaghetti|Oats|-1
+flur|Rolls|-1
+tread|Chocolate|-1
+beef mince|Chicken|-1
+ralt|Tomatoes|-1
+tomatoees|Oats|-1
+pepwer|Sugar|-1
+sutar|Rice|-1
+lettuce leaves|Tomato sauce|-1
+ucumbers|Cookies|-1
+bcon|Coffee|-1
+cerreal|Butter|-1
+riec|Lettuce|-1
+peanut butter|Beef|-1
+flour|Olive oil|-1
+dark chocolate|Chocolate|1
+cffee|Tea|-1
+olivve oil|Rolls|-1
+ihicken|Bacon|-1
+ptoatoes|Carrots|-1
+pasta|Cucumbers|-1
+acon|Coffee|-1
+usgar|Onions|-1
+passta|Oats|-1
+potatoess|Pepper|-1
+ymgurt|Bananas|-1
+chicken breast|Tea|-1
+bannaas|Apples|-1
+ronls|Onions|-1
+banana|Olive oil|-1
+carkots|Onions|-1
+quick oats|Oats|1
+berad|Sugar|-1
+ccarrots|Cheese|-1
+rcie|Chocolate|-1
+chocoalte|Chicken|-1
+beef strips|Butter|-1
+applef|Beef|-1
+eef|Tomatoes|-1
+chicken eggs|Bread|-1
+garlic|Potatoes|-1
+salmon|Rice|-1
+bread loaf|Rolls|-1
+nions|Yogurt|-1
+pepper|Eggs|-1
+chocoalte|Olive oil|-1
+bell pepper|Lettuce|-1
+chocolate chip cookies|Cookies|1
+beef steak|Bacon|-1
+aapples|Chocolate|-1
+carrrots|Carrots|1
+hereal|Tomato sauce|-1
+buter|Yogurt|-1
+rrolls|Yogurt|-1
+brea|Cheese|-1
+cuucumbers|Cereal|-1
+tomates|Chocolate|-1
+toatoes|Eggs|-1
+ribe|Cereal|-1
+ground black pepper|Sugar|-1
+baon|Chicken|-1
+chcken|Chocolate|-1
+large eggs|Carrots|-1
+lettcue|Bread|-1
+abnanas|Onions|-1
+teaa|Salt|-1
+psata|Milk|-1
+rlive oil|Rolls|-1
+soy milk|Tea|-1
+breead|Salt|-1
+cerreal|Milk|-1
+mili|Pepper|-1
+cffee|Pepper|-1
+abcon|Chicken|-1
+lentils|Bread|-1
+letttuce|Lettuce|1
+chesee|Yogurt|-1
+bremd|Milk|-1
+acrrots|Onions|-1
+eeggs|Eggs|1
+rollls|Bread|-1
+lettuye|Pepper|-1
+rihe|Eggs|-1
+filter coffee|Salt|-1
+olive oli|Onions|-1
+tomato sauec|Tomatoes|-1
+crarots|Onions|-1
+peppper|Bacon|-1
+cow milk|Butter|-1
+rolsl|Flour|-1
+ricee|Rice|1
+cheeso|Yogurt|-1
+butetr|Chocolate|-1
+cheee|Pasta|-1
+butterr|Milk|-1
+garlic|Coffee|-1
+cereel|Oats|-1
+coffee|Tea|-1
+eef|Bacon|-1
+cookibs|Onions|-1
+ejgs|Apples|-1
+ribe|Coffee|-1
+mil|Butter|-1
+miilk|Coffee|-1
+kasta|Cheese|-1
+full fat milk|Carrots|-1
+free range eggs|Cheese|-1
+fluor|Rolls|-1
+cookis|Cookies|1
+carrocs|Salt|-1
+poqatoes|Potatoes|1
+beef steak|Butter|-1
+ogurt|Milk|-1
+coconut oil|Carrots|-1
+eef|Carrots|-1
+pastz|Rice|-1
+cornflakes|Oats|-1
+sugra|Bread|-1
+brgad|Milk|-1
+salmon|Coffee|-1
+bred|Rolls|-1
+dinner rolls|Carrots|-1
+nions|Rolls|-1
+pepepr|Salt|-1
+toa|Coffee|-1
+cooikes|Cucumbers|-1
+ripe banana|Rice|-1
+breaad|Bananas|-1
+flur|Sugar|-1
+ceieal|Beef|-1
+minced beef|Beef|1
+granulated sugar|Cucumbers|-1
+fresh potatoes|Onions|-1
+hookies|Yogurt|-1
+tomato based sauce|Tomato sauce|1
+instant coffee|Coffee|1
+btuter|Onions|-1
+lettce|Bread|-1
+oqions|Carrots|-1
+apple|Coffee|-1
+oast|Oats|1
+applse|Bananas|-1
+olive oil|Onions|-1
+tomtao sauce|Tea|-1
+cookirs|Bananas|-1
+bacon|Olive oil|-1
+ppper|Bananas|-1
+aple|Cereal|-1
+cheddar|Butter|-1
+cucumbero|Onions|-1
+cherry tomatoes|Cereal|-1
+cohcolate|Tomatoes|-1
+cane sugar|Salt|-1
+coconut oil|Butter|-1
+yellow onion|Yogurt|-1
+rollls|Tea|-1
+chopped cucumbers|Rolls|-1
+lyttuce|Beef|-1
+plain yogurt|Apples|-1
+fluor|Bread|-1
+chocoolate|Cucumbers|-1
+chopped onions|Salt|-1
+hpples|Cheese|-1
+bread buns|Bananas|-1
+tmatoes|Tomato sauce|-1
+braed|Bread|1
+mili|Milk|1
+milk|Pasta|-1
+fllour|Bread|-1
+rolis|Flour|-1
+bbeef|Eggs|-1
+black pepper|Sugar|-1
+bananna|Tomato sauce|-1
+teea|Flour|-1
+sweet biscuits|Chocolate|-1
+hicken|Cookies|-1
+baananas|Tea|-1
+sugaar|Flour|-1
+crrots|Butter|-1
+oninos|Carrots|-1
+yyogurt|Coffee|-1
+bee|Bacon|-1
+eggb|Rice|-1
+mlk|Cheese|-1
+ppeper|Pepper|1
+ccumbers|Cheese|-1
+mlik|Cookies|-1
+chocolate cookies|Tomato sauce|-1
+potato|Cheese|-1

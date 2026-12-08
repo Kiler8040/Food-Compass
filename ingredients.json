@@ -1,0 +1,307 @@
+[
+    {
+        "ingredient": "a eBooks Meal calorie",
+        "quantity": "“",
+        "unit": "ll",
+        "matches": [
+            {
+                "product_id": 13,
+                "name": "Cookies",
+                "similarity": 0.541192352771759
+            },
+            {
+                "product_id": 30,
+                "name": "Tomato sauce",
+                "similarity": 0.5258148908615112
+            },
+            {
+                "product_id": 25,
+                "name": "Rice",
+                "similarity": 0.392911434173584
+            }
+        ]
+    },
+    {
+        "product_id": 15,
+        "name": "Eggs",
+        "similarity": 0.759490966796875,
+        "quantity": "3",
+        "unit": null
+    },
+    {
+        "ingredient": "Calories",
+        "quantity": "📊",
+        "unit": null,
+        "matches": [
+            {
+                "product_id": 13,
+                "name": "Cookies",
+                "similarity": 0.5327569842338562
+            },
+            {
+                "product_id": 11,
+                "name": "Chocolate",
+                "similarity": 0.41014349460601807
+            },
+            {
+                "product_id": 1,
+                "name": "Apples",
+                "similarity": 0.21370753645896912
+            }
+        ]
+    },
+    {
+        "ingredient": "cals",
+        "quantity": "371",
+        "unit": null,
+        "matches": [
+            {
+                "product_id": 27,
+                "name": "Salt",
+                "similarity": 0.5496604442596436
+            },
+            {
+                "product_id": 8,
+                "name": "Cereal",
+                "similarity": 0.505433201789856
+            },
+            {
+                "product_id": 7,
+                "name": "Carrots",
+                "similarity": 0.3909824788570404
+            }
+        ]
+    },
+    {
+        "ingredient": "P C",
+        "quantity": "34",
+        "unit": "g",
+        "matches": [
+            {
+                "product_id": 22,
+                "name": "Pasta",
+                "similarity": 0.6408146023750305
+            },
+            {
+                "product_id": 20,
+                "name": "Olive oil",
+                "similarity": 0.484818696975708
+            },
+            {
+                "product_id": 2,
+                "name": "Bacon",
+                "similarity": 0.4460301101207733
+            }
+        ]
+    },
+    {
+        "product_id": 15,
+        "name": "Eggs",
+        "similarity": 1.0,
+        "quantity": "6",
+        "unit": null
+    },
+    {
+        "ingredient": "shrimp",
+        "quantity": "250",
+        "unit": "g",
+        "matches": [
+            {
+                "product_id": 20,
+                "name": "Olive oil",
+                "similarity": 0.42027372121810913
+            },
+            {
+                "product_id": 23,
+                "name": "Pepper",
+                "similarity": 0.38561707735061646
+            },
+            {
+                "product_id": 2,
+                "name": "Bacon",
+                "similarity": 0.3585436940193176
+            }
+        ]
+    },
+    {
+        "product_id": 32,
+        "name": "Yogurt",
+        "similarity": 0.9406214952468872,
+        "quantity": "100",
+        "unit": "g"
+    },
+    {
+        "ingredient": "mayo",
+        "quantity": "60",
+        "unit": "g",
+        "matches": [
+            {
+                "product_id": 2,
+                "name": "Bacon",
+                "similarity": 0.4887123107910156
+            },
+            {
+                "product_id": 20,
+                "name": "Olive oil",
+                "similarity": 0.3838117718696594
+            },
+            {
+                "product_id": 7,
+                "name": "Carrots",
+                "similarity": 0.31073006987571716
+            }
+        ]
+    },
+    {
+        "ingredient": "seafood crab",
+        "quantity": "6",
+        "unit": "sticks",
+        "matches": [
+            {
+                "product_id": 27,
+                "name": "Salt",
+                "similarity": 0.629371166229248
+            },
+            {
+                "product_id": 30,
+                "name": "Tomato sauce",
+                "similarity": 0.4878658354282379
+            },
+            {
+                "product_id": 4,
+                "name": "Beef",
+                "similarity": 0.4463636577129364
+            }
+        ]
+    },
+    {
+        "product_id": 14,
+        "name": "Cucumbers",
+        "similarity": 0.7882888317108154,
+        "quantity": "2",
+        "unit": null
+    },
+    {
+        "product_id": 21,
+        "name": "Onions",
+        "similarity": 0.7817707061767578,
+        "quantity": "2",
+        "unit": "parts"
+    },
+    {
+        "product_id": 21,
+        "name": "Onions",
+        "similarity": 0.902963399887085,
+        "quantity": "20",
+        "unit": "g"
+    },
+    {
+        "ingredient": "sriracha",
+        "quantity": "40",
+        "unit": "ml",
+        "matches": [
+            {
+                "product_id": 29,
+                "name": "Tea",
+                "similarity": 0.5579068064689636
+            },
+            {
+                "product_id": 27,
+                "name": "Salt",
+                "similarity": 0.4306989908218384
+            },
+            {
+                "product_id": 5,
+                "name": "Bread",
+                "similarity": 0.31075990200042725
+            }
+        ]
+    },
+    {
+        "ingredient": "sesame seeds",
+        "quantity": "2",
+        "unit": null,
+        "matches": [
+            {
+                "product_id": 15,
+                "name": "Eggs",
+                "similarity": 0.5242236256599426
+            },
+            {
+                "product_id": 4,
+                "name": "Beef",
+                "similarity": 0.44804704189300537
+            },
+            {
+                "product_id": 31,
+                "name": "Tomatoes",
+                "similarity": 0.42565208673477173
+            }
+        ]
+    },
+    {
+        "product_id": 21,
+        "name": "Onions",
+        "similarity": 0.7817707061767578,
+        "quantity": "2",
+        "unit": "parts"
+    },
+    {
+        "product_id": 23,
+        "name": "Pepper",
+        "similarity": 1.0,
+        "quantity": "1/2",
+        "unit": null
+    },
+    {
+        "product_id": 27,
+        "name": "Salt",
+        "similarity": 1.0,
+        "quantity": "to taste",
+        "unit": null
+    },
+    {
+        "ingredient": "a eBooks Meal calorie",
+        "quantity": "“",
+        "unit": "ll",
+        "matches": [
+            {
+                "product_id": 13,
+                "name": "Cookies",
+                "similarity": 0.541192352771759
+            },
+            {
+                "product_id": 30,
+                "name": "Tomato sauce",
+                "similarity": 0.5258148908615112
+            },
+            {
+                "product_id": 25,
+                "name": "Rice",
+                "similarity": 0.392911434173584
+            }
+        ]
+    },
+    {
+        "ingredient": "mealprep dynamiteroll",
+        "quantity": "🏷️ #",
+        "unit": null,
+        "matches": [
+            {
+                "product_id": 20,
+                "name": "Olive oil",
+                "similarity": 0.5506250858306885
+            },
+            {
+                "product_id": 27,
+                "name": "Salt",
+                "similarity": 0.3694459795951843
+            },
+            {
+                "product_id": 2,
+                "name": "Bacon",
+                "similarity": 0.30091384053230286
+            }
+        ]
+    }
+]
